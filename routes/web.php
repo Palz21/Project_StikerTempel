@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\FileController;
+use App\Livewire\Public\OrderTracker;
+use App\Livewire\Public\PublicOrderForm;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,4 +15,6 @@ Route::get('/files/{filename}', [FileController::class, 'show'])
     ->where('filename', '[^/]+')
     ->name('files.show');
 
-// Public client routes (/order and /track/{uuid}) will be added by Anggota 2 (Farrel)
+// Public client routes without login (Anggota 2 - Farrel)
+Route::get('/order', PublicOrderForm::class)->name('public.order');
+Route::get('/track/{uuid}', OrderTracker::class)->name('public.track');

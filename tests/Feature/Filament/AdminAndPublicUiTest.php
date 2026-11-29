@@ -12,10 +12,19 @@ use App\Enums\ServiceCategory;
 use App\Enums\UserRole;
 use App\Filament\Pages\ManageShopSettings;
 use App\Filament\Resources\CashFlowResource\Pages\CreateCashFlow;
+use App\Filament\Resources\CashFlowResource\Pages\EditCashFlow;
 use App\Filament\Resources\CashFlowResource\Pages\ListCashFlows;
 use App\Filament\Resources\OrderResource\Pages\CreateOrder;
+use App\Filament\Resources\OrderResource\Pages\EditOrder;
 use App\Filament\Resources\OrderResource\Pages\ListOrders;
+use App\Filament\Resources\OrderResource\RelationManagers\ItemsRelationManager;
+use App\Filament\Resources\OrderResource\RelationManagers\PaymentsRelationManager;
+use App\Filament\Resources\OrderResource\RelationManagers\RevisionsRelationManager;
+use App\Filament\Resources\RawMaterialResource\Pages\EditRawMaterial;
+use App\Filament\Resources\RawMaterialResource\Pages\ListRawMaterials;
 use App\Filament\Resources\UserResource\Pages\CreateUser;
+use App\Filament\Resources\UserResource\Pages\EditUser;
+use App\Filament\Resources\UserResource\Pages\ListUsers;
 use App\Livewire\Public\OrderTracker;
 use App\Livewire\Public\PublicOrderForm;
 use App\Models\CashFlow;
@@ -23,6 +32,7 @@ use App\Models\Order;
 use App\Models\RawMaterial;
 use App\Models\ShopSetting;
 use App\Models\User;
+use App\Services\OrderService;
 use App\Services\RevisionService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -255,5 +265,102 @@ class AdminAndPublicUiTest extends TestCase
             ->assertHasNoErrors();
 
         $this->assertSame(DesignStatus::APPROVED, $order->fresh()->design_status);
+    }
+
+    public function test_all_tabs_edit_pages_modals_and_relation_managers_render_without_error_on_populated_data(): void
+    {
+        $owner = User::factory()->create(['role' => UserRole::OWNER, 'is_active' => true]);
+        $admin = User::factory()->create(['role' => UserRole::ADMIN, 'is_active' => true]);
+
+        $mat = RawMaterial::create([
+            'name' => 'Cup PP 16oz',
+            'category' => ServiceCategory::CUP,
+            'unit' => 'pcs',
+            'stock_qty' => 75,
+            'min_stock' => 100,
+        ]);
+
+        $orderService = app(OrderService::class);
+
+        $pendingOrder = $orderService->createFromClientLink(
+            ['customer_name' => 'Klien Baru', 'customer_wa' => '081200001111'],
+            [['category' => ServiceCategory::PLASTIK->value, 'item_name' => 'Plastik', 'qty' => 100, 'specs' => ['size' => '20x30', 'plasticColor' => 'Putih', 'colorCount' => 1, 'sides' => '1 Sisi']]]
+        );
+
+        $activeOrder = $orderService->createFromAdmin(
+            ['customer_name' => 'Kopi Jaya', 'customer_wa' => '081200002222', 'status' => OrderStatus::WAITING_ACC_PAYMENT],
+            [['category' => ServiceCategory::CUP->value, 'raw_material_id' => $mat->id, 'item_name' => 'Sablon Cup', 'qty' => 100, 'unit_price' => 3000, 'specs' => ['size' => '16oz', 'cupType' => 'Oval', 'colorCount' => 1, 'lidType' => 'Flat']]],
+            initialPayment: 100000
+        );
+
+        $manualExpense = CashFlow::create([
+            'type' => CashFlowType::EXPENSE,
+            'category' => 'Listrik & Operasional',
+            'amount' => 50000,
+            'description' => 'Token listrik',
+            'date' => now(),
+        ]);
+
+        $this->actingAs($owner);
+
+        // 1. Test every single activeTab on /admin/orders via HTTP & Livewire
+        foreach (['all', 'pending_review', 'revision', 'production', 'ready', 'unpaid', 'completed', 'cancelled'] as $tab) {
+            $this->get("/admin/orders?activeTab={$tab}")->assertOk();
+            Livewire::test(ListOrders::class)->set('activeTab', $tab)->assertOk();
+        }
+
+        // 2. Test every activeTab on /admin/raw-materials and /admin/cash-flows
+        foreach (['all', 'low_stock', 'safe_stock'] as $tab) {
+            $this->get("/admin/raw-materials?activeTab={$tab}")->assertOk();
+            Livewire::test(ListRawMaterials::class)->set('activeTab', $tab)->assertOk();
+        }
+
+        foreach (['all', 'income', 'expense'] as $tab) {
+            $this->get("/admin/cash-flows?activeTab={$tab}")->assertOk();
+            Livewire::test(ListCashFlows::class)->set('activeTab', $tab)->assertOk();
+        }
+
+        // 3. Test Create & Edit pages via HTTP & Livewire
+        $this->get('/admin/orders/create')->assertOk();
+        $this->get("/admin/orders/{$activeOrder->id}/edit")->assertOk();
+        $this->get("/admin/orders/{$pendingOrder->id}/edit")->assertOk();
+        $this->get('/admin/raw-materials/create')->assertOk();
+        $this->get("/admin/raw-materials/{$mat->id}/edit")->assertOk();
+        $this->get('/admin/cash-flows/create')->assertOk();
+        $this->get("/admin/cash-flows/{$manualExpense->id}/edit")->assertOk();
+        $this->get('/admin/users')->assertOk();
+        $this->get('/admin/users/create')->assertOk();
+        $this->get("/admin/users/{$admin->id}/edit")->assertOk();
+        $this->get('/admin/manage-shop-settings')->assertOk();
+
+        Livewire::test(EditOrder::class, ['record' => $activeOrder->getRouteKey()])
+            ->mountAction('waMessage')
+            ->assertOk();
+
+        Livewire::test(EditRawMaterial::class, ['record' => $mat->getRouteKey()])->assertOk();
+        Livewire::test(EditCashFlow::class, ['record' => $manualExpense->getRouteKey()])->assertOk();
+        Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])->assertOk();
+        Livewire::test(ListUsers::class)->assertOk();
+
+        // 4. Test all 3 RelationManagers on EditOrder
+        Livewire::test(ItemsRelationManager::class, [
+            'ownerRecord' => $pendingOrder,
+            'pageClass' => EditOrder::class,
+        ])->assertOk();
+
+        Livewire::test(RevisionsRelationManager::class, [
+            'ownerRecord' => $activeOrder,
+            'pageClass' => EditOrder::class,
+        ])->assertOk();
+
+        Livewire::test(PaymentsRelationManager::class, [
+            'ownerRecord' => $activeOrder,
+            'pageClass' => EditOrder::class,
+        ])->assertOk();
+
+        // 5. Test mounting table modals on ListOrders
+        Livewire::test(ListOrders::class)
+            ->mountTableAction('waGenerator', $activeOrder)
+            ->assertOk();
     }
 }

@@ -37,38 +37,38 @@ class ListOrders extends ListRecords
             'all' => Tab::make('Semua'),
 
             'pending_review' => Tab::make('Perlu Review')
-                ->modifyQueryUsing(fn (Builder $q): Builder => $q->where('status', OrderStatus::PENDING_REVIEW))
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', OrderStatus::PENDING_REVIEW))
                 ->badge($pendingCount > 0 ? $pendingCount : null)
                 ->badgeColor('warning'),
 
             'revision' => Tab::make('Revisi Desain')
-                ->modifyQueryUsing(fn (Builder $q): Builder => $q
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query
                     ->where('status', '!=', OrderStatus::CANCELLED)
                     ->where('design_status', DesignStatus::REVISION_REQUESTED))
                 ->badge($revisionCount > 0 ? $revisionCount : null)
                 ->badgeColor('warning'),
 
             'production' => Tab::make('Antre & Proses')
-                ->modifyQueryUsing(fn (Builder $q): Builder => $q->whereIn('status', [
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query->whereIn('status', [
                     OrderStatus::PRODUCTION_QUEUE,
                     OrderStatus::IN_PROGRESS,
                 ])),
 
             'ready' => Tab::make('Siap Diambil')
-                ->modifyQueryUsing(fn (Builder $q): Builder => $q->where('status', OrderStatus::READY_FOR_PICKUP))
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', OrderStatus::READY_FOR_PICKUP))
                 ->badge($readyCount > 0 ? $readyCount : null)
                 ->badgeColor('success'),
 
             'unpaid' => Tab::make('Belum Lunas')
-                ->modifyQueryUsing(fn (Builder $q): Builder => $q
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query
                     ->whereNotIn('status', [OrderStatus::PENDING_REVIEW, OrderStatus::CANCELLED])
                     ->whereRaw('total_price > COALESCE((SELECT SUM(amount) FROM order_payments WHERE order_payments.order_id = orders.id), 0)')),
 
             'completed' => Tab::make('Selesai')
-                ->modifyQueryUsing(fn (Builder $q): Builder => $q->where('status', OrderStatus::COMPLETED)),
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', OrderStatus::COMPLETED)),
 
             'cancelled' => Tab::make('Dibatalkan')
-                ->modifyQueryUsing(fn (Builder $q): Builder => $q->where('status', OrderStatus::CANCELLED)),
+                ->modifyQueryUsing(fn (Builder $query): Builder => $query->where('status', OrderStatus::CANCELLED)),
         ];
     }
 }

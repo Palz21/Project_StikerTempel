@@ -177,7 +177,7 @@ class RawMaterialResource extends Resource
                     ->form([
                         Forms\Components\TextInput::make('added_qty')
                             ->label('Jumlah Tambahan Stok')
-                            ->suffix(fn (RawMaterial $record): string => $record->unit)
+                            ->suffix(fn (?RawMaterial $record): string => $record?->unit ?? 'pcs')
                             ->numeric()
                             ->minValue(1)
                             ->required(),

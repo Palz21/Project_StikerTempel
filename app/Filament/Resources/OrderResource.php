@@ -42,8 +42,8 @@ class OrderResource extends Resource
     {
         $count = static::getModel()::query()
             ->where('status', '!=', OrderStatus::CANCELLED)
-            ->where(function (Builder $q): void {
-                $q->where('status', OrderStatus::PENDING_REVIEW)
+            ->where(function (Builder $query): void {
+                $query->where('status', OrderStatus::PENDING_REVIEW)
                     ->orWhere('design_status', DesignStatus::REVISION_REQUESTED);
             })
             ->count();
@@ -178,21 +178,27 @@ class OrderResource extends Resource
                     ->schema([
                         Forms\Components\Placeholder::make('order_code_info')
                             ->label('Kode Pesanan')
-                            ->content(fn (Order $record): string => "{$record->order_code} ({$record->source->label()})"),
+                            ->content(fn (?Order $record): string => $record
+                                ? "{$record->order_code} ({$record->source->label()})"
+                                : '-'),
 
                         Forms\Components\Placeholder::make('workflow_status_info')
                             ->label('Tahap Pengerjaan')
-                            ->content(fn (Order $record): string => $record->status->label()
-                                .($record->stock_deducted ? ' • Stok Terpotong' : '')),
+                            ->content(fn (?Order $record): string => $record
+                                ? $record->status->label().($record->stock_deducted ? ' • Stok Terpotong' : '')
+                                : '-'),
 
                         Forms\Components\Placeholder::make('design_status_info')
                             ->label('Status Desain')
-                            ->content(fn (Order $record): string => "{$record->design_status->label()} (Revisi: {$record->revision_count}x)"),
+                            ->content(fn (?Order $record): string => $record
+                                ? "{$record->design_status->label()} (Revisi: {$record->revision_count}x)"
+                                : '-'),
 
                         Forms\Components\Placeholder::make('payment_summary_info')
                             ->label('Status Pembayaran')
-                            ->content(fn (Order $record): string => 'Total Rp'.number_format($record->total_price, 0, ',', '.')
-                                .' • '.$record->payment_status_label),
+                            ->content(fn (?Order $record): string => $record
+                                ? 'Total Rp'.number_format($record->total_price, 0, ',', '.').' • '.$record->payment_status_label
+                                : '-'),
                     ]),
             ]);
     }
@@ -339,8 +345,10 @@ class OrderResource extends Resource
                         Forms\Components\Actions\Action::make('fillRemaining')
                             ->label('Isi Sisa Tagihan')
                             ->icon('heroicon-m-bolt')
-                            ->action(function (Forms\Set $set, Order $record): void {
-                                $set('amount', $record->fresh()->remaining_balance);
+                            ->action(function (Forms\Set $set, ?Order $record): void {
+                                if ($record !== null) {
+                                    $set('amount', $record->fresh()->remaining_balance);
+                                }
                             })
                     ),
 
@@ -429,7 +437,7 @@ class OrderResource extends Resource
                 Forms\Components\TextInput::make('tracking_number')
                     ->label('Nomor Resi Ekspedisi (Opsional)')
                     ->maxLength(100)
-                    ->visible(fn (Forms\Get $get, Order $record): bool => $record->pickup_method === PickupMethod::EXPEDITION
+                    ->visible(fn (Forms\Get $get, ?Order $record): bool => $record?->pickup_method === PickupMethod::EXPEDITION
                         || (string) $get('target_status') === OrderStatus::READY_FOR_PICKUP->value),
             ])
             ->action(function (Order $record, array $data, OrderService $orderService): void {
@@ -475,23 +483,13 @@ class OrderResource extends Resource
             ->icon('heroicon-o-chat-bubble-left-ellipsis')
             ->color('success')
             ->modalHeading(fn (Order $record): string => "Pesan WhatsApp — {$record->order_code}")
-            ->modalDescription('Salin teks di bawah atau klik "Buka WhatsApp" untuk mengirim langsung ke pelanggan.')
-            ->fillForm(fn (Order $record): array => OrderUiHelper::buildWhatsAppPayload($record))
-            ->form([
-                Forms\Components\TextInput::make('tracking_url')
-                    ->label('Tautan Pelacakan Publik Pelanggan')
-                    ->readOnly(),
-
-                Forms\Components\Textarea::make('message')
-                    ->label('Pratinjau Pesan WhatsApp')
-                    ->rows(10)
-                    ->readOnly(),
-            ])
-            ->modalSubmitActionLabel('Buka WhatsApp')
-            ->action(function (Order $record, $livewire): void {
-                $payload = OrderUiHelper::buildWhatsAppPayload($record);
-                $livewire->redirect($payload['wa_url']);
-            });
+            ->modalDescription('Salin teks pesan atau klik "Buka WhatsApp" untuk mengirim langsung ke nomor pelanggan.')
+            ->modalContent(fn (Order $record) => view(
+                'filament.modals.wa-generator',
+                OrderUiHelper::buildWhatsAppPayload($record->fresh(['payments']))
+            ))
+            ->modalSubmitAction(false)
+            ->modalCancelActionLabel('Tutup');
     }
 
     private static function makeCancelOrderTableAction(): Tables\Actions\Action
@@ -519,7 +517,7 @@ class OrderResource extends Resource
                 Forms\Components\Toggle::make('restore_stock')
                     ->label('Kembalikan stok bahan baku polosan ke gudang?')
                     ->helperText('Aktifkan jika bahan polosan belum tersentuh tinta/cetak. Matikan jika bahan sudah telanjur rusak/tercetak.')
-                    ->visible(fn (Order $record): bool => (bool) $record->stock_deducted),
+                    ->visible(fn (?Order $record): bool => (bool) $record?->stock_deducted),
 
                 Forms\Components\TextInput::make('refund_amount')
                     ->label('Nominal Refund ke Pelanggan (Rp)')
@@ -527,10 +525,10 @@ class OrderResource extends Resource
                     ->numeric()
                     ->default(0)
                     ->minValue(0)
-                    ->maxValue(fn (Order $record): int => $record->total_paid)
-                    ->visible(fn (Order $record): bool => $record->total_paid > 0)
-                    ->helperText(fn (Order $record): string => 'Maksimal sebesar pembayaran masuk: Rp'
-                        .number_format($record->total_paid, 0, ',', '.')),
+                    ->maxValue(fn (?Order $record): int => $record?->total_paid ?? 0)
+                    ->visible(fn (?Order $record): bool => ($record?->total_paid ?? 0) > 0)
+                    ->helperText(fn (?Order $record): string => 'Maksimal sebesar pembayaran masuk: Rp'
+                        .number_format($record?->total_paid ?? 0, 0, ',', '.')),
             ])
             ->action(function (Order $record, array $data, OrderService $orderService): void {
                 try {

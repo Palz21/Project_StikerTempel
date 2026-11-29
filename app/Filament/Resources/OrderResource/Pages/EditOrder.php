@@ -84,29 +84,16 @@ class EditOrder extends EditRecord
                 ->label('Generator WA')
                 ->icon('heroicon-o-chat-bubble-left-ellipsis')
                 ->color('success')
-                ->fillForm(function (): array {
+                ->modalHeading(fn (): string => "Pesan WhatsApp — {$this->getRecord()->order_code}")
+                ->modalDescription('Salin teks pesan atau klik "Buka WhatsApp" untuk mengirim langsung ke nomor pelanggan.')
+                ->modalContent(function () {
                     /** @var Order $record */
                     $record = $this->getRecord()->fresh(['payments']);
 
-                    return OrderUiHelper::buildWhatsAppPayload($record);
+                    return view('filament.modals.wa-generator', OrderUiHelper::buildWhatsAppPayload($record));
                 })
-                ->form([
-                    Forms\Components\TextInput::make('tracking_url')
-                        ->label('Tautan Pelacakan Publik (/track/{uuid})')
-                        ->readOnly(),
-
-                    Forms\Components\Textarea::make('message')
-                        ->label('Pesan WhatsApp Siap Kirim')
-                        ->rows(10)
-                        ->readOnly(),
-                ])
-                ->modalSubmitActionLabel('Buka WhatsApp')
-                ->action(function (): void {
-                    /** @var Order $record */
-                    $record = $this->getRecord()->fresh(['payments']);
-                    $payload = OrderUiHelper::buildWhatsAppPayload($record);
-                    $this->redirect($payload['wa_url']);
-                }),
+                ->modalSubmitAction(false)
+                ->modalCancelActionLabel('Tutup'),
 
             Actions\Action::make('openTrackingPage')
                 ->label('Lihat /track')

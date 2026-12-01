@@ -45,7 +45,7 @@ class OrderTracker extends Component
         $this->order = $order;
 
         if (request()->boolean('submitted')) {
-            $this->feedbackMessage = 'Pesanan Anda berhasil dikirim! Simpan halaman ini untuk memantau status pengerjaan dan pratinjau desain.';
+            $this->feedbackMessage = 'Pesanan Anda telah dikirim. Simpan halaman ini untuk memantau status pengerjaan dan pratinjau desain.';
         }
     }
 
@@ -57,7 +57,7 @@ class OrderTracker extends Component
         try {
             $this->order = $revisionService->approveDesign($this->order->fresh())->load(['items', 'revisions', 'payments']);
             $this->showRevisionBox = false;
-            $this->feedbackMessage = 'Terima kasih! Desain telah Anda setujui (ACC) dan siap dilanjutkan ke tahap produksi.';
+            $this->feedbackMessage = 'Desain telah Anda setujui (ACC) dan siap dilanjutkan ke tahap produksi.';
         } catch (DomainException $e) {
             $this->errorMessage = $e->getMessage();
         }

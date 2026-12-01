@@ -161,7 +161,7 @@ class PaymentsRelationManager extends RelationManager
 
                             Notification::make()
                                 ->success()
-                                ->title('Pesanan telah LUNAS!')
+                                ->title('Pembayaran telah lunas')
                                 ->send();
                         } catch (DomainException $e) {
                             Notification::make()

@@ -28,9 +28,15 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Cindy Advertising')
+            ->brandLogo(fn () => view('filament.brand-logo'))
+            ->brandLogoHeight('1.75rem')
+            ->font('DM Sans')
+            ->sidebarWidth('16rem')
             ->colors([
-                'primary' => Color::Slate,
+                'primary' => Color::hex('#c2410c'),
+                'gray' => Color::Stone,
             ])
+            ->renderHook('panels::styles.after', fn () => view('filament.custom-styles'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

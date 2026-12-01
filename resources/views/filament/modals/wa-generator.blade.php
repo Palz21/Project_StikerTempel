@@ -7,12 +7,12 @@
     }"
     class="space-y-4"
 >
-    <div class="rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-white/10 dark:bg-gray-800/60">
-        <div class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            Tautan Pelacakan Publik Pelanggan
+    <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-gray-800/60">
+        <div class="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+            Tautan pelacakan publik pelanggan
         </div>
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <code class="break-all text-xs font-medium text-gray-900 dark:text-gray-100">{{ $tracking_url }}</code>
+            <code class="break-all text-xs font-medium text-gray-900 dark:text-gray-100" style="font-family: 'IBM Plex Mono', monospace;">{{ $tracking_url }}</code>
             <x-filament::button
                 type="button"
                 size="xs"
@@ -20,14 +20,14 @@
                 icon="heroicon-o-clipboard-document"
                 x-on:click="navigator.clipboard.writeText(trackLink); copiedLink = true; setTimeout(() => copiedLink = false, 2000)"
             >
-                <span x-text="copiedLink ? 'Link Tersalin!' : 'Salin Link'"></span>
+                <span x-text="copiedLink ? 'Link tersalin' : 'Salin link'"></span>
             </x-filament::button>
         </div>
     </div>
 
-    <div class="space-y-1.5">
+    <div class="space-y-2">
         <label class="block text-sm font-medium text-gray-950 dark:text-white">
-            Pratinjau Pesan WhatsApp Otomatis
+            Pratinjau pesan WhatsApp
         </label>
         <textarea
             rows="10"
@@ -43,7 +43,7 @@
             icon="heroicon-o-clipboard-document-check"
             x-on:click="navigator.clipboard.writeText(waText); copiedText = true; setTimeout(() => copiedText = false, 2000)"
         >
-            <span x-text="copiedText ? 'Teks Tersalin!' : 'Salin Teks'"></span>
+            <span x-text="copiedText ? 'Teks tersalin' : 'Salin teks'"></span>
         </x-filament::button>
 
         <x-filament::button

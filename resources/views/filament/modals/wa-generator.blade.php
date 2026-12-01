@@ -5,14 +5,15 @@
         waText: @js($message),
         trackLink: @js($tracking_url),
     }"
-    class="space-y-4"
+    class="ca-stack"
+    style="gap: 16px;"
 >
-    <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-gray-800/60">
-        <div class="mb-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+    <div class="ca-box">
+        <div style="font-size:12px; font-weight:500; color:var(--ca-muted); margin-bottom:8px;">
             Tautan pelacakan publik pelanggan
         </div>
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <code class="break-all text-xs font-medium text-gray-900 dark:text-gray-100" style="font-family: 'IBM Plex Mono', monospace;">{{ $tracking_url }}</code>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <code class="ca-code">{{ $tracking_url }}</code>
             <x-filament::button
                 type="button"
                 size="xs"
@@ -25,18 +26,14 @@
         </div>
     </div>
 
-    <div class="space-y-2">
-        <label class="block text-sm font-medium text-gray-950 dark:text-white">
+    <div>
+        <div style="font-size:13px; font-weight:500; color:var(--ca-ink); margin-bottom:8px;">
             Pratinjau pesan WhatsApp
-        </label>
-        <textarea
-            rows="10"
-            readonly
-            class="block w-full rounded-lg border border-gray-300 bg-white p-3 text-sm text-gray-900 shadow-sm dark:border-white/15 dark:bg-gray-900 dark:text-gray-100"
-        >{{ $message }}</textarea>
+        </div>
+        <textarea rows="10" readonly class="ca-textarea">{{ $message }}</textarea>
     </div>
 
-    <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px;">
         <x-filament::button
             type="button"
             color="gray"

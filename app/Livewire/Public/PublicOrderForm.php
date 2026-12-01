@@ -61,6 +61,16 @@ class PublicOrderForm extends Component
         $this->logoFiles = array_values($this->logoFiles);
     }
 
+    public function selectCategory(int $index, string $category): void
+    {
+        if (! isset($this->items[$index])) {
+            return;
+        }
+
+        $this->items[$index]['category'] = $category;
+        $this->items[$index]['specs'] = $this->defaultSpecsForCategory($category);
+    }
+
     public function updatedItems(mixed $value, ?string $key = null): void
     {
         if ($key === null || ! str_ends_with($key, '.category')) {

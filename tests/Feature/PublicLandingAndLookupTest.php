@@ -32,7 +32,11 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('hero-3d-packaging.jpg')
             ->assertSee('Lacak Pesanan Cepat')
             ->assertSee('/order?category=STIKER')
-            ->assertSee('/admin');
+            ->assertSee('/admin')
+            ->assertDontSee('•')
+            ->assertDontSee('·')
+            ->assertDontSee('Workshop')
+            ->assertDontSee('workshop');
     }
 
     public function test_order_lookup_succeeds_with_matching_order_code_and_last4_whatsapp(): void

@@ -85,39 +85,39 @@ class LandingPage extends Component
     {
         $shop = ShopSetting::current();
         $shopWa = Order::normalizeWhatsApp($shop->whatsapp_number);
-        $consultText = "Halo Admin {$shop->shop_name}, saya ingin konsultasi pemesanan kemasan custom / sablon.";
+        $consultText = "Halo Tim {$shop->shop_name}, saya ingin konsultasi pemesanan kemasan custom atau sablon.";
         $waConsultUrl = "https://wa.me/{$shopWa}?text=".rawurlencode($consultText);
 
         $services = [
             [
                 'code' => ServiceCategory::CUP->value,
                 'title' => 'Gelas Cup Sablon',
-                'subtitle' => 'Sablon gelas minuman datar & oval presisi untuk kedai kopi, teh, dan boba.',
-                'specs' => ['12oz – 22oz', 'Datar & Oval', 'Flat / Dome Lid'],
+                'subtitle' => 'Sablon gelas minuman datar maupun oval dengan hasil tajam untuk brand minuman.',
+                'specs' => ['12oz hingga 22oz', 'Datar dan Oval', 'Tutup Flat atau Dome'],
                 'tag' => 'Terlaris',
                 'featured' => true,
             ],
             [
                 'code' => ServiceCategory::PLASTIK->value,
                 'title' => 'Plastik Kemasan',
-                'subtitle' => 'Cetak logo tajam pada plastik takeaway, kresek toko, dan kemasan usaha.',
-                'specs' => ['15x30 – 25x40', '1 atau 2 Sisi', 'Tinta Kuat'],
+                'subtitle' => 'Cetak logo rapi pada plastik takeaway, kresek toko, serta kemasan usaha.',
+                'specs' => ['15x30 hingga 25x40', '1 atau 2 Sisi', 'Tinta Tahan Gesek'],
                 'tag' => 'Partai Besar',
                 'featured' => false,
             ],
             [
                 'code' => ServiceCategory::DTF_BAJU->value,
                 'title' => 'Sablon DTF Baju',
-                'subtitle' => 'Cetak full-color untuk kaos komunitas, hoodie, polo, atau bawa bahan sendiri.',
-                'specs' => ['Dada / A4 / A3', 'Bawa Baju Sendiri', 'Full Color'],
+                'subtitle' => 'Cetak full-color solid untuk kaos komunitas, hoodie, polo, atau bawa bahan sendiri.',
+                'specs' => ['Logo Dada / A4 / A3', 'Bisa Bawa Baju', 'Warna Tajam'],
                 'tag' => 'Fleksibel',
                 'featured' => false,
             ],
             [
                 'code' => ServiceCategory::STIKER->value,
                 'title' => 'Stiker Custom A3+',
-                'subtitle' => 'Label produk makanan, botol, dan segel kemasan dengan cutting kiss/die-cut.',
-                'specs' => ['Chromo / Vinyl', 'Kiss & Die-Cut', 'Glossy / Doff'],
+                'subtitle' => 'Label produk makanan, botol, dan segel kemasan dengan potongan presisi.',
+                'specs' => ['Chromo atau Vinyl', 'Kiss-Cut & Die-Cut', 'Glossy atau Doff'],
                 'tag' => 'Siap Tempel',
                 'featured' => false,
             ],
@@ -126,23 +126,23 @@ class LandingPage extends Component
         $advantages = [
             [
                 'icon' => 'shield',
-                'title' => 'Tanpa Login Pelanggan',
-                'desc' => 'Cukup isi formulir pemesanan atau tempel kode nota & 4 digit WA untuk lacak status.',
+                'title' => 'Pesan Tanpa Login',
+                'desc' => 'Pelanggan langsung mengisi spesifikasi atau memantau status memakai kode nota dan 4 digit WA.',
             ],
             [
                 'icon' => 'sparkles',
-                'title' => 'ACC & Revisi Mockup',
-                'desc' => 'Cek desain v1/v2 langsung sebelum masuk mesin cetak agar hasil tidak meleset.',
+                'title' => 'ACC & Revisi Desain',
+                'desc' => 'Pratinjau mockup diperiksa bersama sebelum naik cetak agar tidak terjadi kesalahan produksi.',
             ],
             [
                 'icon' => 'receipt',
-                'title' => 'Riwayat Bayar Jelas',
-                'desc' => 'DP, cicilan, dan sisa tagihan tercatat rapi menggantikan nota kertas manual.',
+                'title' => 'Nota Digital Terukur',
+                'desc' => 'Riwayat DP, cicilan, serta sisa tagihan tercatat akurat menggantikan nota kertas manual.',
             ],
             [
                 'icon' => 'device',
-                'title' => 'Nyaman di HP & PC',
-                'desc' => 'Dirancang responsif untuk akses cepat pelanggan maupun tim workshop di lapangan.',
+                'title' => 'Responsif di Semua Layar',
+                'desc' => 'Nyaman diakses dari ponsel pintar, tablet, maupun komputer dengan tata letak yang lega.',
             ],
         ];
 
@@ -150,21 +150,21 @@ class LandingPage extends Component
             [
                 'image' => asset('images/landing/gallery-1.jpg'),
                 'title' => 'Sablon Cup Oval 16oz',
-                'caption' => 'Tinta hitam pekat, tahan embun dingin.',
+                'caption' => 'Tinta pekat dan tahan embun minuman dingin.',
                 'badge' => 'Cup Oval',
                 'rating' => '4.9',
             ],
             [
                 'image' => asset('images/landing/gallery-2.jpg'),
-                'title' => 'Paper Cup + Dome Lid',
-                'caption' => 'Sablon 2 warna rapi untuk kedai kopi.',
+                'title' => 'Paper Cup dan Dome Lid',
+                'caption' => 'Sablon dua warna rapi untuk gerai kopi.',
                 'badge' => 'Paper Cup',
                 'rating' => '5.0',
             ],
             [
                 'image' => asset('images/landing/gallery-3.jpg'),
-                'title' => 'Sablon Cup 2 Warna',
-                'caption' => 'Kontras merah & putih tajam di gelas bening.',
+                'title' => 'Sablon Cup Dua Warna',
+                'caption' => 'Kontras merah putih tajam di gelas bening.',
                 'badge' => '2 Warna',
                 'rating' => '4.9',
             ],

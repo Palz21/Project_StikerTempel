@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Cindy Advertising — Pemesanan & Pelacakan' }}</title>
+    <title>{{ $title ?? 'Cindy Advertising — Percetakan Kemasan Custom & Sablon DTF' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @livewireStyles
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         :root {
-            --bg: #f4f8fc;
+            --bg: #f3f8fe;
             --surface: #ffffff;
             --raised: #f0f9ff;
             --sky-soft: #e0f2fe;
@@ -34,39 +34,93 @@
             --danger-ink: #b91c1c;
             --danger-border: rgba(185, 28, 28, 0.2);
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
-            --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-brush: 'Caveat', cursive;
             --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
+        html { scroll-behavior: smooth; }
         body {
             margin: 0;
+            position: relative;
             font-family: var(--font-sans);
             font-size: 14px;
             font-weight: 400;
-            line-height: 1.55;
+            line-height: 1.6;
             background-color: var(--bg);
             color: var(--text);
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
         a { color: inherit; text-decoration: none; }
         .mono {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
         }
+        .font-italic-display {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 600;
+        }
+        .font-brush {
+            font-family: var(--font-brush);
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
 
-        /* Airy translucent topbar */
-        .topbar {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--hairline);
+        /* Atmospheric Vignette, Ambient Aura & Subtle Dot Texture */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 55% at 10% 8%, rgba(56, 189, 248, 0.16), transparent 62%),
+                radial-gradient(ellipse 70% 50% at 92% 18%, rgba(2, 132, 199, 0.12), transparent 60%),
+                radial-gradient(ellipse 75% 55% at 85% 92%, rgba(99, 102, 241, 0.08), transparent 65%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 38%, rgba(186, 230, 253, 0.34) 100%),
+                var(--bg);
+        }
+        .bg-canvas::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(2, 132, 199, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(0, 0, 0, 0.55) 20%, transparent 82%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(0, 0, 0, 0.55) 20%, transparent 82%);
+        }
+
+        /* Modern Floating Glass Pill Navbar (Icon-Free Wordmark) */
+        .topbar-wrap {
             position: sticky;
             top: 0;
-            z-index: 30;
+            z-index: 40;
+            padding: clamp(10px, 1.5vh, 16px) clamp(12px, 3vw, 32px) 0;
+        }
+        .topbar {
+            max-width: 1320px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 10px 30px -14px rgba(15, 23, 42, 0.12),
+                0 0 0 1px rgba(2, 132, 199, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border-radius: 999px;
+            transition: box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+        }
+        .topbar:hover {
+            box-shadow:
+                0 14px 36px -14px rgba(2, 132, 199, 0.2),
+                0 0 0 1px rgba(2, 132, 199, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
         .topbar-inner {
-            max-width: 1080px;
             height: 60px;
-            margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 clamp(16px, 2.5vw, 28px);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -74,76 +128,103 @@
         }
         .brand {
             display: inline-flex;
-            align-items: center;
-            gap: 10px;
+            flex-direction: column;
+            line-height: 1.05;
             color: var(--text);
         }
-        .brand-box {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: var(--sky-soft);
+        .brand-wordmark {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+        .brand-wordmark em {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 700;
             color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            margin-left: 2px;
         }
-        .brand-name { font-size: 15px; font-weight: 600; line-height: 1.1; }
-        .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-        .nav-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            height: 36px;
-            padding: 0 14px;
-            border-radius: 8px;
-            font-size: 13px;
+        .brand-sub {
+            font-size: 10.5px;
             font-weight: 500;
-            color: var(--accent-ink);
-            background: var(--raised);
-            border: 1px solid var(--sky-border);
-            transition: background-color 140ms var(--ease);
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+            margin-top: 2px;
         }
-        .nav-link:hover { background: var(--sky-soft); }
+
         .nav-center {
             display: none;
             align-items: center;
-            gap: 22px;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 999px;
+            background: rgba(241, 245, 249, 0.72);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+        }
+        .nav-center a {
+            padding: 6px 14px;
+            border-radius: 999px;
             font-size: 13px;
             font-weight: 500;
             color: var(--text-secondary);
+            transition: background-color 160ms var(--ease), color 160ms var(--ease);
         }
-        .nav-center a { transition: color 140ms var(--ease); }
-        .nav-center a:hover { color: var(--accent); }
-        @media (min-width: 820px) {
+        .nav-center a:hover {
+            background: #ffffff;
+            color: var(--accent-ink);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+        @media (min-width: 900px) {
             .nav-center { display: inline-flex; }
+        }
+
+        .nav-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
         .nav-admin-link {
             display: none;
             align-items: center;
             height: 36px;
-            padding: 0 12px;
-            border-radius: 8px;
+            padding: 0 14px;
+            border-radius: 999px;
             font-size: 13px;
             font-weight: 500;
             color: var(--text-secondary);
-            border: 1px solid var(--hairline);
-            transition: background-color 140ms var(--ease), color 140ms var(--ease);
+            transition: background-color 150ms var(--ease), color 150ms var(--ease);
         }
-        .nav-admin-link:hover { background: var(--bg); color: var(--text); }
-        @media (min-width: 520px) {
+        .nav-admin-link:hover { background: var(--sky-soft); color: var(--accent-ink); }
+        @media (min-width: 560px) {
             .nav-admin-link { display: inline-flex; }
         }
-
-        /* Container & Asymmetric 2-column layouts */
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 28px 20px 64px;
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 38px;
+            padding: 0 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--text);
+            border: 1px solid var(--text);
+            transition: background-color 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
         }
-        @media (min-width: 768px) {
-            .container { padding: 36px 24px 80px; }
+        .nav-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.45);
+        }
+
+        /* Wide Dynamic Container for Laptop & Desktop */
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: clamp(20px, 2.5vw, 34px) clamp(14px, 3vw, 32px) clamp(48px, 6vw, 80px);
         }
         .split-order,
         .split-track {
@@ -153,17 +234,17 @@
             align-items: start;
         }
         @media (min-width: 960px) {
-            .split-order { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+            .split-order { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
             .split-track { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 24px; }
-            .sticky-rail { position: sticky; top: 84px; }
+            .sticky-rail { position: sticky; top: 88px; }
         }
 
-        /* Header band */
+        /* Shared Header Band for /order and /track */
         .hero-band {
             background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
             border: 1px solid var(--sky-border);
-            border-radius: 16px;
-            padding: 24px;
+            border-radius: 18px;
+            padding: clamp(20px, 3vw, 28px);
             margin-bottom: 24px;
         }
         .page-meta {
@@ -176,19 +257,16 @@
         }
         .page-title {
             margin: 0;
-            font-size: 26px;
+            font-size: clamp(24px, 3vw, 32px);
             line-height: 1.2;
-            font-weight: 500;
+            font-weight: 700;
             color: var(--text);
-        }
-        @media (min-width: 640px) {
-            .page-title { font-size: 30px; }
         }
         .page-sub {
             margin: 8px 0 0;
-            max-width: 660px;
+            max-width: 680px;
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
             color: var(--text-secondary);
         }
 
@@ -198,7 +276,7 @@
             border: 1px solid var(--hairline);
             border-radius: 16px;
             padding: 20px;
-            box-shadow: 0 1px 3px rgba(2, 132, 199, 0.05);
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.05);
             margin-bottom: 20px;
         }
         @media (min-width: 640px) {
@@ -216,7 +294,7 @@
             margin: 0;
             font-size: 16px;
             line-height: 1.35;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text);
         }
         .card-sub {
@@ -306,14 +384,14 @@
             justify-content: center;
             gap: 8px;
             min-height: 40px;
-            padding: 0 16px;
-            border-radius: 8px;
+            padding: 0 18px;
+            border-radius: 10px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             font-family: inherit;
             border: 1px solid transparent;
             cursor: pointer;
-            transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+            transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
         }
         .btn:active:not(:disabled) { transform: scale(0.98); }
         .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22); }
@@ -328,8 +406,8 @@
         .btn-positive:hover:not(:disabled) { background: #065f46; }
         .btn-danger-ghost { background: transparent; color: var(--danger-ink); border-color: var(--danger-border); min-height: 32px; padding: 0 12px; font-size: 12px; }
         .btn-danger-ghost:hover:not(:disabled) { background: var(--danger-bg); }
-        .btn-sm { min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 6px; }
-        .btn-lg { min-height: 44px; padding: 0 20px; }
+        .btn-sm { min-height: 34px; padding: 0 14px; font-size: 13px; border-radius: 8px; }
+        .btn-lg { min-height: 46px; padding: 0 22px; }
         .btn-block { width: 100%; }
 
         /* Tags & Alerts */
@@ -401,7 +479,7 @@
         .step.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 500; }
         .step.active .step-num { background: #ffffff; color: var(--accent); }
 
-        /* Workshop Proof Sheet Moment */
+        /* Proof Sheet */
         .proof-sheet {
             background: var(--bg);
             border: 1px solid var(--sky-border);
@@ -485,10 +563,12 @@
         }
         .icon { width: 16px; height: 16px; flex-shrink: 0; }
         .footer {
+            max-width: 1320px;
+            margin: 0 auto;
             text-align: center;
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--text-muted);
-            padding: 20px 16px 84px;
+            padding: 24px clamp(14px, 3vw, 32px) 84px;
             border-top: 1px solid var(--hairline);
         }
         @media (min-width: 641px) {
@@ -497,47 +577,40 @@
     </style>
 </head>
 <body>
+    <div class="bg-canvas" aria-hidden="true"></div>
+
     @php($shopHeader = \App\Models\ShopSetting::current())
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a href="{{ route('public.home') }}" class="brand">
-                <span class="brand-box">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="5.5" />
-                        <path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5" />
-                    </svg>
-                </span>
-                <span>
-                    <div class="brand-name">{{ $shopHeader->shop_name }}</div>
-                    <div class="brand-sub">Percetakan Kemasan Custom &amp; Sablon</div>
-                </span>
-            </a>
-
-            <nav class="nav-center" aria-label="Navigasi Utama">
-                <a href="{{ route('public.home') }}#sec-layanan">Layanan</a>
-                <a href="{{ route('public.home') }}#sec-galeri">Hasil Cetak</a>
-                <a href="{{ route('public.home') }}#sec-alur">Alur Pesan</a>
-                <a href="{{ route('public.home') }}#lacak-pesanan">Lacak Pesanan</a>
-            </nav>
-
-            <div style="display: inline-flex; align-items: center; gap: 8px;">
-                <a href="{{ url('/admin') }}" class="nav-admin-link">Admin</a>
-                <a href="{{ route('public.order') }}" class="nav-link" style="background: var(--text); color: #ffffff; border-color: var(--text); border-radius: 999px;">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                        <path d="M12 5v14M5 12h14" />
-                    </svg>
-                    <span>Pesan baru</span>
+    <div class="topbar-wrap">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a href="{{ route('public.home') }}" class="brand">
+                    <span class="brand-wordmark">Cindy <em>Advertising</em></span>
+                    <span class="brand-sub">Percetakan Kemasan Custom &amp; Sablon DTF</span>
                 </a>
+
+                <nav class="nav-center" aria-label="Navigasi Utama">
+                    <a href="{{ route('public.home') }}#sec-layanan">Layanan</a>
+                    <a href="{{ route('public.home') }}#sec-galeri">Hasil Cetak</a>
+                    <a href="{{ route('public.home') }}#sec-alur">Alur Pesan</a>
+                    <a href="{{ route('public.home') }}#lacak-pesanan">Lacak Pesanan</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="{{ url('/admin') }}" class="nav-admin-link">Masuk Admin</a>
+                    <a href="{{ route('public.order') }}" class="nav-link">
+                        <span>Pesan Sekarang</span>
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
+    </div>
 
     <main class="container">
         {{ $slot }}
     </main>
 
     <footer class="footer">
-        {{ $shopHeader->shop_name }} · {{ $shopHeader->address }}
+        {{ $shopHeader->shop_name }} &mdash; {{ $shopHeader->address }}
     </footer>
 
     @livewireScripts

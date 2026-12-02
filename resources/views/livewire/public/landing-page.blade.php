@@ -285,19 +285,6 @@
             object-fit: cover;
             border-radius: 18px;
         }
-        .ca-3d-float-badge {
-            position: absolute;
-            top: 22px;
-            left: 22px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.86);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 500;
-            white-space: nowrap;
-        }
 
         /* Inverted Curved Bottom-Right Notch */
         .ca-hero-notch {
@@ -886,9 +873,6 @@
 
             {{-- Right 3D Studio Product Render --}}
             <div class="ca-3d-stage">
-                <span class="ca-3d-float-badge">
-                    Cup, Plastik, DTF, &amp; Stiker
-                </span>
                 <img
                     src="{{ asset('images/landing/hero-3d-packaging.jpg') }}"
                     alt="Ilustrasi 3D produk kemasan custom {{ $shop->shop_name }}: gelas cup, kemasan plastik, kaos DTF, dan stiker"

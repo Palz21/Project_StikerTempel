@@ -42,6 +42,8 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertDontSee('•')
             ->assertDontSee('·')
             ->assertDontSee('ca-3d-float-dot')
+            ->assertDontSee('ca-3d-float-badge')
+            ->assertDontSee('Cup, Plastik, DTF')
             ->assertDontSee('ca-kicker')
             ->assertDontSee('ca-cobalt-pill')
             ->assertDontSee('Pantau Produksi dan Pembayaran Tanpa Login')

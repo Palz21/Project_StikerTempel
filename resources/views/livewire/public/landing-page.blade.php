@@ -1,31 +1,47 @@
 <div>
     <style>
         /* =========================================================
-           HERO BANNER: Vignette + Crossfade Background + Editorial Type + 3D Stage
+           HERO BANNER: Strong Studio Vignette + Crossfade + 3D Float + Orbital Motion
            ========================================================= */
         .ca-hero {
             position: relative;
             overflow: hidden;
-            border-radius: 28px;
-            border: 1px solid rgba(2, 132, 199, 0.24);
-            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 52%, #dbeafe 100%);
-            padding: clamp(26px, 4vw, 56px) clamp(20px, 4vw, 52px) clamp(34px, 5vw, 62px);
+            border-radius: clamp(20px, 2.2vw, 30px);
+            border: 1px solid rgba(2, 132, 199, 0.25);
+            background: linear-gradient(135deg, #dff0fe 0%, #c6e6fd 52%, #dceafe 100%);
+            padding: clamp(24px, 3.8vw, 56px) clamp(18px, 4vw, 56px) clamp(32px, 4.8vw, 68px);
             margin-bottom: 24px;
             box-shadow:
-                0 28px 60px -24px rgba(2, 132, 199, 0.36),
-                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+                0 28px 64px -22px rgba(2, 132, 199, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
         }
-        /* Graphic decorative orbital ring & glow */
+        /* Graphic decorative orbital ring & smooth rotation */
         .ca-hero-orb-svg {
             position: absolute;
-            top: -80px;
-            right: -60px;
-            width: 520px;
-            height: 520px;
+            top: -90px;
+            right: -70px;
+            width: clamp(340px, 38vw, 580px);
+            height: clamp(340px, 38vw, 580px);
+            z-index: 1;
+            opacity: 0.42;
+            pointer-events: none;
+            animation: caSlowSpin 48s linear infinite;
+        }
+        /* Graphic geometric wave ribbon at bottom-left of hero */
+        .ca-hero-wave-svg {
+            position: absolute;
+            left: -40px;
+            bottom: -30px;
+            width: clamp(280px, 34vw, 520px);
             z-index: 1;
             opacity: 0.35;
             pointer-events: none;
         }
+        @keyframes caSlowSpin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
         .ca-hero-bg {
             position: absolute;
             inset: 0;
@@ -39,7 +55,7 @@
             background-position: center;
             opacity: 0;
             transform: scale(1.02);
-            animation: caHeroFade 24s infinite ease-in-out;
+            animation: caHeroFade 24s infinite cubic-bezier(0.37, 0, 0.63, 1);
             will-change: opacity, transform;
         }
         .ca-hero-slide.s1 { animation-delay: 0s; }
@@ -49,40 +65,36 @@
 
         @keyframes caHeroFade {
             0%   { opacity: 0; transform: scale(1.00); }
-            7%   { opacity: 0.44; transform: scale(1.02); }
-            25%  { opacity: 0.44; transform: scale(1.06); }
-            32%  { opacity: 0; transform: scale(1.08); }
+            8%   { opacity: 0.42; transform: scale(1.02); }
+            25%  { opacity: 0.42; transform: scale(1.06); }
+            33%  { opacity: 0; transform: scale(1.08); }
             100% { opacity: 0; transform: scale(1.08); }
         }
-        @media (prefers-reduced-motion: reduce) {
-            .ca-hero-slide { animation: none; opacity: 0; transform: none; }
-            .ca-hero-slide.s1 { opacity: 0.35; }
-        }
 
-        /* Vignette + Directional Scrim over Hero Photos */
+        /* Strong Studio Vignette + Directional Scrim over Hero Photos */
         .ca-hero-scrim {
             position: absolute;
             inset: 0;
             z-index: 1;
             pointer-events: none;
             background:
-                radial-gradient(circle at 75% 45%, transparent 25%, rgba(12, 74, 110, 0.20) 100%),
+                radial-gradient(ellipse 75% 75% at 62% 45%, transparent 32%, rgba(12, 74, 110, 0.24) 100%),
                 linear-gradient(
                     180deg,
-                    rgba(248, 250, 252, 0.94) 0%,
-                    rgba(240, 249, 255, 0.86) 55%,
-                    rgba(224, 242, 254, 0.78) 100%
+                    rgba(255, 255, 255, 0.94) 0%,
+                    rgba(240, 249, 255, 0.87) 55%,
+                    rgba(219, 234, 254, 0.78) 100%
                 );
         }
         @media (min-width: 960px) {
             .ca-hero-scrim {
                 background:
-                    radial-gradient(circle at 72% 45%, transparent 28%, rgba(7, 89, 133, 0.18) 100%),
+                    radial-gradient(ellipse 72% 78% at 68% 46%, transparent 34%, rgba(7, 89, 133, 0.22) 100%),
                     linear-gradient(
                         102deg,
-                        rgba(255, 255, 255, 0.95) 0%,
+                        rgba(255, 255, 255, 0.96) 0%,
                         rgba(240, 249, 255, 0.90) 48%,
-                        rgba(224, 242, 254, 0.62) 100%
+                        rgba(224, 242, 254, 0.60) 100%
                     );
             }
         }
@@ -92,7 +104,7 @@
             z-index: 2;
             display: grid;
             grid-template-columns: 1fr;
-            gap: clamp(22px, 3vw, 40px);
+            gap: clamp(22px, 3vw, 44px);
             align-items: center;
         }
         @media (min-width: 960px) {
@@ -137,22 +149,20 @@
         }
 
         .ca-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 14px;
+            display: inline-block;
+            padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.90);
             border: 1px solid rgba(2, 132, 199, 0.22);
             font-size: 12px;
             font-weight: 600;
             color: var(--accent-ink);
             margin-bottom: 14px;
-            backdrop-filter: blur(6px);
+            backdrop-filter: blur(8px);
         }
         .ca-hero-title {
             margin: 0;
-            font-size: clamp(30px, 3.8vw, 52px);
+            font-size: clamp(28px, 3.6vw, 54px);
             line-height: 1.12;
             font-weight: 800;
             letter-spacing: -0.03em;
@@ -164,7 +174,6 @@
             font-weight: 700;
             color: #0284c7;
         }
-        /* Expressive Brush Highlight Underline */
         .ca-brush-mark {
             position: relative;
             display: inline-block;
@@ -184,34 +193,48 @@
         }
         .ca-brush-script {
             font-family: var(--font-brush);
-            font-size: clamp(22px, 2.2vw, 28px);
+            font-size: clamp(22px, 2.2vw, 30px);
             font-weight: 700;
             color: #0369a1;
             display: inline-block;
-            transform: rotate(-1.5deg);
+            transform: rotate(-1.2deg);
         }
 
         .ca-hero-sub {
             margin: 16px 0 24px;
-            font-size: clamp(14px, 1.25vw, 16px);
+            font-size: clamp(14px, 1.2vw, 16px);
             line-height: 1.7;
             color: var(--text-secondary);
-            max-width: 560px;
+            max-width: 580px;
         }
         .ca-hero-cta {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 20px;
         }
         .btn-pill { border-radius: 999px; }
         .btn-glow {
-            box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.55);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.52);
         }
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-20deg);
+            transition: left 550ms var(--ease-expo);
+        }
+        .btn-glow:hover::after { left: 140%; }
         .btn-glow:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.68);
+            box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.65);
         }
         .ca-circle-btn {
             width: 46px;
@@ -223,11 +246,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
             box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-            transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+            transition: transform 200ms var(--ease-expo), background-color 200ms var(--ease-expo);
         }
         .ca-circle-btn:hover {
-            transform: translateY(-2px);
+            transform: translateY(-2px) scale(1.04);
             background: var(--sky-soft);
         }
         .ca-micro-trust {
@@ -245,20 +269,26 @@
         }
         .ca-micro-trust svg { color: #0284c7; }
 
-        /* Floating 3D Studio Product Render Showcase */
+        /* Floating 3D Studio Product Render with Gentle Float Motion */
         .ca-3d-stage {
             position: relative;
             border-radius: 24px;
             padding: 12px;
-            background: rgba(255, 255, 255, 0.62);
-            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
             box-shadow: 0 26px 52px -18px rgba(15, 23, 42, 0.24);
-            transition: transform 350ms var(--ease), box-shadow 350ms var(--ease);
+            animation: caFloat3D 6.5s ease-in-out infinite;
+            transition: transform 420ms var(--ease-expo), box-shadow 420ms var(--ease-expo);
         }
         .ca-3d-stage:hover {
-            transform: translateY(-6px) scale(1.015);
-            box-shadow: 0 32px 60px -18px rgba(2, 132, 199, 0.34);
+            animation-play-state: paused;
+            transform: translateY(-8px) scale(1.015);
+            box-shadow: 0 34px 64px -18px rgba(2, 132, 199, 0.34);
+        }
+        @keyframes caFloat3D {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-9px); }
         }
         .ca-3d-img {
             display: block;
@@ -273,20 +303,12 @@
             left: 22px;
             padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.84);
+            background: rgba(15, 23, 42, 0.86);
             backdrop-filter: blur(8px);
             color: #ffffff;
             font-size: 12px;
             font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .ca-3d-float-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 999px;
-            background: #38bdf8;
+            white-space: nowrap;
         }
 
         /* Inverted Curved Bottom-Right Notch */
@@ -302,7 +324,7 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
             box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14);
         }
         @media (min-width: 960px) {
@@ -315,12 +337,13 @@
                 border-right: none;
                 border-bottom: none;
                 padding: 16px 28px 16px 26px;
-                min-width: 370px;
+                min-width: 380px;
             }
         }
         .ca-avatar-stack {
             display: inline-flex;
             align-items: center;
+            flex-shrink: 0;
         }
         .ca-avatar-stack img {
             width: 38px;
@@ -339,7 +362,7 @@
             font-size: 13.5px;
             font-weight: 600;
             color: var(--text);
-            transition: color 150ms var(--ease), transform 150ms var(--ease);
+            transition: color 180ms var(--ease-expo), transform 180ms var(--ease-expo);
         }
         .ca-notch-link:hover { color: #0284c7; transform: translateX(3px); }
 
@@ -353,23 +376,24 @@
             padding: 16px clamp(16px, 2.5vw, 28px);
             margin-bottom: 32px;
             border-radius: 16px;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.90);
             backdrop-filter: blur(8px);
             border: 1px solid var(--hairline);
         }
         .ca-trust-pill-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
         .ca-trust-chip {
             padding: 5px 12px;
             border-radius: 999px;
             background: var(--bg);
             border: 1px solid var(--hairline);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 500;
             color: var(--text-secondary);
+            white-space: nowrap;
         }
 
         /* =========================================================
@@ -378,11 +402,11 @@
         .ca-cobalt-band {
             position: relative;
             overflow: hidden;
-            border-radius: 28px;
-            padding: clamp(28px, 4vw, 52px) clamp(18px, 3.5vw, 44px);
+            border-radius: clamp(20px, 2.2vw, 28px);
+            padding: clamp(24px, 4vw, 52px) clamp(14px, 3.5vw, 44px);
             margin-bottom: 40px;
             background:
-                radial-gradient(circle at 50% 50%, transparent 35%, rgba(2, 6, 23, 0.55) 100%),
+                radial-gradient(circle at 50% 50%, transparent 34%, rgba(2, 6, 23, 0.58) 100%),
                 repeating-linear-gradient(
                     90deg,
                     rgba(255, 255, 255, 0.028) 0px,
@@ -397,8 +421,8 @@
         }
         .ca-cobalt-head {
             text-align: center;
-            max-width: 700px;
-            margin: 0 auto 30px;
+            max-width: 720px;
+            margin: 0 auto 28px;
         }
         .ca-cobalt-pill {
             display: inline-flex;
@@ -415,7 +439,7 @@
         }
         .ca-cobalt-title {
             margin: 0;
-            font-size: clamp(24px, 2.8vw, 36px);
+            font-size: clamp(22px, 2.8vw, 36px);
             line-height: 1.2;
             font-weight: 700;
             letter-spacing: -0.02em;
@@ -423,7 +447,7 @@
         }
         .ca-cobalt-sub {
             margin: 10px 0 0;
-            font-size: 14.5px;
+            font-size: 14px;
             color: #cbd5e1;
             line-height: 1.65;
         }
@@ -431,7 +455,7 @@
         .ca-showcase-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 18px;
+            gap: 16px;
             align-items: stretch;
         }
         @media (min-width: 960px) {
@@ -445,24 +469,58 @@
             background: rgba(255, 255, 255, 0.97);
             color: var(--text);
             border-radius: 20px;
-            padding: 22px;
+            padding: 20px;
             box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.38);
-            transition: transform 220ms var(--ease);
+            transition: transform 280ms var(--ease-expo);
         }
         .ca-glass-light:hover { transform: translateY(-4px); }
+        .ca-note-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #0369a1;
+            background: #f0f9ff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            line-height: 1.4;
+        }
         .ca-glass-dark {
-            background: rgba(15, 23, 42, 0.48);
+            background: rgba(15, 23, 42, 0.50);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(147, 197, 253, 0.34);
             border-radius: 20px;
-            padding: 24px;
+            padding: 20px;
             color: #ffffff;
             box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.45);
-            transition: border-color 200ms var(--ease), transform 220ms var(--ease);
+            transition: border-color 240ms var(--ease-expo), transform 280ms var(--ease-expo);
+        }
+        @media (min-width: 640px) {
+            .ca-glass-light, .ca-glass-dark { padding: 24px; }
         }
         .ca-glass-dark:hover {
             border-color: rgba(56, 189, 248, 0.78);
             transform: translateY(-3px);
+        }
+        .ca-lookup-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .ca-verify-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.22);
+            color: #bae6fd;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .ca-dark-input {
             width: 100%;
@@ -472,7 +530,7 @@
             border: 1px solid rgba(148, 163, 184, 0.35);
             background: rgba(255, 255, 255, 0.96);
             color: #0f172a;
-            font-size: 14px;
+            font-size: 13.5px;
             font-family: var(--font-mono);
         }
         .ca-dark-input:focus {
@@ -486,7 +544,7 @@
            ========================================================= */
         .ca-sec-center {
             text-align: center;
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto 26px;
         }
         .ca-sec-pill {
@@ -502,7 +560,7 @@
         }
         .ca-sec-h2 {
             margin: 0;
-            font-size: clamp(24px, 2.6vw, 34px);
+            font-size: clamp(23px, 2.6vw, 34px);
             font-weight: 700;
             color: var(--text);
             letter-spacing: -0.02em;
@@ -534,10 +592,10 @@
             border: 1px solid var(--hairline);
             border-radius: 18px;
             padding: 22px;
-            transition: transform 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+            transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo), box-shadow 280ms var(--ease-expo);
         }
         .ca-bento-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
             border-color: var(--sky-border);
             box-shadow: 0 18px 34px -14px rgba(2, 132, 199, 0.24);
         }
@@ -560,7 +618,7 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 14px;
-            transition: transform 200ms var(--ease);
+            transition: transform 260ms var(--ease-expo);
         }
         .ca-bento-card:hover .ca-bento-icon { transform: scale(1.08) rotate(-3deg); }
         .ca-bento-card.featured .ca-bento-icon {
@@ -589,7 +647,7 @@
             color: #0284c7;
         }
         .ca-bento-card.featured .ca-bento-link { color: #ffffff; }
-        .ca-bento-link svg { transition: transform 180ms var(--ease); }
+        .ca-bento-link svg { transition: transform 200ms var(--ease-expo); }
         .ca-bento-card:hover .ca-bento-link svg { transform: translateX(4px); }
 
         /* =========================================================
@@ -613,9 +671,9 @@
             border: 1px solid var(--hairline);
             border-radius: 20px;
             padding: 26px 24px;
-            transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+            transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo);
         }
-        .ca-j-card:hover { transform: translateY(-3px); border-color: var(--sky-border); }
+        .ca-j-card:hover { transform: translateY(-4px); border-color: var(--sky-border); }
         .ca-j-card.elevated {
             position: relative;
             overflow: hidden;
@@ -625,7 +683,7 @@
             padding: 36px 26px;
             box-shadow: 0 24px 48px -14px rgba(2, 132, 199, 0.52);
         }
-        .ca-j-card.elevated:hover { transform: translateY(-5px); }
+        .ca-j-card.elevated:hover { transform: translateY(-6px); }
         .ca-j-orb {
             position: absolute;
             top: -18px;
@@ -655,11 +713,14 @@
             background: #ffffff;
             border: 1px solid var(--hairline);
             border-radius: 18px;
-            padding: 12px;
-            transition: transform 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+            padding: 10px;
+            transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo), box-shadow 280ms var(--ease-expo);
+        }
+        @media (min-width: 640px) {
+            .ca-gal-card { padding: 12px; }
         }
         .ca-gal-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
             border-color: var(--sky-border);
             box-shadow: 0 18px 36px -14px rgba(2, 132, 199, 0.24);
         }
@@ -668,21 +729,22 @@
             border-radius: 14px;
             aspect-ratio: 6 / 7;
             background: var(--bg);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .ca-gal-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 420ms var(--ease);
+            transition: transform 520ms var(--ease-expo);
         }
         .ca-gal-card:hover .ca-gal-frame img { transform: scale(1.07); }
         .ca-gal-meta {
             display: flex;
-            align-items: center;
+            flex-wrap: nowrap;
+            align-items: flex-start;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
             padding: 0 4px 4px;
         }
         .ca-gal-rate {
@@ -693,21 +755,22 @@
             font-family: var(--font-mono);
             font-size: 11px;
             font-weight: 600;
+            white-space: nowrap;
             flex-shrink: 0;
         }
 
         /* =========================================================
-           EDITORIAL PROMO SPLIT & BUSINESS INFO
+           EDITORIAL PROMO SPLIT & BUSINESS LOCATION
            ========================================================= */
         .ca-editorial {
             display: grid;
             grid-template-columns: 1fr;
             gap: 22px;
             align-items: center;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid var(--hairline);
             border-radius: 24px;
-            padding: clamp(18px, 3vw, 30px);
+            padding: clamp(18px, 3vw, 32px);
             margin-bottom: 24px;
             box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.14);
         }
@@ -726,22 +789,48 @@
         }
         .ca-promo-bar {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
             margin-top: 18px;
-            padding: 15px 20px;
+            padding: 14px 18px;
             border-radius: 14px;
             background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
             border: 1px solid var(--sky-border);
+            font-size: clamp(13px, 1.5vw, 15px);
             font-weight: 600;
             color: var(--text);
-            transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+            transition: transform 200ms var(--ease-expo), box-shadow 200ms var(--ease-expo);
         }
         .ca-promo-bar:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 24px -10px rgba(2, 132, 199, 0.35);
+        }
+
+        /* Scroll-Triggered Stagger Reveal Motion */
+        .ca-reveal {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.72s var(--ease-expo), transform 0.72s var(--ease-expo);
+        }
+        .js-motion .ca-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+        .js-motion .ca-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .ca-delay-1 { transition-delay: 0.06s; }
+        .ca-delay-2 { transition-delay: 0.12s; }
+        .ca-delay-3 { transition-delay: 0.18s; }
+        .ca-delay-4 { transition-delay: 0.24s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ca-hero-slide, .ca-3d-stage, .ca-hero-orb-svg { animation: none; }
+            .ca-hero-slide.s1 { opacity: 0.35; }
+            .js-motion .ca-reveal { opacity: 1; transform: none; transition: none; }
         }
 
         /* Mobile Sticky Bottom Quick CTA */
@@ -766,7 +855,7 @@
         }
     </style>
 
-    {{-- 1. HERO SECTION: Sky-Airy Background Crossfade + Vignette + Editorial Font Pairing + 3D Stage --}}
+    {{-- 1. HERO SECTION --}}
     <section class="ca-hero" aria-label="Beranda Cindy Advertising">
         <div class="ca-hero-bg" aria-hidden="true">
             <div class="ca-hero-slide s1" style="background-image: url('{{ asset('images/landing/hero-1.jpg') }}');"></div>
@@ -776,15 +865,19 @@
         </div>
         <div class="ca-hero-scrim" aria-hidden="true"></div>
 
-        {{-- Decorative Orbital Graphic Accent --}}
+        {{-- Decorative Orbital Rings & Wave Graphic --}}
         <svg class="ca-hero-orb-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
             <circle cx="200" cy="200" r="185" stroke="#0284c7" stroke-width="1" stroke-dasharray="6 8" />
             <circle cx="200" cy="200" r="135" stroke="#38bdf8" stroke-width="1" />
             <circle cx="200" cy="200" r="85" stroke="#0284c7" stroke-width="0.75" stroke-dasharray="3 6" />
         </svg>
+        <svg class="ca-hero-wave-svg" viewBox="0 0 500 180" fill="none" aria-hidden="true">
+            <path d="M0 120C90 70 160 165 260 110C350 60 415 140 500 90" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5 6" />
+            <path d="M0 150C110 100 190 175 290 135C380 95 430 155 500 115" stroke="#38bdf8" stroke-width="1" />
+        </svg>
 
         <div class="ca-hero-grid">
-            {{-- Vertical 1-2-3 Step Rail --}}
+            {{-- Vertical 1-2-3 Step Indicator --}}
             <div class="ca-vrail" aria-hidden="true">
                 <span class="ca-vrail-dot active">1</span>
                 <span class="ca-vrail-line"></span>
@@ -796,8 +889,7 @@
             {{-- Left Value Proposition --}}
             <div>
                 <div class="ca-kicker">
-                    <span class="ca-3d-float-dot"></span>
-                    <span>Sidoarjo, Jawa Timur | Mitra Kemasan Bisnis Anda</span>
+                    Jalan Wadung Asri No.141, Sidoarjo | Mitra Kemasan Bisnis Anda
                 </div>
 
                 <h1 class="ca-hero-title">
@@ -845,7 +937,6 @@
             {{-- Right 3D Studio Product Render --}}
             <div class="ca-3d-stage">
                 <span class="ca-3d-float-badge">
-                    <span class="ca-3d-float-dot"></span>
                     Cup, Plastik, DTF, &amp; Stiker
                 </span>
                 <img
@@ -874,7 +965,7 @@
     </section>
 
     {{-- BUSINESS CREDIBILITY STRIP --}}
-    <div class="ca-trust-strip">
+    <div class="ca-trust-strip ca-reveal">
         <span style="font-size: 13px; font-weight: 600; color: var(--text);">Dipercaya Pelaku Usaha Kuliner, UMKM, dan Komunitas</span>
         <div class="ca-trust-pill-row">
             <span class="ca-trust-chip">Melayani Satuan &amp; Partai Besar</span>
@@ -885,7 +976,7 @@
     </div>
 
     {{-- 2. ROYAL COBALT GLASSMORPHIC SHOWCASE + ANTI-IDOR LOOKUP --}}
-    <section class="ca-cobalt-band" id="lacak-pesanan" aria-label="Pelacakan Pesanan dan Ringkasan Sistem">
+    <section class="ca-cobalt-band ca-reveal" id="lacak-pesanan" aria-label="Pelacakan Pesanan dan Ringkasan Sistem">
         <div class="ca-cobalt-head">
             <span class="ca-cobalt-pill">Pantau Produksi dan Pembayaran Tanpa Login</span>
             <h2 class="ca-cobalt-title">Lacak Progres <span class="font-italic-display" style="color:#7dd3fc;">Desain</span> &amp; Tagihan Pesanan Anda</h2>
@@ -896,10 +987,10 @@
 
         <div class="ca-showcase-grid">
             {{-- Left Light Floating Card --}}
-            <div class="ca-glass-light">
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div class="ca-glass-light ca-reveal ca-delay-1">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
                     <span class="tag tag-info">Transparan</span>
-                    <span class="mono" style="font-size:12px; color:#0284c7; font-weight:600;">6 TAHAP</span>
+                    <span class="mono" style="font-size:12px; color:#0284c7; font-weight:600; white-space:nowrap;">6 TAHAP</span>
                 </div>
                 <div style="font-size:22px; font-weight:700; color:#0f172a; line-height:1.2;">100% Terpantau</div>
                 <p style="margin:6px 0 14px; font-size:13px; color:#475569; line-height:1.55;">
@@ -911,7 +1002,7 @@
             </div>
 
             {{-- Center Tall Preview Card --}}
-            <div class="ca-glass-light" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="ca-glass-light ca-reveal ca-delay-2" style="display:flex; flex-direction:column; justify-content:space-between;">
                 <div>
                     <div style="font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Pratinjau Nota Digital</div>
                     <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:10px;">ACC Mockup &amp; Sisa Tagihan Real-Time</div>
@@ -921,17 +1012,17 @@
                     alt="Contoh hasil cetak paper cup Cindy Advertising"
                     style="width:100%; height:155px; object-fit:cover; border-radius:12px; margin-bottom:10px;"
                 >
-                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:#0369a1; background:#f0f9ff; padding:8px 12px; border-radius:10px;">
+                <div class="ca-note-strip">
                     <span>Revisi desain terkunci aman saat produksi</span>
-                    <span class="mono" style="font-weight:600;">UUID v4</span>
+                    <span class="mono" style="font-weight:600; white-space:nowrap;">UUID v4</span>
                 </div>
             </div>
 
             {{-- Right Frosted Dark-Glass Anti-IDOR Lookup Form --}}
-            <div class="ca-glass-dark">
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div class="ca-glass-dark ca-reveal ca-delay-3">
+                <div class="ca-lookup-header">
                     <span style="font-size:15.5px; font-weight:700;">Lacak Pesanan Cepat</span>
-                    <span style="padding:3px 10px; border-radius:999px; background:rgba(56,189,248,0.22); color:#bae6fd; font-size:11px; font-weight:600;">Verifikasi Aman</span>
+                    <span class="ca-verify-badge">Verifikasi Aman</span>
                 </div>
 
                 @if ($lookupError)
@@ -963,7 +1054,7 @@
                             maxlength="4"
                             wire:model="phone_last4"
                             class="ca-dark-input"
-                            placeholder="Contoh: 7890 (opsional jika pakai UUID)"
+                            placeholder="Contoh: 7890 (opsional)"
                             autocomplete="off"
                         >
                         @error('phone_last4') <span style="display:block; margin-top:4px; font-size:11.5px; color:#fca5a5;">{{ $message }}</span> @enderror
@@ -980,15 +1071,15 @@
 
     {{-- 3. BENTO GRID: 4 LAYANAN + 4 KEUNGGULAN SISTEM --}}
     <section id="sec-layanan" aria-labelledby="heading-layanan">
-        <div class="ca-sec-center">
+        <div class="ca-sec-center ca-reveal">
             <span class="ca-sec-pill">Layanan &amp; Keunggulan</span>
             <h2 id="heading-layanan" class="ca-sec-h2">Solusi Cetak <span class="ca-hero-italic">Lengkap</span> untuk {{ $shop->shop_name }}</h2>
             <p class="ca-sec-p">Klik kategori layanan untuk langsung membuka formulir pemesanan dengan spesifikasi khusus produk tersebut.</p>
         </div>
 
         <div class="ca-bento-grid">
-            @foreach ($services as $svc)
-                <a href="{{ route('public.order', ['category' => $svc['code']]) }}" class="ca-bento-card {{ $svc['featured'] ? 'featured' : '' }}">
+            @foreach ($services as $idx => $svc)
+                <a href="{{ route('public.order', ['category' => $svc['code']]) }}" class="ca-bento-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }} {{ $svc['featured'] ? 'featured' : '' }}">
                     <div>
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <span class="ca-bento-icon" aria-hidden="true">
@@ -1002,7 +1093,7 @@
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6l-6 7H7a3 3 0 0 1-3-3V7Z" /><path d="M14 20v-4a3 3 0 0 1 3-3h3" /></svg>
                                 @endif
                             </span>
-                            <span style="font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; {{ $svc['featured'] ? 'background:rgba(255,255,255,0.2); color:#fff;' : 'background:#f0f9ff; color:#0369a1;' }}">
+                            <span style="font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; white-space:nowrap; {{ $svc['featured'] ? 'background:rgba(255,255,255,0.2); color:#fff;' : 'background:#f0f9ff; color:#0369a1;' }}">
                                 {{ $svc['tag'] }}
                             </span>
                         </div>
@@ -1017,8 +1108,8 @@
                 </a>
             @endforeach
 
-            @foreach ($advantages as $adv)
-                <div class="ca-bento-card">
+            @foreach ($advantages as $idx => $adv)
+                <div class="ca-bento-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }}">
                     <div>
                         <span class="ca-bento-icon" aria-hidden="true">
                             @if ($adv['icon'] === 'shield')
@@ -1041,13 +1132,13 @@
 
     {{-- 4. 3-STEP ELEVATED WORKFLOW --}}
     <section id="sec-alur" aria-labelledby="heading-alur">
-        <div class="ca-sec-center">
+        <div class="ca-sec-center ca-reveal">
             <h2 id="heading-alur" class="ca-sec-h2">Pesan Kemasan Custom Jadi <span class="ca-hero-italic">Sederhana</span></h2>
             <p class="ca-sec-p">Alur pemesanan terstruktur dari pengajuan spesifikasi hingga pengambilan hasil cetak.</p>
         </div>
 
         <div class="ca-journey-grid">
-            <div class="ca-j-card">
+            <div class="ca-j-card ca-reveal ca-delay-1">
                 <span class="tag tag-info" style="margin-bottom:12px;">Langkah 01</span>
                 <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">Pilih Produk &amp; Unggah Logo</h3>
                 <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
@@ -1055,7 +1146,7 @@
                 </p>
             </div>
 
-            <div class="ca-j-card elevated">
+            <div class="ca-j-card elevated ca-reveal ca-delay-2">
                 <img src="{{ asset('images/landing/hero-3d-packaging.jpg') }}" alt="" class="ca-j-orb" aria-hidden="true">
                 <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.2); font-size:11.5px; font-weight:600; margin-bottom:12px;">Langkah 02</span>
                 <h3 style="margin:0 0 8px; font-size:19px; font-weight:700;">Review Harga &amp; ACC Mockup</h3>
@@ -1068,7 +1159,7 @@
                 </a>
             </div>
 
-            <div class="ca-j-card">
+            <div class="ca-j-card ca-reveal ca-delay-3">
                 <span class="tag tag-info" style="margin-bottom:12px;">Langkah 03</span>
                 <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">Produksi &amp; Serah Terima</h3>
                 <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
@@ -1080,7 +1171,7 @@
 
     {{-- 5. GALERI HASIL PRODUKSI NYATA --}}
     <section id="sec-galeri" aria-labelledby="heading-galeri">
-        <div class="ca-sec-head" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:18px;">
+        <div class="ca-sec-head ca-reveal" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:18px;">
             <div>
                 <h2 id="heading-galeri" class="ca-sec-h2">Hasil Produksi <span class="ca-hero-italic">Nyata</span> Kami</h2>
                 <p class="ca-sec-p">Portofolio sablon kemasan dan cup yang dikerjakan tim produksi {{ $shop->shop_name }}.</p>
@@ -1089,13 +1180,13 @@
         </div>
 
         <div class="ca-gallery-grid">
-            @foreach ($galleryItems as $gal)
-                <div class="ca-gal-card">
+            @foreach ($galleryItems as $idx => $gal)
+                <div class="ca-gal-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }}">
                     <div class="ca-gal-frame">
                         <img src="{{ $gal['image'] }}" alt="{{ $gal['title'] }}" loading="lazy">
                     </div>
                     <div class="ca-gal-meta">
-                        <div>
+                        <div style="min-width:0;">
                             <div style="font-size:13.5px; font-weight:700; color:var(--text);">{{ $gal['title'] }}</div>
                             <div style="font-size:11.5px; color:var(--text-muted);">{{ $gal['caption'] }}</div>
                         </div>
@@ -1106,18 +1197,18 @@
         </div>
     </section>
 
-    {{-- 6. EDITORIAL PROMO SPLIT & BUSINESS INFO --}}
-    <section class="ca-editorial" aria-label="Konsultasi dan Lokasi Bisnis">
+    {{-- 6. EDITORIAL PROMO SPLIT & BUSINESS LOCATION --}}
+    <section class="ca-editorial ca-reveal" aria-label="Konsultasi dan Lokasi Bisnis">
         <img src="{{ asset('images/landing/hero-1.jpg') }}" alt="Hasil cup sablon {{ $shop->shop_name }}" class="ca-editorial-img" loading="lazy">
         <div>
             <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#0284c7; margin-bottom:6px;">
                 {{ $shop->shop_name }} | {{ $shop->address }}
             </div>
-            <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 30px); line-height:1.18; font-weight:700; letter-spacing:-0.02em; color:var(--text);">
+            <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 32px); line-height:1.18; font-weight:700; letter-spacing:-0.02em; color:var(--text);">
                 KEMASAN <span class="ca-hero-italic">Rapi</span> MENAIKKAN NILAI JUAL PRODUK ANDA
             </h2>
             <p style="margin:10px 0 0; font-size:14px; color:var(--text-secondary); line-height:1.65;">
-                Melayani pemesanan satuan maupun partai besar setiap hari. Konsultasikan spesifikasi bahan via WhatsApp <span class="mono">+{{ $shopWa }}</span> atau kunjungi gerai usaha kami secara langsung.
+                Melayani pemesanan satuan maupun partai besar setiap hari. Konsultasikan spesifikasi bahan via WhatsApp <span class="mono">+{{ $shopWa }}</span> atau kunjungi lokasi usaha kami di {{ $shop->address }}.
             </p>
 
             <a href="{{ route('public.order') }}" class="ca-promo-bar">
@@ -1147,4 +1238,35 @@
             Lacak
         </a>
     </div>
+
+    {{-- Smooth Staggered Scroll-Reveal Script --}}
+    <script>
+        (function () {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+            if (!('IntersectionObserver' in window)) {
+                return;
+            }
+            document.documentElement.classList.add('js-motion');
+            const initReveal = () => {
+                const els = document.querySelectorAll('.ca-reveal:not(.is-visible)');
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+                els.forEach((el) => observer.observe(el));
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initReveal, { once: true });
+            } else {
+                initReveal();
+            }
+            document.addEventListener('livewire:navigated', initReveal);
+        })();
+    </script>
 </div>

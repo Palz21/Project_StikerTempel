@@ -31,10 +31,12 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('Stiker Custom A3+')
             ->assertSee('hero-3d-packaging.jpg')
             ->assertSee('Lacak Pesanan Cepat')
+            ->assertSee('Jalan Wadung Asri No.141, Sidoarjo')
             ->assertSee('/order?category=STIKER')
             ->assertSee('/admin')
             ->assertDontSee('•')
             ->assertDontSee('·')
+            ->assertDontSee('ca-3d-float-dot')
             ->assertDontSee('Workshop')
             ->assertDontSee('workshop');
     }

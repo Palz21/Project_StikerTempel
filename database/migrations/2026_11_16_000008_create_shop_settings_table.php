@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('shop_name')->default('Cindy Advertising');
             $table->string('whatsapp_number', 25)->default('6281234567890');
-            $table->text('address')->default('Sidoarjo, Jawa Timur');
+            $table->text('address')->default('Jalan Wadung Asri No.141, Sidoarjo, Jawa Timur, Indonesia');
             $table->string('maps_url')->nullable();
             $table->text('bank_info')->default('BCA 1234567890 a.n. Cindy Advertising');
             $table->timestamps();

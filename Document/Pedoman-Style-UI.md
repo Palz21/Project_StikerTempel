@@ -108,7 +108,7 @@ Gunakan class standar berikut di seluruh view publik baru maupun hasil pembaruan
 | Komponen | Class Blade | Catatan Implementasi |
 | :--- | :--- | :--- |
 | **Header Sub-Halaman** | `.hero-band`, `.page-meta`, `.page-title`, `.page-sub` | Dipakai di `/order` dan `/track` untuk pengenal konteks halaman |
-| **Kartu Umum** | `.card`, `.card-header`, `.card-title`, `.card-sub` | Radius `16px`, padding `20px` (mobile) / `24px` (desktop), border `var(--hairline)` |
+| **Kartu Umum** | `.card`, `.ca-sweep-card`, `.card-header`, `.card-title`, `.card-sub` | Radius `16px`, padding `20px` (mobile) / `24px` (desktop), border `var(--hairline)`; tambahkan `.ca-sweep-card` hanya pada kartu non-dropdown |
 | **Grid Kategori** | `.cat-grid`, `.cat-tile`, `.cat-tile.selected` | 2 kolom mobile, 5 kolom desktop; border & background `--sky-soft` saat dipilih |
 | **Kontrol Formulir** | `.field`, `.label`, `.req`, `.input`, `.select`, `.textarea`, `.hint`, `.err` | Min height `40px`, radius `8px`, placeholder singkat agar tidak terpotong di `375px` |
 | **Tombol** | `.btn`, `.btn-primary`, `.btn-dark`, `.btn-outline`, `.btn-positive`, `.btn-danger-ghost` | Ukuran `.btn-sm` / default / `.btn-lg`, tambahan `.btn-pill` (`999px`) atau `.btn-block`, wajib `white-space: nowrap` |
@@ -122,9 +122,10 @@ Gunakan class standar berikut di seluruh view publik baru maupun hasil pembaruan
 ## 8. Aturan Elemen Terlarang (*Zero-Clutter Guardrails*)
 
 1. **Dilarang memakai em dash (`—`, `&mdash;`):** Seluruh pemisah di UI wajib memakai en dash (`–`, `&ndash;`).
-2. **Dilarang memakai titik biru dekoratif, label lokasi uppercase, & kapsul overlay gambar:** Elemen seperti `.ca-3d-float-dot`, `.ca-3d-float-badge`, `.ca-kicker`, `.ca-cobalt-pill`, maupun baris uppercase `Lokasi Percetakan ...` di atas judul promo tidak boleh dipakai lagi.
-3. **Dilarang memakai karakter middot (`•`, `·`)** sebagai pemisah teks di landing page atau elemen baru; gunakan spasi, pemisah garis `|`, atau tata letak kolom grid/flex (`gap`). *(Catatan: apabila melakukan pembaruan pada `order-tracker.blade.php` atau `public-order-form.blade.php`, ganti `<span>·</span>` yang tersisa dengan `|` atau gap).*
-4. **Hindari pengulangan kata/label berlebihan** di dalam tombol dan kartu sempit mobile; pastikan badge/pill penting memiliki `white-space: nowrap; flex-shrink: 0;` dan kontainer header memakai `flex-wrap: wrap` bila judul panjang.
+2. **Dilarang memakai kata `Workshop` / `workshop`:** Seluruh penyebutan lokasi usaha di UI publik maupun admin menggunakan `Toko`, `gerai`, atau `percetakan`.
+3. **Dilarang memakai titik biru dekoratif, label lokasi uppercase, & kapsul overlay gambar:** Elemen seperti `.ca-3d-float-dot`, `.ca-3d-float-badge`, `.ca-kicker`, `.ca-cobalt-pill`, maupun baris uppercase `Lokasi Percetakan ...` di atas judul promo tidak boleh dipakai lagi.
+4. **Dilarang memakai karakter middot (`•`, `·`)** di seluruh halaman publik maupun admin; gunakan spasi, pemisah garis `|`, en dash `&ndash;`, atau koma `, ` sesuai konteks.
+5. **Hindari pengulangan kata/label berlebihan** di dalam tombol dan kartu sempit mobile; pastikan badge/pill penting memiliki `white-space: nowrap; flex-shrink: 0;` dan kontainer header memakai `flex-wrap: wrap` bila judul panjang.
 
 ---
 
@@ -132,9 +133,9 @@ Gunakan class standar berikut di seluruh view publik baru maupun hasil pembaruan
 
 1. **Light Sweep (Wajib di Semua Blade & UI):**
    - Efek pantulan cahaya specular dua pita (`rgba(255, 255, 255, 0.88)` + `rgba(56, 189, 248, 0.24)`) melalui pseudo-elemen `::after` saat hover pada tombol/kartu serta `::before` ambient sweep halus pada `.btn-glow`.
-   - Halaman publik ([public-layout.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/public-layout.css) & [landing.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/landing.css)): diterapkan ke `.btn`, `.nav-link`, `.hero-band`, `.cat-tile`, `.proof-sheet`, serta kartu landing (`.ca-3d-stage`, `.ca-glass-light`, `.ca-glass-dark`, `.ca-bento-card`, `.ca-j-card`, `.ca-gal-card`, `.ca-editorial`, `.ca-promo-bar`).
-   - Panel Admin Filament ([custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)): diterapkan ke `.fi-btn`, `.fi-wi-stats-overview-stat`, dan `.ca-dash-card`. Jangan pasang `overflow: hidden` ke container `.card` atau `.fi-section` yang menampung dropdown agar select tidak terpotong.
-   - Light Sweep tidak dimatikan pada `prefers-reduced-motion` agar interaksi hover tetap responsif.
+   - Halaman publik ([public-layout.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/public-layout.css) & [landing.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/landing.css)): diterapkan ke `.btn`, `.nav-link`, `.hero-band`, `.cat-tile`, `.proof-sheet`, `.ca-sweep-card`, serta kartu landing (`.ca-3d-stage`, `.ca-glass-light`, `.ca-glass-dark`, `.ca-bento-card`, `.ca-j-card`, `.ca-gal-card`, `.ca-editorial`, `.ca-promo-bar`).
+   - Panel Admin Filament ([custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)): diterapkan ke `.fi-btn`, `.fi-wi-stats-overview-stat`, `.ca-hero`, `.ca-card`, `.ca-stage-card`, dan `.ca-btn`. Jangan pasang `overflow: hidden` ke container `.card` yang berisi `<select>` atau `.fi-section` agar dropdown tidak terpotong.
+   - Font panel Filament disamakan ke `Plus Jakarta Sans` pada [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php), dan Light Sweep tidak dimatikan pada `prefers-reduced-motion`.
 2. **Lenis Smooth Scroll (Wajib di Semua Blade & UI):**
    - Dimuat lokal lewat [lenis-scripts.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/lenis-scripts.blade.php) (`public/vendor/lenis/lenis.min.js`, `data-navigate-once`), di-include pada `public.blade.php` dan hook `panels::body.end` di [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php).
    - Wajib mengecualikan modal, dropdown panel, `<select>`, `<textarea>`, dan `[data-lenis-prevent]` melalui opsi `prevent`, serta memanggil `resize()` / reset scroll di `livewire:navigated`. Hindari `html { scroll-behavior: smooth; }` di CSS agar tidak bentrok dengan Lenis.

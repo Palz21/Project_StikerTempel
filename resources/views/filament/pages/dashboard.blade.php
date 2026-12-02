@@ -12,9 +12,9 @@
             <div>
                 <div class="ca-meta">
                     <span>Ringkasan operasional</span>
-                    <span>·</span>
+                    <span style="opacity:0.45;" aria-hidden="true">|</span>
                     <span class="ca-mono">{{ $periodLabel }}</span>
-                    <span>·</span>
+                    <span style="opacity:0.45;" aria-hidden="true">|</span>
                     <span class="ca-pill-sky">{{ $userRoleLabel }}</span>
                 </div>
                 <h1 class="ca-hero-title">Meja Kerja Cindy Advertising</h1>
@@ -24,7 +24,7 @@
             </div>
 
             <div class="ca-actions">
-                <a href="{{ OrderResource::getUrl('create') }}" class="ca-btn ca-btn-primary">
+                <a href="{{ OrderResource::getUrl('create') }}" wire:navigate class="ca-btn ca-btn-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />
                     </svg>
@@ -49,7 +49,7 @@
             </div>
 
             @if ($isOwner)
-                <a href="{{ CashFlowResource::getUrl('index') }}" class="ca-card ca-card-highlight ca-card-link">
+                <a href="{{ CashFlowResource::getUrl('index') }}" wire:navigate class="ca-card ca-card-highlight ca-card-link">
                     <div class="ca-kpi-label" style="color: var(--ca-sky-dark);">
                         <span>Laba bersih</span>
                         <span class="ca-pill-sky">Owner</span>
@@ -60,20 +60,20 @@
                     <div class="ca-kpi-foot">Pengeluaran Rp{{ number_format($summary['expense'], 0, ',', '.') }}</div>
                 </a>
             @else
-                <a href="{{ OrderResource::getUrl('index') }}" class="ca-card ca-card-highlight ca-card-link">
+                <a href="{{ OrderResource::getUrl('index') }}" wire:navigate class="ca-card ca-card-highlight ca-card-link">
                     <div class="ca-kpi-label" style="color: var(--ca-sky-dark);"><span>Pesanan aktif berjalan</span></div>
                     <div class="ca-kpi-value" style="color: #0284c7;">{{ $activeOrdersCount }}</div>
                     <div class="ca-kpi-foot">Belum selesai dan belum dibatalkan</div>
                 </a>
             @endif
 
-            <a href="{{ OrderResource::getUrl('index', ['activeTab' => 'unpaid']) }}" class="ca-card ca-card-link">
+            <a href="{{ OrderResource::getUrl('index', ['activeTab' => 'unpaid']) }}" wire:navigate class="ca-card ca-card-link">
                 <div class="ca-kpi-label"><span>Total piutang aktif</span></div>
                 <div class="ca-kpi-value">Rp{{ number_format($summary['active_receivables'], 0, ',', '.') }}</div>
                 <div class="ca-kpi-foot">Sisa tagihan pelanggan belum lunas</div>
             </a>
 
-            <a href="{{ OrderResource::getUrl('index', ['activeTab' => 'pending_review']) }}" class="ca-card ca-card-link">
+            <a href="{{ OrderResource::getUrl('index', ['activeTab' => 'pending_review']) }}" wire:navigate class="ca-card ca-card-link">
                 <div class="ca-kpi-label"><span>Perlu tindakan segera</span></div>
                 <div class="ca-kpi-value" style="color: {{ $summary['needs_action_count'] > 0 ? '#d97706' : '#059669' }};">
                     {{ $summary['needs_action_count'] }}
@@ -135,7 +135,7 @@
                     <div class="ca-section-head">
                         <div>
                             <h2 class="ca-section-title">Antrean tahap produksi</h2>
-                            <p class="ca-section-sub">Distribusi pesanan aktif di setiap tahap kerja workshop</p>
+                            <p class="ca-section-sub">Distribusi pesanan aktif di setiap tahap kerja toko</p>
                         </div>
                     </div>
 
@@ -147,7 +147,7 @@
                             [OrderStatus::IN_PROGRESS, 'production'],
                             [OrderStatus::READY_FOR_PICKUP, 'ready'],
                         ] as [$stage, $tab])
-                            <a href="{{ OrderResource::getUrl('index', ['activeTab' => $tab]) }}" class="ca-stage-card">
+                            <a href="{{ OrderResource::getUrl('index', ['activeTab' => $tab]) }}" wire:navigate class="ca-stage-card">
                                 <div style="font-size: 12px; color: var(--ca-muted);">{{ $stage->label() }}</div>
                                 <div class="ca-kpi-value" style="margin-top: 8px;">{{ $stageCounts[$stage->value] ?? 0 }}</div>
                             </a>
@@ -174,7 +174,7 @@
                             <div>
                                 <div style="display:flex; justify-content:space-between; font-size:12px;">
                                     <span style="font-weight:500; color:var(--ca-ink);">{{ $catStat['label'] }}</span>
-                                    <span class="ca-mono" style="color:var(--ca-muted);">{{ $catStat['item_count'] }} item · {{ $pct }}%</span>
+                                    <span class="ca-mono" style="color:var(--ca-muted);">{{ $catStat['item_count'] }} item ({{ $pct }}%)</span>
                                 </div>
                                 <div class="ca-bar-track">
                                     <div class="ca-bar-fill" style="width: {{ max($catStat['item_count'] > 0 ? 6 : 0, $pct) }}%;"></div>
@@ -187,7 +187,7 @@
                 <div class="ca-card">
                     <div class="ca-section-head" style="margin-bottom: 8px;">
                         <h2 class="ca-section-title">Stok bahan menipis</h2>
-                        <a href="{{ RawMaterialResource::getUrl('index', ['activeTab' => 'low_stock']) }}" class="ca-link">Lihat semua</a>
+                        <a href="{{ RawMaterialResource::getUrl('index', ['activeTab' => 'low_stock']) }}" wire:navigate class="ca-link">Lihat semua</a>
                     </div>
 
                     @if ($lowStockMaterials->isEmpty())
@@ -216,7 +216,7 @@
                     <h2 class="ca-section-title">Pesanan terbaru</h2>
                     <p class="ca-section-sub">Klik kode nota untuk membuka detail item, mockup, dan catatan pembayaran</p>
                 </div>
-                <a href="{{ OrderResource::getUrl('index') }}" class="ca-link">Buka semua pesanan</a>
+                <a href="{{ OrderResource::getUrl('index') }}" wire:navigate class="ca-link">Buka semua pesanan</a>
             </div>
 
             @if ($recentOrders->isEmpty())
@@ -237,7 +237,7 @@
                             @foreach ($recentOrders as $order)
                                 <tr>
                                     <td>
-                                        <a href="{{ OrderResource::getUrl('edit', ['record' => $order]) }}" class="ca-link ca-mono">
+                                        <a href="{{ OrderResource::getUrl('edit', ['record' => $order]) }}" wire:navigate class="ca-link ca-mono">
                                             {{ $order->order_code }}
                                         </a>
                                     </td>

@@ -64,25 +64,25 @@ class OrderUiHelper
         $cat = $category instanceof ServiceCategory ? $category : ServiceCategory::tryFrom((string) $category);
 
         return match ($cat) {
-            ServiceCategory::CUP => implode(' • ', array_filter([
+            ServiceCategory::CUP => implode(', ', array_filter([
                 ! empty($specs['size']) ? "Ukuran {$specs['size']}" : null,
                 ! empty($specs['cupType']) ? "Model {$specs['cupType']}" : null,
                 ! empty($specs['colorCount']) ? "{$specs['colorCount']} Warna" : null,
                 ! empty($specs['lidType']) ? "Tutup: {$specs['lidType']}" : null,
             ])),
-            ServiceCategory::PLASTIK => implode(' • ', array_filter([
+            ServiceCategory::PLASTIK => implode(', ', array_filter([
                 ! empty($specs['size']) ? "Ukuran {$specs['size']}" : null,
                 ! empty($specs['plasticColor']) ? "Warna {$specs['plasticColor']}" : null,
                 ! empty($specs['colorCount']) ? "{$specs['colorCount']} Warna" : null,
                 ! empty($specs['sides']) ? (string) $specs['sides'] : null,
             ])),
-            ServiceCategory::DTF_BAJU => implode(' • ', array_filter([
+            ServiceCategory::DTF_BAJU => implode(', ', array_filter([
                 ! empty($specs['apparelType']) ? (string) $specs['apparelType'] : null,
-                ! empty($specs['bringOwnApparel']) ? 'Bawa Pakaian Sendiri' : 'Termasuk Pakaian Workshop',
+                ! empty($specs['bringOwnApparel']) ? 'Bawa Pakaian Sendiri' : 'Termasuk Pakaian Toko',
                 ! empty($specs['printArea']) ? "Area {$specs['printArea']}" : null,
                 ! empty($specs['sizeBreakdown']) ? "Rincian: {$specs['sizeBreakdown']}" : null,
             ])),
-            ServiceCategory::STIKER => implode(' • ', array_filter([
+            ServiceCategory::STIKER => implode(', ', array_filter([
                 ! empty($specs['material']) ? "Bahan {$specs['material']}" : null,
                 ! empty($specs['size']) ? "Ukuran {$specs['size']}" : null,
                 ! empty($specs['cutType']) ? "Potong {$specs['cutType']}" : null,
@@ -529,7 +529,7 @@ class OrderUiHelper
                 OrderStatus::PENDING_REVIEW => 'Pesanan Anda telah kami terima dan sedang kami tinjau spesifikasi serta estimasi biayanya.',
                 OrderStatus::WAITING_ACC_PAYMENT => 'Pesanan Anda sudah terkonfirmasi. Silakan cek pratinjau desain (ACC/revisi) dan rincian pembayaran pada tautan pelacakan di bawah.',
                 OrderStatus::PRODUCTION_QUEUE => 'Desain telah disetujui dan pesanan Anda sudah masuk *Antrean Produksi*.',
-                OrderStatus::IN_PROGRESS => 'Pesanan Anda saat ini sedang dalam *Proses Pengerjaan* di workshop kami.',
+                OrderStatus::IN_PROGRESS => 'Pesanan Anda saat ini sedang dalam *Proses Pengerjaan* di toko kami.',
                 OrderStatus::READY_FOR_PICKUP => 'Kabar gembira! Pesanan Anda telah selesai dikerjakan dan *Siap Diambil / Dikirim*.',
                 OrderStatus::COMPLETED => 'Terima kasih! Pesanan Anda telah selesai dan diserahkan. Kami tunggu kerja sama berikutnya.',
                 OrderStatus::CANCELLED => "Pesanan Anda telah dibatalkan. Alasan: {$order->cancel_reason}",

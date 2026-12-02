@@ -11,7 +11,7 @@ enum PickupMethod: string
     public function label(): string
     {
         return match ($this) {
-            self::SELF_PICKUP => 'Ambil Sendiri di Workshop',
+            self::SELF_PICKUP => 'Ambil Sendiri di Toko',
             self::INSTANT_COURIER => 'Kurir Instan',
             self::EXPEDITION => 'Ekspedisi / Kargo',
         };

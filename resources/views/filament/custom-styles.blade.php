@@ -545,17 +545,23 @@
         font-family: inherit;
     }
 
-    /* === Global Light Sweep Effect (Filament Admin Controls & Stat Cards) === */
+    /* === Global Light Sweep Effect (Filament Admin Controls, Custom Hero & Cards) === */
     .fi-btn,
     .fi-wi-stats-overview-stat,
-    .ca-dash-card,
-    .fi-sidebar-item-button {
+    .fi-sidebar-item-button,
+    .ca-hero,
+    .ca-card,
+    .ca-stage-card,
+    .ca-btn {
         position: relative;
         overflow: hidden;
     }
     .fi-btn::after,
+    .ca-btn::after,
     .fi-wi-stats-overview-stat::after,
-    .ca-dash-card::after {
+    .ca-hero::after,
+    .ca-card::after,
+    .ca-stage-card::after {
         content: '';
         position: absolute;
         inset: 0;
@@ -566,16 +572,23 @@
         z-index: 1;
     }
     .fi-wi-stats-overview-stat::after,
-    .ca-dash-card::after {
+    .ca-hero::after,
+    .ca-card::after,
+    .ca-stage-card::after {
         background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.85) 46%, rgba(56, 189, 248, 0.22) 56%, transparent 78%);
     }
     .dark .fi-wi-stats-overview-stat::after,
-    .dark .ca-dash-card::after {
+    .dark .ca-hero::after,
+    .dark .ca-card::after,
+    .dark .ca-stage-card::after {
         background: linear-gradient(110deg, transparent 20%, rgba(125, 211, 252, 0.22) 48%, rgba(255, 255, 255, 0.14) 56%, transparent 78%);
     }
     .fi-btn:hover::after,
+    .ca-btn:hover::after,
     .fi-wi-stats-overview-stat:hover::after,
-    .ca-dash-card:hover::after {
+    .ca-hero:hover::after,
+    .ca-card:hover::after,
+    .ca-stage-card:hover::after {
         transform: translateX(145%) skewX(-18deg);
     }
 </style>

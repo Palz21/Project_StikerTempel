@@ -429,9 +429,17 @@ a { color: inherit; text-decoration: none; }
 .nav-link:hover::after {
     transform: translateX(145%) skewX(-22deg);
 }
+.hero-band,
+.cat-tile,
+.proof-sheet,
+.ca-sweep-card {
+    position: relative;
+    overflow: hidden;
+}
 .hero-band::after,
 .cat-tile::after,
-.proof-sheet::after {
+.proof-sheet::after,
+.ca-sweep-card::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -446,7 +454,8 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-band:hover::after,
 .cat-tile:hover::after,
-.proof-sheet:hover::after {
+.proof-sheet:hover::after,
+.ca-sweep-card:hover::after {
     transform: translateX(145%) skewX(-18deg);
 }
 .btn:active:not(:disabled) { transform: scale(0.98); }

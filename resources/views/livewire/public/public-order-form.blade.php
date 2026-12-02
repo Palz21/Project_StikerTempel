@@ -2,13 +2,21 @@
     <div class="hero-band">
         <div class="page-meta">
             <span>{{ $shop->shop_name }}</span>
-            <span>·</span>
+            <span style="opacity:0.45;" aria-hidden="true">|</span>
             <span>Pemesanan pre-order tanpa login</span>
         </div>
         <h1 class="page-title">Formulir pesanan cetak custom</h1>
         <p class="page-sub">
             Pilih layanan gelas cup, plastik kemasan, sablon DTF, atau stiker di bawah ini. Setelah dikirim, Anda langsung mendapat tautan pribadi untuk memantau progres dan menyetujui desain.
         </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+            <a href="{{ route('public.home') }}" wire:navigate class="btn btn-outline btn-sm">
+                &larr; Kembali ke Beranda
+            </a>
+            <a href="{{ route('public.home') }}#lacak-pesanan" wire:navigate class="btn btn-outline btn-sm">
+                Cek Status Pesanan
+            </a>
+        </div>
     </div>
 
     @if ($errorMessage)
@@ -193,7 +201,7 @@
                                     <div class="field span-full">
                                         <label style="display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--text); cursor:pointer;">
                                             <input type="checkbox" wire:model="items.{{ $idx }}.specs.bringOwnApparel" style="width:16px; height:16px; accent-color:var(--accent);">
-                                            <span>Membawa kaos atau pakaian polosan sendiri ke workshop</span>
+                                            <span>Membawa kaos atau pakaian polosan sendiri ke toko</span>
                                         </label>
                                     </div>
                                     <div class="field span-full">
@@ -257,7 +265,7 @@
 
         {{-- Right sticky summary & submission rail --}}
         <aside class="sticky-rail">
-            <div class="card">
+            <div class="card ca-sweep-card">
                 <h2 class="card-title" style="margin-bottom:12px;">Ringkasan pesanan</h2>
 
                 <div class="stat-line">
@@ -281,7 +289,7 @@
                 </button>
             </div>
 
-            <div class="card" style="margin-bottom:0;">
+            <div class="card ca-sweep-card" style="margin-bottom:0;">
                 <h3 class="card-title" style="font-size:14px; margin-bottom:10px;">Alur setelah kirim</h3>
                 <ol style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:13px; display:flex; flex-direction:column; gap:8px;">
                     <li>Anda langsung menerima tautan nota digital pribadi.</li>

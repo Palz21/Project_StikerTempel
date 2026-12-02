@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Cindy Advertising')
             ->brandLogo(fn () => view('filament.brand-logo'))
             ->brandLogoHeight('2rem')
-            ->font('DM Sans')
+            ->font('Plus Jakarta Sans')
             ->sidebarWidth('16.5rem')
             ->maxContentWidth('full')
             ->colors([

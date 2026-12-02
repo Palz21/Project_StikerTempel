@@ -185,7 +185,7 @@ class OrderResource extends Resource
                         Forms\Components\Placeholder::make('workflow_status_info')
                             ->label('Tahap Pengerjaan')
                             ->content(fn (?Order $record): string => $record
-                                ? $record->status->label().($record->stock_deducted ? ' • Stok Terpotong' : '')
+                                ? $record->status->label().($record->stock_deducted ? ' | Stok Terpotong' : '')
                                 : '-'),
 
                         Forms\Components\Placeholder::make('design_status_info')
@@ -197,7 +197,7 @@ class OrderResource extends Resource
                         Forms\Components\Placeholder::make('payment_summary_info')
                             ->label('Status Pembayaran')
                             ->content(fn (?Order $record): string => $record
-                                ? 'Total Rp'.number_format($record->total_price, 0, ',', '.').' • '.$record->payment_status_label
+                                ? 'Total Rp'.number_format($record->total_price, 0, ',', '.').' | '.$record->payment_status_label
                                 : '-'),
                     ]),
             ]);
@@ -331,7 +331,7 @@ class OrderResource extends Resource
                 && $record->total_price > 0
                 && ! $record->is_fully_paid)
             ->modalHeading(fn (Order $record): string => "Catat Pembayaran – {$record->order_code}")
-            ->modalDescription(fn (Order $record): string => "Pelanggan: {$record->customer_name} • Sisa Tagihan: Rp"
+            ->modalDescription(fn (Order $record): string => "Pelanggan: {$record->customer_name} | Sisa Tagihan: Rp"
                 .number_format($record->remaining_balance, 0, ',', '.'))
             ->modalSubmitActionLabel('Simpan Pembayaran')
             ->form([
@@ -411,7 +411,7 @@ class OrderResource extends Resource
             ->modalDescription(function (Order $record): string {
                 $desc = "Status saat ini: {$record->status->label()}";
                 if ($record->remaining_balance > 0) {
-                    $desc .= ' • Sisa Tagihan: Rp'.number_format($record->remaining_balance, 0, ',', '.');
+                    $desc .= ' | Sisa Tagihan: Rp'.number_format($record->remaining_balance, 0, ',', '.');
                 }
 
                 return $desc;

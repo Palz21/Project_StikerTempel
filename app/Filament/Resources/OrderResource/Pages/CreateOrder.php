@@ -61,7 +61,7 @@ class CreateOrder extends CreateRecord
         return Notification::make()
             ->success()
             ->title("Pesanan {$order->order_code} berhasil dibuat")
-            ->body("Tahap: {$order->status->label()} • {$order->payment_status_label}")
+            ->body("Tahap: {$order->status->label()} | {$order->payment_status_label}")
             ->actions([
                 NotificationAction::make('sendWa')
                     ->label('Buka WhatsApp Pelanggan')

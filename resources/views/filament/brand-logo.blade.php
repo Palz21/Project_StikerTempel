@@ -16,6 +16,6 @@
     </span>
     <span class="ca-brand-text">
         <span class="ca-brand-title">Cindy Advertising</span>
-        <span class="ca-brand-sub">Workshop Percetakan</span>
+        <span class="ca-brand-sub">Toko Percetakan</span>
     </span>
 </div>

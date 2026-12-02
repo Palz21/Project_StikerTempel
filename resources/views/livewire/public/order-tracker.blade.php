@@ -39,13 +39,21 @@
             <div>
                 <div class="page-meta" style="margin-bottom:4px;">
                     <span>Nota pelacakan</span>
-                    <span>·</span>
+                    <span style="opacity:0.45;" aria-hidden="true">|</span>
                     <span class="mono">{{ $order->created_at?->format('d M Y, H:i') }}</span>
                 </div>
                 <h1 class="page-title mono" style="font-size:26px;">{{ $order->order_code }}</h1>
                 <p class="card-sub" style="margin-top:4px;">
                     Pemesan: <strong style="font-weight:500; color:var(--text);">{{ $order->customer_name }}</strong>
                 </p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                    <a href="{{ route('public.home') }}" wire:navigate class="btn btn-outline btn-sm">
+                        &larr; Beranda
+                    </a>
+                    <a href="{{ route('public.order') }}" wire:navigate class="btn btn-outline btn-sm">
+                        Buat Pesanan Baru
+                    </a>
+                </div>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -118,7 +126,7 @@
                             </a>
                         </div>
                         <div class="proof-meta">
-                            <span class="mono">Proof {{ $order->order_code }} · Versi v{{ $order->revisions->first()?->version ?? 1 }}</span>
+                            <span class="mono">Proof {{ $order->order_code }} &ndash; Versi v{{ $order->revisions->first()?->version ?? 1 }}</span>
                             <a href="{{ $mockupUrl }}" target="_blank" rel="noopener" style="color:var(--accent-ink); font-weight:500;">
                                 Buka ukuran penuh
                             </a>
@@ -212,7 +220,7 @@
                 @endif
             </section>
 
-            <section class="card" style="margin-bottom:0;">
+            <section class="card ca-sweep-card" style="margin-bottom:0;">
                 <div class="card-header">
                     <h2 class="card-title">Rincian item pesanan</h2>
                 </div>
@@ -222,7 +230,7 @@
                             <div>
                                 <div style="font-weight:500; color:var(--text);">{{ $item->item_name }}</div>
                                 <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">
-                                    {{ $item->category->label() }} · {{ OrderUiHelper::formatSpecs($item->category, $item->specs) }}
+                                    {{ $item->category->label() }} &ndash; {{ OrderUiHelper::formatSpecs($item->category, $item->specs) }}
                                 </div>
                             </div>
                             <div style="text-align:right;">
@@ -243,7 +251,7 @@
 
         {{-- Right Sticky Rail: Payment Ledger & Pickup / WA --}}
         <aside class="sticky-rail">
-            <section class="card">
+            <section class="card ca-sweep-card">
                 <div class="card-header" style="margin-bottom:8px;">
                     <h2 class="card-title">Ringkasan tagihan</h2>
                     @if ($order->total_price > 0)
@@ -299,12 +307,13 @@
                 @endif
             </section>
 
-            <section class="card" style="margin-bottom:0;">
+            <section class="card ca-sweep-card" style="margin-bottom:0;">
                 <h2 class="card-title" style="margin-bottom:12px;">Pengambilan & bantuan</h2>
                 <div style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">
                     <div>Metode: <strong style="font-weight:500; color:var(--text);">{{ $order->pickup_method->label() }}</strong></div>
                     @if ($order->pickup_method === PickupMethod::SELF_PICKUP)
-                        <div style="margin-top:4px;">Workshop: {{ $shop->address }}</div>
+                        <div style="margin-top:4px;">Toko: {{ $shop->address }}</div>
+                        <div style="margin-top:4px; color:var(--text-muted);" class="mono">Buka Senin–Sabtu, 08.00–17.00 WIB</div>
                         @if ($shop->maps_url)
                             <div style="margin-top:10px;">
                                 <a href="{{ $shop->maps_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">

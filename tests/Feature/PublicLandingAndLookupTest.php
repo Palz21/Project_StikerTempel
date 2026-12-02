@@ -126,6 +126,15 @@ class PublicLandingAndLookupTest extends TestCase
         $this->get('/order?category=STIKER')
             ->assertOk()
             ->assertSee('Bahan stiker')
-            ->assertSee('Jenis cutting');
+            ->assertSee('Jenis cutting')
+            ->assertSee('Ambil Sendiri di Toko')
+            ->assertSee('ca-sweep-card')
+            ->assertSee('Kembali ke Beranda')
+            ->assertDontSee('•')
+            ->assertDontSee('·')
+            ->assertDontSee('—')
+            ->assertDontSee('&mdash;')
+            ->assertDontSee('Workshop')
+            ->assertDontSee('workshop');
     }
 }

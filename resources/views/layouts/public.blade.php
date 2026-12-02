@@ -8,7 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/public-layout.css') }}?v={{ filemtime(public_path('css/public-layout.css')) }}">
-    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
+    @if (request()->routeIs('public.home'))
+        <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
+    @endif
     @livewireStyles
 </head>
 <body>
@@ -28,10 +30,10 @@
                 </a>
 
                 <nav class="nav-center" aria-label="Navigasi Utama">
-                    <a href="{{ route('public.home') }}#sec-layanan">Layanan</a>
-                    <a href="{{ route('public.home') }}#sec-galeri">Hasil Cetak</a>
-                    <a href="{{ route('public.home') }}#sec-alur">Cara Pesan</a>
-                    <a href="{{ route('public.home') }}#lacak-pesanan">Lacak Pesanan</a>
+                    <a href="{{ route('public.home') }}#sec-layanan" @if (! request()->routeIs('public.home')) wire:navigate @endif>Layanan</a>
+                    <a href="{{ route('public.home') }}#sec-galeri" @if (! request()->routeIs('public.home')) wire:navigate @endif>Hasil Cetak</a>
+                    <a href="{{ route('public.home') }}#sec-alur" @if (! request()->routeIs('public.home')) wire:navigate @endif>Cara Pesan</a>
+                    <a href="{{ route('public.home') }}#lacak-pesanan" @if (! request()->routeIs('public.home')) wire:navigate @endif>Lacak Pesanan</a>
                 </nav>
 
                 <div class="nav-actions">

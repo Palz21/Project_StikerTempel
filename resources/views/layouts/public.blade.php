@@ -214,22 +214,6 @@
             gap: 8px;
             flex-shrink: 0;
         }
-        .nav-admin-link {
-            display: none;
-            align-items: center;
-            height: 36px;
-            padding: 0 14px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            white-space: nowrap;
-            transition: background-color 160ms var(--ease), color 160ms var(--ease);
-        }
-        .nav-admin-link:hover { background: var(--sky-soft); color: var(--accent-ink); }
-        @media (min-width: 600px) {
-            .nav-admin-link { display: inline-flex; }
-        }
         .nav-link {
             display: inline-flex;
             align-items: center;
@@ -636,12 +620,11 @@
                 <nav class="nav-center" aria-label="Navigasi Utama">
                     <a href="{{ route('public.home') }}#sec-layanan">Layanan</a>
                     <a href="{{ route('public.home') }}#sec-galeri">Hasil Cetak</a>
-                    <a href="{{ route('public.home') }}#sec-alur">Alur Pesan</a>
+                    <a href="{{ route('public.home') }}#sec-alur">Cara Pesan</a>
                     <a href="{{ route('public.home') }}#lacak-pesanan">Lacak Pesanan</a>
                 </nav>
 
                 <div class="nav-actions">
-                    <a href="{{ url('/admin') }}" class="nav-admin-link">Masuk Admin</a>
                     <a href="{{ route('public.order') }}" class="nav-link">
                         <span>Pesan Sekarang</span>
                     </a>
@@ -655,7 +638,12 @@
     </main>
 
     <footer class="footer">
-        {{ $shopHeader->shop_name }} &mdash; {{ $shopHeader->address }}
+        <div>{{ $shopHeader->shop_name }} &mdash; {{ $shopHeader->address }}</div>
+        <div style="margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;">
+            <span style="white-space: nowrap;">Buka Senin–Sabtu, 08.00–17.00 WIB</span>
+            <span style="opacity: 0.45;" aria-hidden="true">|</span>
+            <a href="{{ url('/admin') }}" style="color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">Portal Staf / Admin</a>
+        </div>
     </footer>
 
     @livewireScripts

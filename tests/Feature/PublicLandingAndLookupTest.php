@@ -16,6 +16,11 @@ class PublicLandingAndLookupTest extends TestCase
 
     public function test_landing_page_renders_four_services_dynamic_shop_info_and_entry_links(): void
     {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Jalan Wadung Asri No.141, Sidoarjo, Jawa Timur, Indonesia')
+            ->assertSee('Senin–Sabtu, 08.00–17.00 WIB');
+
         ShopSetting::current()->update([
             'shop_name' => 'Cindy Advertising Sidoarjo',
             'address' => 'Jl. Majapahit No. 88, Sidoarjo',
@@ -30,13 +35,18 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('Sablon DTF Baju')
             ->assertSee('Stiker Custom A3+')
             ->assertSee('hero-3d-packaging.jpg')
-            ->assertSee('Lacak Pesanan Cepat')
-            ->assertSee('Jalan Wadung Asri No.141, Sidoarjo')
+            ->assertSee('Cek Status Pesanan')
             ->assertSee('/order?category=STIKER')
             ->assertSee('/admin')
+            ->assertSee('Portal Staf / Admin')
             ->assertDontSee('•')
             ->assertDontSee('·')
             ->assertDontSee('ca-3d-float-dot')
+            ->assertDontSee('ca-kicker')
+            ->assertDontSee('ca-cobalt-pill')
+            ->assertDontSee('Pantau Produksi dan Pembayaran Tanpa Login')
+            ->assertDontSee('Mitra Kemasan Bisnis Anda')
+            ->assertDontSee('Masuk Panel Admin / Owner')
             ->assertDontSee('Workshop')
             ->assertDontSee('workshop');
     }

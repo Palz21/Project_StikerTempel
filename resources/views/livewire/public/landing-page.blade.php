@@ -148,18 +148,6 @@
             background: rgba(2, 132, 199, 0.28);
         }
 
-        .ca-kicker {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.90);
-            border: 1px solid rgba(2, 132, 199, 0.22);
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--accent-ink);
-            margin-bottom: 14px;
-            backdrop-filter: blur(8px);
-        }
         .ca-hero-title {
             margin: 0;
             font-size: clamp(28px, 3.6vw, 54px);
@@ -424,19 +412,6 @@
             max-width: 720px;
             margin: 0 auto 28px;
         }
-        .ca-cobalt-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(186, 230, 253, 0.28);
-            font-size: 12px;
-            font-weight: 500;
-            color: #bae6fd;
-            margin-bottom: 12px;
-        }
         .ca-cobalt-title {
             margin: 0;
             font-size: clamp(22px, 2.8vw, 36px);
@@ -512,16 +487,6 @@
             gap: 8px;
             margin-bottom: 12px;
         }
-        .ca-verify-badge {
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(56, 189, 248, 0.22);
-            color: #bae6fd;
-            font-size: 11px;
-            font-weight: 600;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
         .ca-dark-input {
             width: 100%;
             min-height: 42px;
@@ -546,17 +511,6 @@
             text-align: center;
             max-width: 720px;
             margin: 0 auto 26px;
-        }
-        .ca-sec-pill {
-            display: inline-block;
-            padding: 4px 14px;
-            border-radius: 999px;
-            background: var(--sky-soft);
-            border: 1px solid var(--sky-border);
-            color: var(--accent-ink);
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 10px;
         }
         .ca-sec-h2 {
             margin: 0;
@@ -888,20 +842,16 @@
 
             {{-- Left Value Proposition --}}
             <div>
-                <div class="ca-kicker">
-                    Jalan Wadung Asri No.141, Sidoarjo | Mitra Kemasan Bisnis Anda
-                </div>
-
                 <h1 class="ca-hero-title">
-                    Cetak Kemasan <span class="ca-hero-italic">Custom</span> &amp; Sablon DTF Lebih <span class="ca-brush-mark">Terpantau</span>
+                    Cetak Kemasan <span class="ca-hero-italic">Custom</span> &amp; Sablon DTF untuk <span class="ca-brush-mark">Brand Anda</span>
                 </h1>
 
                 <div style="margin-top: 8px;">
-                    <span class="ca-brush-script">Rapi dari desain hingga pelunasan</span>
+                    <span class="ca-brush-script">Tampil lebih profesional di setiap gelas, kemasan, dan kaos</span>
                 </div>
 
                 <p class="ca-hero-sub">
-                    Pesan sablon gelas cup, plastik kemasan, sablon DTF baju, dan stiker custom langsung dari HP atau komputer tanpa mendaftar akun. Mockup desain, progres cetak, hingga rincian pembayaran terpantau dalam satu tautan.
+                    {{ $shop->shop_name }} melayani jasa sablon gelas cup, plastik kemasan, sablon DTF kaos, dan stiker label custom di Sidoarjo. Pesan langsung secara online tanpa perlu mendaftar akun, cek pratinjau desain sebelum naik cetak, dan pantau progres pesanan Anda hingga siap diambil.
                 </p>
 
                 <div class="ca-hero-cta">
@@ -918,18 +868,18 @@
                         </svg>
                     </a>
                     <a href="{{ $waConsultUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg btn-pill">
-                        <span>Konsultasi WhatsApp</span>
+                        <span>Tanya via WhatsApp</span>
                     </a>
                 </div>
 
                 <div class="ca-micro-trust">
                     <span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                        Tanpa Login Pelanggan
+                        Bisa Pesan Satuan &amp; Partai Besar
                     </span>
                     <span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                        ACC Mockup Sebelum Cetak
+                        Preview Desain Disetujui Sebelum Cetak
                     </span>
                 </div>
             </div>
@@ -941,7 +891,7 @@
                 </span>
                 <img
                     src="{{ asset('images/landing/hero-3d-packaging.jpg') }}"
-                    alt="Ilustrasi 3D produk kemasan custom Cindy Advertising: gelas cup, kemasan plastik, kaos DTF, dan stiker"
+                    alt="Ilustrasi 3D produk kemasan custom {{ $shop->shop_name }}: gelas cup, kemasan plastik, kaos DTF, dan stiker"
                     class="ca-3d-img"
                 >
             </div>
@@ -956,32 +906,31 @@
             </div>
             <div>
                 <a href="#sec-galeri" class="ca-notch-link">
-                    <span>Lihat Hasil Cetak Nyata</span>
+                    <span>Lihat Hasil Cetak Kami</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
                 </a>
-                <div style="font-size: 11.5px; color: var(--text-muted);">Dokumentasi produksi Cindy Advertising</div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">Portofolio produksi nyata {{ $shop->shop_name }}</div>
             </div>
         </div>
     </section>
 
-    {{-- BUSINESS CREDIBILITY STRIP --}}
+    {{-- CUSTOMER VALUE STRIP --}}
     <div class="ca-trust-strip ca-reveal">
-        <span style="font-size: 13px; font-weight: 600; color: var(--text);">Dipercaya Pelaku Usaha Kuliner, UMKM, dan Komunitas</span>
+        <span style="font-size: 13px; font-weight: 600; color: var(--text);">Melayani pelaku usaha minuman, kuliner UMKM, toko retail, hingga komunitas di Sidoarjo dan sekitarnya</span>
         <div class="ca-trust-pill-row">
-            <span class="ca-trust-chip">Melayani Satuan &amp; Partai Besar</span>
-            <span class="ca-trust-chip">Alur Pre-Order 6 Tahap</span>
-            <span class="ca-trust-chip">Nota Digital Anti-Hilang</span>
-            <span class="ca-trust-chip">Ambil di Gerai atau Ekspedisi</span>
+            <span class="ca-trust-chip">Tinta Pekat &amp; Tahan Embun</span>
+            <span class="ca-trust-chip">ACC Desain Sebelum Cetak</span>
+            <span class="ca-trust-chip">Harga &amp; DP Transparan</span>
+            <span class="ca-trust-chip">Ambil di Lokasi atau Ekspedisi</span>
         </div>
     </div>
 
-    {{-- 2. ROYAL COBALT GLASSMORPHIC SHOWCASE + ANTI-IDOR LOOKUP --}}
-    <section class="ca-cobalt-band ca-reveal" id="lacak-pesanan" aria-label="Pelacakan Pesanan dan Ringkasan Sistem">
+    {{-- 2. ROYAL COBALT SHOWCASE + CEK STATUS PESANAN --}}
+    <section class="ca-cobalt-band ca-reveal" id="lacak-pesanan" aria-label="Cek Status Pesanan Anda">
         <div class="ca-cobalt-head">
-            <span class="ca-cobalt-pill">Pantau Produksi dan Pembayaran Tanpa Login</span>
-            <h2 class="ca-cobalt-title">Lacak Progres <span class="font-italic-display" style="color:#7dd3fc;">Desain</span> &amp; Tagihan Pesanan Anda</h2>
+            <h2 class="ca-cobalt-title">Sudah Memesan? Pantau Status Pesanan <span class="font-italic-display" style="color:#7dd3fc;">Anda</span> di Sini</h2>
             <p class="ca-cobalt-sub">
-                Cek status pengerjaan, pratinjau mockup untuk disetujui (ACC), serta sisa pembayaran secara aman memakai kode pesanan dan 4 digit terakhir WhatsApp.
+                Cek tahap pengerjaan, setujui mockup desain, atau lihat sisa pembayaran Anda cukup menggunakan kode pesanan dan 4 digit terakhir nomor WhatsApp.
             </p>
         </div>
 
@@ -989,12 +938,11 @@
             {{-- Left Light Floating Card --}}
             <div class="ca-glass-light ca-reveal ca-delay-1">
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                    <span class="tag tag-info">Transparan</span>
-                    <span class="mono" style="font-size:12px; color:#0284c7; font-weight:600; white-space:nowrap;">6 TAHAP</span>
+                    <span class="tag tag-info">Transparansi Proses</span>
                 </div>
-                <div style="font-size:22px; font-weight:700; color:#0f172a; line-height:1.2;">100% Terpantau</div>
-                <p style="margin:6px 0 14px; font-size:13px; color:#475569; line-height:1.55;">
-                    Dari Pesanan Masuk, ACC Desain, Antre Produksi, Proses Cetak, hingga Siap Diambil.
+                <div style="font-size:21px; font-weight:700; color:#0f172a; line-height:1.25;">Dari Desain hingga Siap Ambil</div>
+                <p style="margin:8px 0 14px; font-size:13px; color:#475569; line-height:1.6;">
+                    Anda tidak perlu repot menanyakan progres berkali-kali. Setiap tahap mulai dari pengecekan desain, antrean produksi, hingga pesanan selesai tercatat jelas.
                 </p>
                 <a href="{{ route('public.order') }}" class="btn btn-outline btn-sm btn-pill">
                     Buat Pesanan Baru &rarr;
@@ -1004,25 +952,23 @@
             {{-- Center Tall Preview Card --}}
             <div class="ca-glass-light ca-reveal ca-delay-2" style="display:flex; flex-direction:column; justify-content:space-between;">
                 <div>
-                    <div style="font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Pratinjau Nota Digital</div>
-                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:10px;">ACC Mockup &amp; Sisa Tagihan Real-Time</div>
+                    <div style="font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Jaminan Kesesuaian Desain</div>
+                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:10px;">Setujui Mockup Sebelum Masuk Mesin Cetak</div>
                 </div>
                 <img
                     src="{{ asset('images/landing/hero-2.jpg') }}"
-                    alt="Contoh hasil cetak paper cup Cindy Advertising"
+                    alt="Contoh hasil cetak paper cup {{ $shop->shop_name }}"
                     style="width:100%; height:155px; object-fit:cover; border-radius:12px; margin-bottom:10px;"
                 >
                 <div class="ca-note-strip">
-                    <span>Revisi desain terkunci aman saat produksi</span>
-                    <span class="mono" style="font-weight:600; white-space:nowrap;">UUID v4</span>
+                    <span>Desain hanya diproses setelah Anda menyetujui tampilan mockup akhir.</span>
                 </div>
             </div>
 
-            {{-- Right Frosted Dark-Glass Anti-IDOR Lookup Form --}}
+            {{-- Right Frosted Dark-Glass Order Lookup Form --}}
             <div class="ca-glass-dark ca-reveal ca-delay-3">
                 <div class="ca-lookup-header">
-                    <span style="font-size:15.5px; font-weight:700;">Lacak Pesanan Cepat</span>
-                    <span class="ca-verify-badge">Verifikasi Aman</span>
+                    <span style="font-size:16px; font-weight:700;">Cek Status Pesanan</span>
                 </div>
 
                 @if ($lookupError)
@@ -1033,7 +979,7 @@
 
                 <form wire:submit="trackOrder" style="display:flex; flex-direction:column; gap:10px;">
                     <div>
-                        <label for="lookup-code" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:4px;">Kode Pesanan / Token UUID</label>
+                        <label for="lookup-code" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:4px;">Kode Pesanan / Link Nota</label>
                         <input
                             id="lookup-code"
                             type="text"
@@ -1061,7 +1007,7 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-block btn-pill" style="margin-top:4px;" wire:loading.attr="disabled">
-                        <span wire:loading.remove wire:target="trackOrder">Lacak Pesanan Sekarang</span>
+                        <span wire:loading.remove wire:target="trackOrder">Cek Pesanan Sekarang</span>
                         <span wire:loading wire:target="trackOrder">Memeriksa pesanan...</span>
                     </button>
                 </form>
@@ -1069,12 +1015,11 @@
         </div>
     </section>
 
-    {{-- 3. BENTO GRID: 4 LAYANAN + 4 KEUNGGULAN SISTEM --}}
+    {{-- 3. BENTO GRID: 4 PRODUK CETAK + 4 ALASAN MEMILIH KAMI --}}
     <section id="sec-layanan" aria-labelledby="heading-layanan">
         <div class="ca-sec-center ca-reveal">
-            <span class="ca-sec-pill">Layanan &amp; Keunggulan</span>
-            <h2 id="heading-layanan" class="ca-sec-h2">Solusi Cetak <span class="ca-hero-italic">Lengkap</span> untuk {{ $shop->shop_name }}</h2>
-            <p class="ca-sec-p">Klik kategori layanan untuk langsung membuka formulir pemesanan dengan spesifikasi khusus produk tersebut.</p>
+            <h2 id="heading-layanan" class="ca-sec-h2">Pilihan Layanan Cetak untuk <span class="ca-hero-italic">Usaha Anda</span></h2>
+            <p class="ca-sec-p">Pilih kategori produk di bawah ini untuk langsung mengisi ukuran, bahan, dan jumlah pesanan yang Anda butuhkan.</p>
         </div>
 
         <div class="ca-bento-grid">
@@ -1102,7 +1047,7 @@
                     </div>
 
                     <div class="ca-bento-link">
-                        <span>Pesan Sekarang</span>
+                        <span>Pesan Produk Ini</span>
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
                     </div>
                 </a>
@@ -1130,40 +1075,37 @@
         </div>
     </section>
 
-    {{-- 4. 3-STEP ELEVATED WORKFLOW --}}
+    {{-- 4. 3-STEP CARA PESAN UNTUK PELANGGAN --}}
     <section id="sec-alur" aria-labelledby="heading-alur">
         <div class="ca-sec-center ca-reveal">
-            <h2 id="heading-alur" class="ca-sec-h2">Pesan Kemasan Custom Jadi <span class="ca-hero-italic">Sederhana</span></h2>
-            <p class="ca-sec-p">Alur pemesanan terstruktur dari pengajuan spesifikasi hingga pengambilan hasil cetak.</p>
+            <h2 id="heading-alur" class="ca-sec-h2">Cara Pesan Cetak <span class="ca-hero-italic">Custom</span> di {{ $shop->shop_name }}</h2>
+            <p class="ca-sec-p">Tiga langkah ringkas dari pengajuan ide hingga pesanan Anda selesai diproduksi.</p>
         </div>
 
         <div class="ca-journey-grid">
             <div class="ca-j-card ca-reveal ca-delay-1">
-                <span class="tag tag-info" style="margin-bottom:12px;">Langkah 01</span>
-                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">Pilih Produk &amp; Unggah Logo</h3>
+                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">1. Pilih Produk &amp; Kirim Desain</h3>
                 <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
-                    Isi ukuran, bahan, kuantitas, dan lampirkan desain mentah Anda langsung di halaman /order tanpa membuat akun.
+                    Tentukan jenis produk, ukuran, serta jumlah pesanan pada formulir online, lalu unggah file logo atau desain Anda tanpa perlu mendaftar akun.
                 </p>
             </div>
 
             <div class="ca-j-card elevated ca-reveal ca-delay-2">
                 <img src="{{ asset('images/landing/hero-3d-packaging.jpg') }}" alt="" class="ca-j-orb" aria-hidden="true">
-                <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.2); font-size:11.5px; font-weight:600; margin-bottom:12px;">Langkah 02</span>
-                <h3 style="margin:0 0 8px; font-size:19px; font-weight:700;">Review Harga &amp; ACC Mockup</h3>
+                <h3 style="margin:0 0 8px; font-size:19px; font-weight:700;">2. Konfirmasi Harga &amp; ACC Mockup</h3>
                 <p style="margin:0 0 18px; font-size:13.5px; color:#e0f2fe; line-height:1.65;">
-                    Tim kami mengonfirmasi harga final dan mengunggah mockup digital. Anda bisa langsung klik ACC atau minta revisi melalui tautan pribadi.
+                    Tim {{ $shop->shop_name }} mengonfirmasi rincian harga dan menyiapkan mockup digital untuk Anda tinjau. Jika sudah pas, cukup klik setuju dari tautan pesanan Anda.
                 </p>
                 <a href="{{ route('public.order') }}" style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:#ffffff;">
-                    <span>Mulai Isi Formulir</span>
+                    <span>Isi Formulir Pesanan</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
                 </a>
             </div>
 
             <div class="ca-j-card ca-reveal ca-delay-3">
-                <span class="tag tag-info" style="margin-bottom:12px;">Langkah 03</span>
-                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">Produksi &amp; Serah Terima</h3>
+                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">3. Proses Cetak &amp; Pengambilan</h3>
                 <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
-                    Stok bahan terpantau otomatis, proses cetak berjalan rapi, dan Anda mendapat info resi atau jadwal ambil beserta status pelunasan.
+                    Setelah DP masuk dan mockup disetujui, pesanan langsung kami produksi. Anda akan menerima kabar beserta rincian pelunasan saat barang siap diambil atau dikirim.
                 </p>
             </div>
         </div>
@@ -1173,10 +1115,10 @@
     <section id="sec-galeri" aria-labelledby="heading-galeri">
         <div class="ca-sec-head ca-reveal" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:18px;">
             <div>
-                <h2 id="heading-galeri" class="ca-sec-h2">Hasil Produksi <span class="ca-hero-italic">Nyata</span> Kami</h2>
-                <p class="ca-sec-p">Portofolio sablon kemasan dan cup yang dikerjakan tim produksi {{ $shop->shop_name }}.</p>
+                <h2 id="heading-galeri" class="ca-sec-h2">Hasil Cetak <span class="ca-hero-italic">Nyata</span> dari Pelanggan Kami</h2>
+                <p class="ca-sec-p">Dokumentasi sablon gelas cup, paper cup, dan kemasan yang telah kami kerjakan untuk berbagai usaha.</p>
             </div>
-            <a href="{{ route('public.order') }}" class="btn btn-dark btn-sm btn-pill">Pesan Custom Sekarang &rarr;</a>
+            <a href="{{ route('public.order') }}" class="btn btn-dark btn-sm btn-pill">Pesan Desain Anda &rarr;</a>
         </div>
 
         <div class="ca-gallery-grid">
@@ -1197,33 +1139,33 @@
         </div>
     </section>
 
-    {{-- 6. EDITORIAL PROMO SPLIT & BUSINESS LOCATION --}}
-    <section class="ca-editorial ca-reveal" aria-label="Konsultasi dan Lokasi Bisnis">
+    {{-- 6. EDITORIAL PROMO SPLIT & LOKASI GERAI --}}
+    <section class="ca-editorial ca-reveal" aria-label="Konsultasi dan Lokasi Gerai">
         <img src="{{ asset('images/landing/hero-1.jpg') }}" alt="Hasil cup sablon {{ $shop->shop_name }}" class="ca-editorial-img" loading="lazy">
         <div>
             <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#0284c7; margin-bottom:6px;">
-                {{ $shop->shop_name }} | {{ $shop->address }}
+                Lokasi Percetakan &mdash; {{ $shop->address }}
             </div>
             <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 32px); line-height:1.18; font-weight:700; letter-spacing:-0.02em; color:var(--text);">
-                KEMASAN <span class="ca-hero-italic">Rapi</span> MENAIKKAN NILAI JUAL PRODUK ANDA
+                Siap Membuat Kemasan Brand Anda Tampil Lebih <span class="ca-hero-italic">Menonjol</span>?
             </h2>
             <p style="margin:10px 0 0; font-size:14px; color:var(--text-secondary); line-height:1.65;">
-                Melayani pemesanan satuan maupun partai besar setiap hari. Konsultasikan spesifikasi bahan via WhatsApp <span class="mono">+{{ $shopWa }}</span> atau kunjungi lokasi usaha kami di {{ $shop->address }}.
+                Melayani pemesanan satuan maupun partai besar setiap hari kerja (Senin–Sabtu, 08.00–17.00 WIB). Konsultasikan kebutuhan cetak via WhatsApp <span class="mono">+{{ $shopWa }}</span> atau kunjungi langsung gerai {{ $shop->shop_name }} di {{ $shop->address }}.
             </p>
 
             <a href="{{ route('public.order') }}" class="ca-promo-bar">
-                <span>Isi Formulir Pemesanan Tanpa Login</span>
+                <span>Ajukan Pesanan Custom Sekarang</span>
                 <span>&rarr;</span>
             </a>
 
             <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
                 @if (! empty($shop->maps_url))
                     <a href="{{ $shop->maps_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm btn-pill">
-                        Buka Google Maps
+                        Lihat Rute di Google Maps
                     </a>
                 @endif
-                <a href="{{ url('/admin') }}" class="btn btn-dark btn-sm btn-pill">
-                    Masuk Panel Admin / Owner
+                <a href="{{ $waConsultUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm btn-pill">
+                    Chat WhatsApp Sekarang
                 </a>
             </div>
         </div>

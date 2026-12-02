@@ -106,6 +106,35 @@
             transition: background-color 140ms var(--ease);
         }
         .nav-link:hover { background: var(--sky-soft); }
+        .nav-center {
+            display: none;
+            align-items: center;
+            gap: 22px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .nav-center a { transition: color 140ms var(--ease); }
+        .nav-center a:hover { color: var(--accent); }
+        @media (min-width: 820px) {
+            .nav-center { display: inline-flex; }
+        }
+        .nav-admin-link {
+            display: none;
+            align-items: center;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: 1px solid var(--hairline);
+            transition: background-color 140ms var(--ease), color 140ms var(--ease);
+        }
+        .nav-admin-link:hover { background: var(--bg); color: var(--text); }
+        @media (min-width: 520px) {
+            .nav-admin-link { display: inline-flex; }
+        }
 
         /* Container & Asymmetric 2-column layouts */
         .container {
@@ -459,8 +488,11 @@
             text-align: center;
             font-size: 12px;
             color: var(--text-muted);
-            padding: 20px 16px 40px;
+            padding: 20px 16px 84px;
             border-top: 1px solid var(--hairline);
+        }
+        @media (min-width: 641px) {
+            .footer { padding-bottom: 40px; }
         }
     </style>
 </head>
@@ -477,16 +509,21 @@
                 </span>
                 <span>
                     <div class="brand-name">{{ $shopHeader->shop_name }}</div>
-                    <div class="brand-sub">Percetakan Kemasan Custom & Sablon</div>
+                    <div class="brand-sub">Percetakan Kemasan Custom &amp; Sablon</div>
                 </span>
             </a>
 
+            <nav class="nav-center" aria-label="Navigasi Utama">
+                <a href="{{ route('public.home') }}#sec-layanan">Layanan</a>
+                <a href="{{ route('public.home') }}#sec-galeri">Hasil Cetak</a>
+                <a href="{{ route('public.home') }}#sec-alur">Alur Pesan</a>
+                <a href="{{ route('public.home') }}#lacak-pesanan">Lacak Pesanan</a>
+            </nav>
+
             <div style="display: inline-flex; align-items: center; gap: 8px;">
-                <a href="{{ route('public.home') }}" class="nav-link" style="background: transparent; border-color: var(--hairline); color: var(--text-secondary);">
-                    <span>Beranda</span>
-                </a>
-                <a href="{{ route('public.order') }}" class="nav-link">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <a href="{{ url('/admin') }}" class="nav-admin-link">Admin</a>
+                <a href="{{ route('public.order') }}" class="nav-link" style="background: var(--text); color: #ffffff; border-color: var(--text); border-radius: 999px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />
                     </svg>
                     <span>Pesan baru</span>

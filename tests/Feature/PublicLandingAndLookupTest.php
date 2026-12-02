@@ -29,6 +29,8 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('Plastik Kemasan')
             ->assertSee('Sablon DTF Baju')
             ->assertSee('Stiker Custom A3+')
+            ->assertSee('hero-3d-packaging.jpg')
+            ->assertSee('Lacak Pesanan Cepat')
             ->assertSee('/order?category=STIKER')
             ->assertSee('/admin');
     }

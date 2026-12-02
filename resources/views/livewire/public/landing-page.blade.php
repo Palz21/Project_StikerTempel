@@ -1,793 +1,650 @@
 <div>
     <style>
         /* =========================================================
-           HERO BANNER: Strong Studio Vignette + Crossfade + 3D Float + Orbital Motion
+           HERO SECTION: Asymmetric Split + Stock Product Frame
            ========================================================= */
-        .ca-hero {
-            position: relative;
-            overflow: hidden;
-            border-radius: clamp(20px, 2.2vw, 30px);
-            border: 1px solid rgba(2, 132, 199, 0.25);
-            background: linear-gradient(135deg, #dff0fe 0%, #c6e6fd 52%, #dceafe 100%);
-            padding: clamp(24px, 3.8vw, 56px) clamp(18px, 4vw, 56px) clamp(32px, 4.8vw, 68px);
-            margin-bottom: 24px;
-            box-shadow:
-                0 28px 64px -22px rgba(2, 132, 199, 0.34),
-                inset 0 1px 0 rgba(255, 255, 255, 0.85);
-        }
-        /* Graphic decorative orbital ring & smooth rotation */
-        .ca-hero-orb-svg {
-            position: absolute;
-            top: -90px;
-            right: -70px;
-            width: clamp(340px, 38vw, 580px);
-            height: clamp(340px, 38vw, 580px);
-            z-index: 1;
-            opacity: 0.42;
-            pointer-events: none;
-            animation: caSlowSpin 48s linear infinite;
-        }
-        /* Graphic geometric wave ribbon at bottom-left of hero */
-        .ca-hero-wave-svg {
-            position: absolute;
-            left: -40px;
-            bottom: -30px;
-            width: clamp(280px, 34vw, 520px);
-            z-index: 1;
-            opacity: 0.35;
-            pointer-events: none;
-        }
-        @keyframes caSlowSpin {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(360deg); }
-        }
-
-        .ca-hero-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-        }
-        .ca-hero-slide {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            transform: scale(1.02);
-            animation: caHeroFade 24s infinite cubic-bezier(0.37, 0, 0.63, 1);
-            will-change: opacity, transform;
-        }
-        .ca-hero-slide.s1 { animation-delay: 0s; }
-        .ca-hero-slide.s2 { animation-delay: 6s; }
-        .ca-hero-slide.s3 { animation-delay: 12s; }
-        .ca-hero-slide.s4 { animation-delay: 18s; }
-
-        @keyframes caHeroFade {
-            0%   { opacity: 0; transform: scale(1.00); }
-            8%   { opacity: 0.42; transform: scale(1.02); }
-            25%  { opacity: 0.42; transform: scale(1.06); }
-            33%  { opacity: 0; transform: scale(1.08); }
-            100% { opacity: 0; transform: scale(1.08); }
-        }
-
-        /* Strong Studio Vignette + Directional Scrim over Hero Photos */
-        .ca-hero-scrim {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background:
-                radial-gradient(ellipse 75% 75% at 62% 45%, transparent 32%, rgba(12, 74, 110, 0.24) 100%),
-                linear-gradient(
-                    180deg,
-                    rgba(255, 255, 255, 0.94) 0%,
-                    rgba(240, 249, 255, 0.87) 55%,
-                    rgba(219, 234, 254, 0.78) 100%
-                );
+        .us-hero {
+            padding: 32px 0 40px;
         }
         @media (min-width: 960px) {
-            .ca-hero-scrim {
-                background:
-                    radial-gradient(ellipse 72% 78% at 68% 46%, transparent 34%, rgba(7, 89, 133, 0.22) 100%),
-                    linear-gradient(
-                        102deg,
-                        rgba(255, 255, 255, 0.96) 0%,
-                        rgba(240, 249, 255, 0.90) 48%,
-                        rgba(224, 242, 254, 0.60) 100%
-                    );
+            .us-hero {
+                padding: 56px 0 56px;
             }
         }
-
-        .ca-hero-grid {
-            position: relative;
-            z-index: 2;
+        .us-hero-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: clamp(22px, 3vw, 44px);
+            gap: 32px;
             align-items: center;
         }
         @media (min-width: 960px) {
-            .ca-hero-grid {
-                grid-template-columns: auto minmax(0, 1.08fr) minmax(0, 0.95fr);
+            .us-hero-grid {
+                grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+                gap: 48px;
             }
         }
-
-        /* Vertical 1-2-3 Step Indicator */
-        .ca-vrail {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-        }
-        @media (min-width: 960px) {
-            .ca-vrail { display: flex; }
-        }
-        .ca-vrail-dot {
-            width: 30px;
-            height: 30px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(2, 132, 199, 0.28);
-            color: var(--text);
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
-        }
-        .ca-vrail-dot.active {
-            background: #0284c7;
-            border-color: #0284c7;
-            color: #ffffff;
-        }
-        .ca-vrail-line {
-            width: 1.5px;
-            height: 44px;
-            background: rgba(2, 132, 199, 0.28);
-        }
-
-        .ca-hero-title {
+        .us-hero-title {
             margin: 0;
-            font-size: clamp(28px, 3.6vw, 54px);
-            line-height: 1.12;
-            font-weight: 800;
-            letter-spacing: -0.03em;
+            font-size: clamp(36px, 4vw, 56px);
+            line-height: 1.06;
+            font-weight: 500;
+            letter-spacing: -0.025em;
             color: var(--text);
         }
-        .ca-hero-italic {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-weight: 700;
-            color: #0284c7;
+        .us-hero-accent {
+            color: var(--accent);
         }
-        .ca-brush-mark {
-            position: relative;
-            display: inline-block;
-            z-index: 1;
-        }
-        .ca-brush-mark::after {
-            content: '';
-            position: absolute;
-            left: -4px;
-            right: -4px;
-            bottom: 3px;
-            height: 0.28em;
-            background: rgba(56, 189, 248, 0.42);
-            border-radius: 6px;
-            transform: rotate(-1.2deg);
-            z-index: -1;
-        }
-        .ca-brush-script {
-            font-family: var(--font-brush);
-            font-size: clamp(22px, 2.2vw, 30px);
-            font-weight: 700;
-            color: #0369a1;
-            display: inline-block;
-            transform: rotate(-1.2deg);
-        }
-
-        .ca-hero-sub {
-            margin: 16px 0 24px;
-            font-size: clamp(14px, 1.2vw, 16px);
-            line-height: 1.7;
+        .us-hero-sub {
+            margin: 20px 0 28px;
+            max-width: 34rem;
+            font-size: clamp(16px, 1.4vw, 18px);
+            line-height: 1.6;
+            font-weight: 400;
             color: var(--text-secondary);
-            max-width: 580px;
         }
-        .ca-hero-cta {
+        .us-hero-cta {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 24px;
         }
-        .btn-pill { border-radius: 999px; }
-        .btn-glow {
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.52);
+        .us-hero-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--hairline);
+            font-size: 13px;
+            color: var(--text-secondary);
         }
-        .btn-glow::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-            transform: skewX(-20deg);
-            transition: left 550ms var(--ease-expo);
-        }
-        .btn-glow:hover::after { left: 140%; }
-        .btn-glow:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.65);
-        }
-        .ca-circle-btn {
-            width: 46px;
-            height: 46px;
-            border-radius: 999px;
-            background: #ffffff;
-            border: 1px solid rgba(2, 132, 199, 0.24);
-            color: #0284c7;
+        .us-spec-item {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
+            gap: 8px;
+        }
+        .us-spec-item svg {
+            color: var(--accent);
             flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-            transition: transform 200ms var(--ease-expo), background-color 200ms var(--ease-expo);
         }
-        .ca-circle-btn:hover {
-            transform: translateY(-2px) scale(1.04);
-            background: var(--sky-soft);
-        }
-        .ca-micro-trust {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            font-size: 12.5px;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-        .ca-micro-trust span {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .ca-micro-trust svg { color: #0284c7; }
 
-        /* Floating 3D Studio Product Render with Gentle Float Motion */
-        .ca-3d-stage {
+        /* Print Registration Crop Frame (Signature Detail matching /track) */
+        .us-plate {
             position: relative;
-            border-radius: 24px;
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
             padding: 12px;
-            background: rgba(255, 255, 255, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 26px 52px -18px rgba(15, 23, 42, 0.24);
-            animation: caFloat3D 6.5s ease-in-out infinite;
-            transition: transform 420ms var(--ease-expo), box-shadow 420ms var(--ease-expo);
+            box-shadow: 0 8px 24px rgba(23, 22, 20, 0.06);
         }
-        .ca-3d-stage:hover {
-            animation-play-state: paused;
-            transform: translateY(-8px) scale(1.015);
-            box-shadow: 0 34px 64px -18px rgba(2, 132, 199, 0.34);
+        .us-crop {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: rgba(23, 22, 20, 0.34);
+            border-style: solid;
+            pointer-events: none;
+            z-index: 2;
         }
-        @keyframes caFloat3D {
-            0%, 100% { transform: translateY(0px); }
-            50%      { transform: translateY(-9px); }
-        }
-        .ca-3d-img {
+        .us-crop.tl { top: 4px; left: 4px; border-width: 1px 0 0 1px; }
+        .us-crop.tr { top: 4px; right: 4px; border-width: 1px 1px 0 0; }
+        .us-crop.bl { bottom: 4px; left: 4px; border-width: 0 0 1px 1px; }
+        .us-crop.br { bottom: 4px; right: 4px; border-width: 0 1px 1px 0; }
+
+        .us-plate-img {
             display: block;
             width: 100%;
             aspect-ratio: 4 / 3;
             object-fit: cover;
-            border-radius: 18px;
-        }
-        .ca-3d-float-badge {
-            position: absolute;
-            top: 22px;
-            left: 22px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.86);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        /* Inverted Curved Bottom-Right Notch */
-        .ca-hero-notch {
-            position: relative;
-            z-index: 3;
-            margin-top: 24px;
-            background: #ffffff;
-            border: 1px solid var(--hairline);
-            border-radius: 20px;
-            padding: 14px 18px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14);
-        }
-        @media (min-width: 960px) {
-            .ca-hero-notch {
-                position: absolute;
-                right: 0;
-                bottom: 0;
-                margin-top: 0;
-                border-radius: 24px 0 0 0;
-                border-right: none;
-                border-bottom: none;
-                padding: 16px 28px 16px 26px;
-                min-width: 380px;
-            }
-        }
-        .ca-avatar-stack {
-            display: inline-flex;
-            align-items: center;
-            flex-shrink: 0;
-        }
-        .ca-avatar-stack img {
-            width: 38px;
-            height: 38px;
-            border-radius: 999px;
-            object-fit: cover;
-            border: 2px solid #ffffff;
-            margin-left: -10px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-        }
-        .ca-avatar-stack img:first-child { margin-left: 0; }
-        .ca-notch-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13.5px;
-            font-weight: 600;
-            color: var(--text);
-            transition: color 180ms var(--ease-expo), transform 180ms var(--ease-expo);
-        }
-        .ca-notch-link:hover { color: #0284c7; transform: translateX(3px); }
-
-        /* Business Credibility Strip */
-        .ca-trust-strip {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 16px clamp(16px, 2.5vw, 28px);
-            margin-bottom: 32px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.90);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--hairline);
-        }
-        .ca-trust-pill-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .ca-trust-chip {
-            padding: 5px 12px;
-            border-radius: 999px;
+            border-radius: 8px;
             background: var(--bg);
-            border: 1px solid var(--hairline);
+        }
+        .us-plate-foot {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 4px 4px;
             font-size: 12px;
+            color: var(--text-muted);
+        }
+        .us-plate-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             font-weight: 500;
-            color: var(--text-secondary);
-            white-space: nowrap;
+            color: var(--text);
+            transition: color 140ms var(--ease);
         }
+        .us-plate-link:hover { color: var(--accent); }
 
-        /* =========================================================
-           ROYAL COBALT SHOWCASE BAND WITH VIGNETTE & ANTI-IDOR LOOKUP
-           ========================================================= */
-        .ca-cobalt-band {
-            position: relative;
-            overflow: hidden;
-            border-radius: clamp(20px, 2.2vw, 28px);
-            padding: clamp(24px, 4vw, 52px) clamp(14px, 3.5vw, 44px);
-            margin-bottom: 40px;
-            background:
-                radial-gradient(circle at 50% 50%, transparent 34%, rgba(2, 6, 23, 0.58) 100%),
-                repeating-linear-gradient(
-                    90deg,
-                    rgba(255, 255, 255, 0.028) 0px,
-                    rgba(255, 255, 255, 0.028) 32px,
-                    transparent 32px,
-                    transparent 64px
-                ),
-                radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.28), transparent 55%),
-                linear-gradient(155deg, #061437 0%, #0b235d 50%, #133b96 100%);
-            color: #ffffff;
-            box-shadow: 0 28px 56px -22px rgba(6, 20, 55, 0.6);
-        }
-        .ca-cobalt-head {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto 28px;
-        }
-        .ca-cobalt-title {
-            margin: 0;
-            font-size: clamp(22px, 2.8vw, 36px);
-            line-height: 1.2;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: #ffffff;
-        }
-        .ca-cobalt-sub {
-            margin: 10px 0 0;
-            font-size: 14px;
-            color: #cbd5e1;
-            line-height: 1.65;
-        }
-
-        .ca-showcase-grid {
+        /* Horizontal Capability Ledger (Replaces chip clutter) */
+        .us-ledger {
             display: grid;
             grid-template-columns: 1fr;
             gap: 16px;
+            padding: 20px 0;
+            margin-bottom: 48px;
+            border-top: 1px solid var(--hairline);
+            border-bottom: 1px solid var(--hairline);
+        }
+        @media (min-width: 640px) {
+            .us-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 960px) {
+            .us-ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+        }
+        .us-ledger-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .us-ledger-num {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+            padding-top: 2px;
+            flex-shrink: 0;
+        }
+        .us-ledger-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.35;
+        }
+        .us-ledger-sub {
+            margin-top: 4px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* =========================================================
+           CARBON INK CONSOLE: DIGITAL PROOF + CEK STATUS PESANAN
+           ========================================================= */
+        .us-carbon {
+            background: #171614;
+            color: #f2eee6;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 64px;
+        }
+        @media (min-width: 768px) {
+            .us-carbon { padding: 40px; }
+        }
+        .us-carbon-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
             align-items: stretch;
         }
         @media (min-width: 960px) {
-            .ca-showcase-grid {
-                grid-template-columns: 0.92fr 1.04fr 1.08fr;
-                gap: 22px;
+            .us-carbon-grid {
+                grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+                gap: 32px;
                 align-items: center;
             }
         }
-        .ca-glass-light {
-            background: rgba(255, 255, 255, 0.97);
-            color: var(--text);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.38);
-            transition: transform 280ms var(--ease-expo);
-        }
-        .ca-glass-light:hover { transform: translateY(-4px); }
-        .ca-note-strip {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 12px;
-            color: #0369a1;
-            background: #f0f9ff;
-            padding: 9px 12px;
-            border-radius: 10px;
-            line-height: 1.4;
-        }
-        .ca-glass-dark {
-            background: rgba(15, 23, 42, 0.50);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(147, 197, 253, 0.34);
-            border-radius: 20px;
-            padding: 20px;
-            color: #ffffff;
-            box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.45);
-            transition: border-color 240ms var(--ease-expo), transform 280ms var(--ease-expo);
-        }
-        @media (min-width: 640px) {
-            .ca-glass-light, .ca-glass-dark { padding: 24px; }
-        }
-        .ca-glass-dark:hover {
-            border-color: rgba(56, 189, 248, 0.78);
-            transform: translateY(-3px);
-        }
-        .ca-lookup-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .ca-dark-input {
-            width: 100%;
-            min-height: 42px;
-            padding: 8px 12px;
-            border-radius: 9px;
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            background: rgba(255, 255, 255, 0.96);
-            color: #0f172a;
-            font-size: 13.5px;
-            font-family: var(--font-mono);
-        }
-        .ca-dark-input:focus {
-            outline: none;
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
-        }
-
-        /* =========================================================
-           BENTO GRID (Wide 4-Col Laptop Layout)
-           ========================================================= */
-        .ca-sec-center {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto 26px;
-        }
-        .ca-sec-h2 {
+        .us-carbon-title {
             margin: 0;
-            font-size: clamp(23px, 2.6vw, 34px);
-            font-weight: 700;
-            color: var(--text);
+            font-size: clamp(24px, 2.8vw, 34px);
+            line-height: 1.15;
+            font-weight: 500;
             letter-spacing: -0.02em;
-            line-height: 1.2;
+            color: #f2eee6;
         }
-        .ca-sec-p {
-            margin: 8px 0 0;
-            font-size: 14.5px;
-            color: var(--text-secondary);
+        .us-carbon-sub {
+            margin: 12px 0 24px;
+            max-width: 34rem;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b5afa4;
         }
-
-        .ca-bento-grid {
+        .us-proof-specimen {
+            position: relative;
+            background: #201e1b;
+            border: 1px solid rgba(242, 238, 230, 0.10);
+            border-radius: 12px;
+            padding: 16px;
             display: grid;
             grid-template-columns: 1fr;
             gap: 16px;
-            margin-bottom: 42px;
+            align-items: center;
+        }
+        @media (min-width: 600px) {
+            .us-proof-specimen { grid-template-columns: 180px minmax(0, 1fr); }
+        }
+        .us-proof-specimen .us-crop {
+            border-color: rgba(242, 238, 230, 0.28);
+        }
+        .us-proof-thumb {
+            display: block;
+            width: 100%;
+            height: 132px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .us-proof-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(242, 238, 230, 0.08);
+            font-size: 13px;
+        }
+        .us-proof-row:last-of-type { border-bottom: none; }
+        .us-proof-key { color: #8b857b; }
+        .us-proof-val { color: #f2eee6; font-weight: 500; text-align: right; }
+
+        .us-lookup-card {
+            background: #201e1b;
+            border: 1px solid rgba(242, 238, 230, 0.12);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .us-lookup-title {
+            margin: 0 0 4px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #f2eee6;
+        }
+        .us-lookup-desc {
+            margin: 0 0 20px;
+            font-size: 13px;
+            color: #b5afa4;
+        }
+        .us-dark-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #b5afa4;
+            margin-bottom: 8px;
+        }
+        .us-dark-input {
+            width: 100%;
+            height: 44px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(242, 238, 230, 0.16);
+            background: #171614;
+            color: #f2eee6;
+            font-size: 14px;
+            font-family: var(--font-mono);
+            transition: border-color 140ms var(--ease);
+        }
+        .us-dark-input::placeholder { color: #726d64; }
+        .us-dark-input:focus {
+            outline: none;
+            border-color: #f2eee6;
+        }
+        .us-dark-btn {
+            width: 100%;
+            height: 44px;
+            margin-top: 8px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 8px;
+            background: #f2eee6;
+            color: #171614;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 140ms var(--ease), transform 140ms var(--ease);
+        }
+        .us-dark-btn:hover:not(:disabled) { background: #ffffff; }
+        .us-dark-btn:active:not(:disabled) { transform: scale(0.98); }
+        .us-dark-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* =========================================================
+           SECTION HEADINGS (Left-Aligned Editorial Hierarchy)
+           ========================================================= */
+        .us-sec-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .us-sec-title {
+            margin: 0;
+            font-size: clamp(24px, 2.6vw, 32px);
+            line-height: 1.15;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .us-sec-sub {
+            margin: 8px 0 0;
+            max-width: 36rem;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           4 PRODUK CETAK + 4 STANDAR LAYANAN (Varied Proportions)
+           ========================================================= */
+        .us-services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
         }
         @media (min-width: 640px) {
-            .ca-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .us-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (min-width: 980px) {
-            .ca-bento-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+            .us-services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
-        .ca-bento-card {
+        .us-svc-card {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background: rgba(255, 255, 255, 0.94);
+            background: var(--surface);
             border: 1px solid var(--hairline);
-            border-radius: 18px;
-            padding: 22px;
-            transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo), box-shadow 280ms var(--ease-expo);
-        }
-        .ca-bento-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--sky-border);
-            box-shadow: 0 18px 34px -14px rgba(2, 132, 199, 0.24);
-        }
-        .ca-bento-card.featured {
-            background: linear-gradient(155deg, #0284c7 0%, #1d4ed8 100%);
-            border-color: #0284c7;
-            color: #ffffff;
-            box-shadow: 0 20px 38px -12px rgba(2, 132, 199, 0.48);
-        }
-        .ca-bento-card.featured:hover {
-            box-shadow: 0 24px 44px -10px rgba(29, 78, 216, 0.56);
-        }
-        .ca-bento-icon {
-            width: 42px;
-            height: 42px;
             border-radius: 12px;
-            background: var(--sky-soft);
-            color: #0284c7;
+            padding: 20px;
+            transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+        }
+        .us-svc-card:hover {
+            border-color: var(--border-control);
+            background: #fdfcfa;
+        }
+        .us-svc-card.featured {
+            border-color: var(--sky-border);
+            box-shadow: inset 0 2px 0 var(--accent);
+        }
+        .us-svc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .us-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--raised);
+            color: var(--text-secondary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
-            transition: transform 260ms var(--ease-expo);
+            flex-shrink: 0;
         }
-        .ca-bento-card:hover .ca-bento-icon { transform: scale(1.08) rotate(-3deg); }
-        .ca-bento-card.featured .ca-bento-icon {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
+        .us-svc-card.featured .us-icon-box {
+            background: var(--sky-soft);
+            color: var(--accent);
         }
-        .ca-bento-title {
+        .us-svc-tag {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .us-svc-card.featured .us-svc-tag {
+            color: var(--accent-ink);
+            font-weight: 500;
+        }
+        .us-svc-title {
             margin: 0;
-            font-size: 16.5px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
             line-height: 1.3;
         }
-        .ca-bento-desc {
-            margin: 7px 0 14px;
-            font-size: 13.5px;
-            line-height: 1.58;
+        .us-svc-desc {
+            margin: 8px 0 16px;
+            font-size: 13px;
+            line-height: 1.55;
             color: var(--text-secondary);
         }
-        .ca-bento-card.featured .ca-bento-desc { color: #dbeafe; }
-        .ca-bento-link {
+        .us-svc-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #0284c7;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-ink);
         }
-        .ca-bento-card.featured .ca-bento-link { color: #ffffff; }
-        .ca-bento-link svg { transition: transform 200ms var(--ease-expo); }
-        .ca-bento-card:hover .ca-bento-link svg { transform: translateX(4px); }
+
+        /* Editorial 4-column standards ledger below product cards */
+        .us-standards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 24px 0 0;
+            margin-bottom: 64px;
+            border-top: 1px solid var(--hairline);
+        }
+        @media (min-width: 640px) {
+            .us-standards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 980px) {
+            .us-standards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+        }
+        .us-std-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .us-std-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .us-std-head svg {
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        .us-std-desc {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+        }
 
         /* =========================================================
-           3-STEP ELEVATED WORKFLOW
+           CARA PESAN (3-Step Clean Sheet)
            ========================================================= */
-        .ca-journey-grid {
+        .us-steps-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 16px;
-            align-items: center;
-            margin-bottom: 42px;
+            margin-bottom: 64px;
         }
         @media (min-width: 840px) {
-            .ca-journey-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 20px;
-            }
+            .us-steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
-        .ca-j-card {
-            background: rgba(255, 255, 255, 0.94);
+        .us-step-card {
+            background: var(--surface);
             border: 1px solid var(--hairline);
-            border-radius: 20px;
-            padding: 26px 24px;
-            transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
         }
-        .ca-j-card:hover { transform: translateY(-4px); border-color: var(--sky-border); }
-        .ca-j-card.elevated {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(145deg, #0ea5e9 0%, #1d4ed8 100%);
-            border-color: #0284c7;
-            color: #ffffff;
-            padding: 36px 26px;
-            box-shadow: 0 24px 48px -14px rgba(2, 132, 199, 0.52);
+        .us-step-card.active-step {
+            background: var(--sky-soft);
+            border-color: var(--sky-border);
         }
-        .ca-j-card.elevated:hover { transform: translateY(-6px); }
-        .ca-j-orb {
-            position: absolute;
-            top: -18px;
-            right: -18px;
-            width: 120px;
-            height: 120px;
-            border-radius: 999px;
-            object-fit: cover;
-            opacity: 0.34;
-            border: 3px solid rgba(255, 255, 255, 0.42);
-            pointer-events: none;
+        .us-step-num {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent-ink);
+            margin-bottom: 8px;
+        }
+        .us-step-title {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .us-step-desc {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-secondary);
         }
 
         /* =========================================================
-           GALERI HASIL PRODUKSI NYATA
+           GALERI HASIL PRODUKSI NYATA (Nested Radius: 16px card, 8px pad -> 8px img)
            ========================================================= */
-        .ca-gallery-grid {
+        .us-gallery-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 42px;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 64px;
         }
-        @media (min-width: 840px) {
-            .ca-gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+        @media (min-width: 520px) {
+            .us-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        .ca-gal-card {
-            background: #ffffff;
+        @media (min-width: 960px) {
+            .us-gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        .us-gal-card {
+            background: var(--surface);
             border: 1px solid var(--hairline);
-            border-radius: 18px;
-            padding: 10px;
-            transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo), box-shadow 280ms var(--ease-expo);
+            border-radius: 16px;
+            padding: 8px;
+            transition: border-color 140ms var(--ease);
         }
-        @media (min-width: 640px) {
-            .ca-gal-card { padding: 12px; }
-        }
-        .ca-gal-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--sky-border);
-            box-shadow: 0 18px 36px -14px rgba(2, 132, 199, 0.24);
-        }
-        .ca-gal-frame {
+        .us-gal-card:hover { border-color: var(--border-control); }
+        .us-gal-frame {
             overflow: hidden;
-            border-radius: 14px;
+            border-radius: 8px;
             aspect-ratio: 6 / 7;
             background: var(--bg);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
-        .ca-gal-frame img {
+        .us-gal-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 520ms var(--ease-expo);
         }
-        .ca-gal-card:hover .ca-gal-frame img { transform: scale(1.07); }
-        .ca-gal-meta {
+        .us-gal-meta {
             display: flex;
-            flex-wrap: nowrap;
             align-items: flex-start;
             justify-content: space-between;
-            gap: 10px;
-            padding: 0 4px 4px;
+            gap: 8px;
+            padding: 0 4px 8px;
         }
-        .ca-gal-rate {
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: #0284c7;
-            color: #ffffff;
+        .us-gal-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .us-gal-cap {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+        .us-gal-spec {
             font-family: var(--font-mono);
             font-size: 11px;
-            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+            background: var(--raised);
+            padding: 4px 8px;
+            border-radius: 6px;
             white-space: nowrap;
             flex-shrink: 0;
         }
 
         /* =========================================================
-           EDITORIAL PROMO SPLIT & BUSINESS LOCATION
+           LOKASI GERAI & KONSULTASI
            ========================================================= */
-        .ca-editorial {
+        .us-location-card {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 22px;
+            gap: 24px;
             align-items: center;
-            background: rgba(255, 255, 255, 0.96);
+            background: var(--surface);
             border: 1px solid var(--hairline);
-            border-radius: 24px;
-            padding: clamp(18px, 3vw, 32px);
-            margin-bottom: 24px;
-            box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.14);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
         }
         @media (min-width: 840px) {
-            .ca-editorial {
+            .us-location-card {
                 grid-template-columns: 360px minmax(0, 1fr);
-                gap: 34px;
+                gap: 32px;
+                padding: 20px;
             }
         }
-        .ca-editorial-img {
+        .us-location-img {
             width: 100%;
             aspect-ratio: 4 / 3;
             object-fit: cover;
-            border-radius: 18px;
+            border-radius: 8px;
             display: block;
+            background: var(--bg);
         }
-        .ca-promo-bar {
+        .us-location-meta {
             display: flex;
-            flex-wrap: nowrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 18px;
-            padding: 14px 18px;
-            border-radius: 14px;
-            background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
-            border: 1px solid var(--sky-border);
-            font-size: clamp(13px, 1.5vw, 15px);
-            font-weight: 600;
-            color: var(--text);
-            transition: transform 200ms var(--ease-expo), box-shadow 200ms var(--ease-expo);
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--accent-ink);
         }
-        .ca-promo-bar:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px -10px rgba(2, 132, 199, 0.35);
+        .us-location-title {
+            margin: 0;
+            font-size: clamp(22px, 2.4vw, 28px);
+            line-height: 1.2;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .us-location-desc {
+            margin: 12px 0 20px;
+            max-width: 40rem;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .us-location-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        /* Scroll-Triggered Stagger Reveal Motion */
+        /* Single Subtle Entrance Motion (No Looping Animations) */
         .ca-reveal {
             opacity: 1;
             transform: none;
-            transition: opacity 0.72s var(--ease-expo), transform 0.72s var(--ease-expo);
+            transition: opacity 360ms var(--ease), transform 360ms var(--ease);
         }
         .js-motion .ca-reveal {
             opacity: 0;
-            transform: translateY(22px);
+            transform: translateY(8px);
         }
         .js-motion .ca-reveal.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
-        .ca-delay-1 { transition-delay: 0.06s; }
-        .ca-delay-2 { transition-delay: 0.12s; }
-        .ca-delay-3 { transition-delay: 0.18s; }
-        .ca-delay-4 { transition-delay: 0.24s; }
+        .ca-delay-1 { transition-delay: 40ms; }
+        .ca-delay-2 { transition-delay: 80ms; }
+        .ca-delay-3 { transition-delay: 120ms; }
+        .ca-delay-4 { transition-delay: 160ms; }
 
         @media (prefers-reduced-motion: reduce) {
-            .ca-hero-slide, .ca-3d-stage, .ca-hero-orb-svg { animation: none; }
-            .ca-hero-slide.s1 { opacity: 0.35; }
             .js-motion .ca-reveal { opacity: 1; transform: none; transition: none; }
         }
 
-        /* Mobile Sticky Bottom Quick CTA */
+        /* Mobile Sticky Bottom Quick Bar */
         .ca-mobile-sticky {
             position: fixed;
             left: 12px;
@@ -798,11 +655,11 @@
             grid-template-columns: 1fr auto;
             gap: 8px;
             padding: 8px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--sky-border);
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--hairline);
+            box-shadow: 0 8px 24px rgba(23, 22, 20, 0.12);
         }
         @media (min-width: 641px) {
             .ca-mobile-sticky { display: none; }
@@ -810,203 +667,178 @@
     </style>
 
     {{-- 1. HERO SECTION --}}
-    <section class="ca-hero" aria-label="Beranda Cindy Advertising">
-        <div class="ca-hero-bg" aria-hidden="true">
-            <div class="ca-hero-slide s1" style="background-image: url('{{ asset('images/landing/hero-1.jpg') }}');"></div>
-            <div class="ca-hero-slide s2" style="background-image: url('{{ asset('images/landing/hero-2.jpg') }}');"></div>
-            <div class="ca-hero-slide s3" style="background-image: url('{{ asset('images/landing/hero-3.jpg') }}');"></div>
-            <div class="ca-hero-slide s4" style="background-image: url('{{ asset('images/landing/hero-4.jpg') }}');"></div>
-        </div>
-        <div class="ca-hero-scrim" aria-hidden="true"></div>
-
-        {{-- Decorative Orbital Rings & Wave Graphic --}}
-        <svg class="ca-hero-orb-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-            <circle cx="200" cy="200" r="185" stroke="#0284c7" stroke-width="1" stroke-dasharray="6 8" />
-            <circle cx="200" cy="200" r="135" stroke="#38bdf8" stroke-width="1" />
-            <circle cx="200" cy="200" r="85" stroke="#0284c7" stroke-width="0.75" stroke-dasharray="3 6" />
-        </svg>
-        <svg class="ca-hero-wave-svg" viewBox="0 0 500 180" fill="none" aria-hidden="true">
-            <path d="M0 120C90 70 160 165 260 110C350 60 415 140 500 90" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5 6" />
-            <path d="M0 150C110 100 190 175 290 135C380 95 430 155 500 115" stroke="#38bdf8" stroke-width="1" />
-        </svg>
-
-        <div class="ca-hero-grid">
-            {{-- Vertical 1-2-3 Step Indicator --}}
-            <div class="ca-vrail" aria-hidden="true">
-                <span class="ca-vrail-dot active">1</span>
-                <span class="ca-vrail-line"></span>
-                <span class="ca-vrail-dot">2</span>
-                <span class="ca-vrail-line"></span>
-                <span class="ca-vrail-dot">3</span>
-            </div>
-
-            {{-- Left Value Proposition --}}
+    <section class="us-hero" aria-label="Beranda {{ $shop->shop_name }}">
+        <div class="us-hero-grid">
             <div>
-                <h1 class="ca-hero-title">
-                    Cetak Kemasan <span class="ca-hero-italic">Custom</span> &amp; Sablon DTF untuk <span class="ca-brush-mark">Brand Anda</span>
+                <h1 class="us-hero-title">
+                    Cetak kemasan custom dan sablon DTF untuk <span class="us-hero-accent">brand Anda</span>
                 </h1>
 
-                <div style="margin-top: 8px;">
-                    <span class="ca-brush-script">Tampil lebih profesional di setiap gelas, kemasan, dan kaos</span>
-                </div>
-
-                <p class="ca-hero-sub">
-                    {{ $shop->shop_name }} melayani jasa sablon gelas cup, plastik kemasan, sablon DTF kaos, dan stiker label custom di Sidoarjo. Pesan langsung secara online tanpa perlu mendaftar akun, cek pratinjau desain sebelum naik cetak, dan pantau progres pesanan Anda hingga siap diambil.
+                <p class="us-hero-sub">
+                    {{ $shop->shop_name }} mengerjakan sablon gelas cup, plastik kemasan, sablon DTF kaos, dan stiker label di Sidoarjo. Anda bisa pesan langsung tanpa daftar akun, meninjau mockup sebelum naik cetak, dan memantau status pesanan hingga siap diambil.
                 </p>
 
-                <div class="ca-hero-cta">
-                    <a href="{{ route('public.order') }}" class="btn btn-primary btn-lg btn-pill btn-glow">
+                <div class="us-hero-cta">
+                    <a href="{{ route('public.order') }}" class="btn btn-primary btn-lg">
                         <span>Pesan Sekarang</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14M13 5l7 7-7 7" />
                         </svg>
                     </a>
-                    <a href="#lacak-pesanan" class="ca-circle-btn" title="Lacak Pesanan" aria-label="Lacak Pesanan">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m21 21-4.3-4.3" />
-                        </svg>
-                    </a>
-                    <a href="{{ $waConsultUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg btn-pill">
+                    <a href="{{ $waConsultUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
                         <span>Tanya via WhatsApp</span>
                     </a>
                 </div>
 
-                <div class="ca-micro-trust">
-                    <span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                        Bisa Pesan Satuan &amp; Partai Besar
+                <div class="us-hero-specs">
+                    <span class="us-spec-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        <span>Bisa pesan satuan dan partai besar</span>
                     </span>
-                    <span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                        Preview Desain Disetujui Sebelum Cetak
+                    <span class="us-spec-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        <span>Acc mockup disetujui sebelum cetak</span>
                     </span>
                 </div>
             </div>
 
-            {{-- Right 3D Studio Product Render --}}
-            <div class="ca-3d-stage">
-                <span class="ca-3d-float-badge">
-                    Cup, Plastik, DTF, &amp; Stiker
-                </span>
+            <div class="us-plate">
+                <span class="us-crop tl" aria-hidden="true"></span>
+                <span class="us-crop tr" aria-hidden="true"></span>
+                <span class="us-crop bl" aria-hidden="true"></span>
+                <span class="us-crop br" aria-hidden="true"></span>
                 <img
                     src="{{ asset('images/landing/hero-3d-packaging.jpg') }}"
-                    alt="Ilustrasi 3D produk kemasan custom {{ $shop->shop_name }}: gelas cup, kemasan plastik, kaos DTF, dan stiker"
-                    class="ca-3d-img"
+                    alt="Sampel kemasan custom {{ $shop->shop_name }}: gelas cup sablon, plastik kemasan, kaos DTF, dan stiker"
+                    class="us-plate-img"
                 >
-            </div>
-        </div>
-
-        {{-- Inverted Bottom-Right Notch --}}
-        <div class="ca-hero-notch">
-            <div class="ca-avatar-stack" aria-hidden="true">
-                <img src="{{ asset('images/landing/gallery-1.jpg') }}" alt="">
-                <img src="{{ asset('images/landing/gallery-2.jpg') }}" alt="">
-                <img src="{{ asset('images/landing/gallery-3.jpg') }}" alt="">
-            </div>
-            <div>
-                <a href="#sec-galeri" class="ca-notch-link">
-                    <span>Lihat Hasil Cetak Kami</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-                </a>
-                <div style="font-size: 11.5px; color: var(--text-muted);">Portofolio produksi nyata {{ $shop->shop_name }}</div>
+                <div class="us-plate-foot">
+                    <span class="mono">01 / Cup, Plastik, DTF, Stiker</span>
+                    <a href="#sec-galeri" class="us-plate-link">
+                        <span>Lihat hasil cetak</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    {{-- CUSTOMER VALUE STRIP --}}
-    <div class="ca-trust-strip ca-reveal">
-        <span style="font-size: 13px; font-weight: 600; color: var(--text);">Melayani pelaku usaha minuman, kuliner UMKM, toko retail, hingga komunitas di Sidoarjo dan sekitarnya</span>
-        <div class="ca-trust-pill-row">
-            <span class="ca-trust-chip">Tinta Pekat &amp; Tahan Embun</span>
-            <span class="ca-trust-chip">ACC Desain Sebelum Cetak</span>
-            <span class="ca-trust-chip">Harga &amp; DP Transparan</span>
-            <span class="ca-trust-chip">Ambil di Lokasi atau Ekspedisi</span>
+    {{-- CAPABILITY LEDGER --}}
+    <div class="us-ledger ca-reveal">
+        <div class="us-ledger-item">
+            <span class="us-ledger-num">01</span>
+            <div>
+                <div class="us-ledger-title">Tinta pekat tahan embun</div>
+                <div class="us-ledger-sub">Sablon tajam dan melekat rapi untuk minuman dingin maupun panas</div>
+            </div>
+        </div>
+        <div class="us-ledger-item">
+            <span class="us-ledger-num">02</span>
+            <div>
+                <div class="us-ledger-title">Mockup dicek sebelum cetak</div>
+                <div class="us-ledger-sub">Posisi logo dan ukuran disetujui bersama sebelum naik mesin</div>
+            </div>
+        </div>
+        <div class="us-ledger-item">
+            <span class="us-ledger-num">03</span>
+            <div>
+                <div class="us-ledger-title">Harga dan DP transparan</div>
+                <div class="us-ledger-sub">Rincian total biaya serta sisa tagihan tersaji jelas di nota</div>
+            </div>
+        </div>
+        <div class="us-ledger-item">
+            <span class="us-ledger-num">04</span>
+            <div>
+                <div class="us-ledger-title">Ambil di gerai atau ekspedisi</div>
+                <div class="us-ledger-sub">Buka Senin–Sabtu, 08.00–17.00 WIB di Sidoarjo</div>
+            </div>
         </div>
     </div>
 
-    {{-- 2. ROYAL COBALT SHOWCASE + CEK STATUS PESANAN --}}
-    <section class="ca-cobalt-band ca-reveal" id="lacak-pesanan" aria-label="Cek Status Pesanan Anda">
-        <div class="ca-cobalt-head">
-            <h2 class="ca-cobalt-title">Sudah Memesan? Pantau Status Pesanan <span class="font-italic-display" style="color:#7dd3fc;">Anda</span> di Sini</h2>
-            <p class="ca-cobalt-sub">
-                Cek tahap pengerjaan, setujui mockup desain, atau lihat sisa pembayaran Anda cukup menggunakan kode pesanan dan 4 digit terakhir nomor WhatsApp.
-            </p>
-        </div>
-
-        <div class="ca-showcase-grid">
-            {{-- Left Light Floating Card --}}
-            <div class="ca-glass-light ca-reveal ca-delay-1">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                    <span class="tag tag-info">Transparansi Proses</span>
-                </div>
-                <div style="font-size:21px; font-weight:700; color:#0f172a; line-height:1.25;">Dari Desain hingga Siap Ambil</div>
-                <p style="margin:8px 0 14px; font-size:13px; color:#475569; line-height:1.6;">
-                    Anda tidak perlu repot menanyakan progres berkali-kali. Setiap tahap mulai dari pengecekan desain, antrean produksi, hingga pesanan selesai tercatat jelas.
+    {{-- 2. CARBON INK SHOWCASE & CEK STATUS PESANAN --}}
+    <section class="us-carbon ca-reveal" id="lacak-pesanan" aria-label="Cek Status Pesanan Anda">
+        <div class="us-carbon-grid">
+            <div>
+                <h2 class="us-carbon-title">Sudah memesan? Pantau status pesanan Anda di sini</h2>
+                <p class="us-carbon-sub">
+                    Cek tahap pengerjaan, setujui mockup desain, atau lihat sisa pembayaran Anda cukup memakai kode pesanan dan 4 digit terakhir nomor WhatsApp.
                 </p>
-                <a href="{{ route('public.order') }}" class="btn btn-outline btn-sm btn-pill">
-                    Buat Pesanan Baru &rarr;
-                </a>
+
+                <div class="us-proof-specimen">
+                    <span class="us-crop tl" aria-hidden="true"></span>
+                    <span class="us-crop tr" aria-hidden="true"></span>
+                    <span class="us-crop bl" aria-hidden="true"></span>
+                    <span class="us-crop br" aria-hidden="true"></span>
+
+                    <img
+                        src="{{ asset('images/landing/hero-2.jpg') }}"
+                        alt="Contoh hasil cetak paper cup {{ $shop->shop_name }}"
+                        class="us-proof-thumb"
+                    >
+
+                    <div>
+                        <div class="us-proof-row">
+                            <span class="us-proof-key">Alur pengerjaan</span>
+                            <span class="us-proof-val">Desain hingga siap ambil</span>
+                        </div>
+                        <div class="us-proof-row">
+                            <span class="us-proof-key">Persetujuan</span>
+                            <span class="us-proof-val">ACC mockup oleh Anda</span>
+                        </div>
+                        <div class="us-proof-row">
+                            <span class="us-proof-key">Pembayaran</span>
+                            <span class="us-proof-val">DP dan sisa tercatat</span>
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <a href="{{ route('public.order') }}" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:500; color:#f2eee6; text-decoration:underline; text-underline-offset:4px;">
+                                <span>Buat pesanan baru</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            {{-- Center Tall Preview Card --}}
-            <div class="ca-glass-light ca-reveal ca-delay-2" style="display:flex; flex-direction:column; justify-content:space-between;">
-                <div>
-                    <div style="font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Jaminan Kesesuaian Desain</div>
-                    <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:10px;">Setujui Mockup Sebelum Masuk Mesin Cetak</div>
-                </div>
-                <img
-                    src="{{ asset('images/landing/hero-2.jpg') }}"
-                    alt="Contoh hasil cetak paper cup {{ $shop->shop_name }}"
-                    style="width:100%; height:155px; object-fit:cover; border-radius:12px; margin-bottom:10px;"
-                >
-                <div class="ca-note-strip">
-                    <span>Desain hanya diproses setelah Anda menyetujui tampilan mockup akhir.</span>
-                </div>
-            </div>
-
-            {{-- Right Frosted Dark-Glass Order Lookup Form --}}
-            <div class="ca-glass-dark ca-reveal ca-delay-3">
-                <div class="ca-lookup-header">
-                    <span style="font-size:16px; font-weight:700;">Cek Status Pesanan</span>
-                </div>
+            <div class="us-lookup-card">
+                <h3 class="us-lookup-title">Cek Status Pesanan</h3>
+                <p class="us-lookup-desc">Masukkan kode nota atau tautan pelacakan Anda</p>
 
                 @if ($lookupError)
-                    <div class="alert alert-danger" style="margin-bottom:10px; font-size:12.5px;">
+                    <div class="alert alert-danger" style="margin-bottom:12px; font-size:13px;">
                         {{ $lookupError }}
                     </div>
                 @endif
 
-                <form wire:submit="trackOrder" style="display:flex; flex-direction:column; gap:10px;">
+                <form wire:submit="trackOrder" style="display:flex; flex-direction:column; gap:12px;">
                     <div>
-                        <label for="lookup-code" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:4px;">Kode Pesanan / Link Nota</label>
+                        <label for="lookup-code" class="us-dark-label">Kode pesanan atau link nota</label>
                         <input
                             id="lookup-code"
                             type="text"
                             wire:model="order_code"
-                            class="ca-dark-input"
-                            placeholder="Contoh: ORD-2612-001"
+                            class="us-dark-input"
+                            placeholder="ORD-2612-001"
                             autocomplete="off"
                         >
-                        @error('order_code') <span style="display:block; margin-top:4px; font-size:11.5px; color:#fca5a5;">{{ $message }}</span> @enderror
+                        @error('order_code') <span style="display:block; margin-top:4px; font-size:12px; color:#fca5a5;">{{ $message }}</span> @enderror
                     </div>
 
                     <div>
-                        <label for="lookup-last4" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:4px;">4 Digit Terakhir No. WhatsApp</label>
+                        <label for="lookup-last4" class="us-dark-label">4 digit terakhir no. WhatsApp</label>
                         <input
                             id="lookup-last4"
                             type="text"
                             inputmode="numeric"
                             maxlength="4"
                             wire:model="phone_last4"
-                            class="ca-dark-input"
-                            placeholder="Contoh: 7890 (opsional)"
+                            class="us-dark-input"
+                            placeholder="7890 (opsional)"
                             autocomplete="off"
                         >
-                        @error('phone_last4') <span style="display:block; margin-top:4px; font-size:11.5px; color:#fca5a5;">{{ $message }}</span> @enderror
+                        @error('phone_last4') <span style="display:block; margin-top:4px; font-size:12px; color:#fca5a5;">{{ $message }}</span> @enderror
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-block btn-pill" style="margin-top:4px;" wire:loading.attr="disabled">
+                    <button type="submit" class="us-dark-btn" wire:loading.attr="disabled">
                         <span wire:loading.remove wire:target="trackOrder">Cek Pesanan Sekarang</span>
                         <span wire:loading wire:target="trackOrder">Memeriksa pesanan...</span>
                     </button>
@@ -1015,173 +847,186 @@
         </div>
     </section>
 
-    {{-- 3. BENTO GRID: 4 PRODUK CETAK + 4 ALASAN MEMILIH KAMI --}}
+    {{-- 3. PILIHAN LAYANAN CETAK + STANDAR PENGERJAAN --}}
     <section id="sec-layanan" aria-labelledby="heading-layanan">
-        <div class="ca-sec-center ca-reveal">
-            <h2 id="heading-layanan" class="ca-sec-h2">Pilihan Layanan Cetak untuk <span class="ca-hero-italic">Usaha Anda</span></h2>
-            <p class="ca-sec-p">Pilih kategori produk di bawah ini untuk langsung mengisi ukuran, bahan, dan jumlah pesanan yang Anda butuhkan.</p>
+        <div class="us-sec-head ca-reveal">
+            <div>
+                <h2 id="heading-layanan" class="us-sec-title">Pilihan layanan cetak untuk usaha Anda</h2>
+                <p class="us-sec-sub">Pilih kategori produk di bawah ini untuk langsung mengisi ukuran, bahan, dan jumlah pesanan yang Anda butuhkan</p>
+            </div>
         </div>
 
-        <div class="ca-bento-grid">
+        <div class="us-services-grid">
             @foreach ($services as $idx => $svc)
-                <a href="{{ route('public.order', ['category' => $svc['code']]) }}" class="ca-bento-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }} {{ $svc['featured'] ? 'featured' : '' }}">
+                <a href="{{ route('public.order', ['category' => $svc['code']]) }}" class="us-svc-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }} {{ $svc['featured'] ? 'featured' : '' }}">
                     <div>
-                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                            <span class="ca-bento-icon" aria-hidden="true">
+                        <div class="us-svc-top">
+                            <span class="us-icon-box" aria-hidden="true">
                                 @if ($svc['code'] === 'CUP')
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.5 13h-9L6 7Z" /><path d="M5 7h14" /><path d="M9 7V4h6v3" /></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.5 13h-9L6 7Z" /><path d="M5 7h14" /><path d="M9 7V4h6v3" /></svg>
                                 @elseif ($svc['code'] === 'PLASTIK')
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
                                 @elseif ($svc['code'] === 'DTF_BAJU')
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3-2 2h-4L8 4Z" /></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3-2 2h-4L8 4Z" /></svg>
                                 @else
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6l-6 7H7a3 3 0 0 1-3-3V7Z" /><path d="M14 20v-4a3 3 0 0 1 3-3h3" /></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6l-6 7H7a3 3 0 0 1-3-3V7Z" /><path d="M14 20v-4a3 3 0 0 1 3-3h3" /></svg>
                                 @endif
                             </span>
-                            <span style="font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; white-space:nowrap; {{ $svc['featured'] ? 'background:rgba(255,255,255,0.2); color:#fff;' : 'background:#f0f9ff; color:#0369a1;' }}">
-                                {{ $svc['tag'] }}
-                            </span>
+                            <span class="us-svc-tag">{{ $svc['tag'] }}</span>
                         </div>
-                        <h3 class="ca-bento-title">{{ $svc['title'] }}</h3>
-                        <p class="ca-bento-desc">{{ $svc['subtitle'] }}</p>
+                        <h3 class="us-svc-title">{{ $svc['title'] }}</h3>
+                        <p class="us-svc-desc">{{ $svc['subtitle'] }}</p>
                     </div>
 
-                    <div class="ca-bento-link">
-                        <span>Pesan Produk Ini</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    <div class="us-svc-link">
+                        <span>Pesan produk ini</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
                     </div>
                 </a>
             @endforeach
+        </div>
 
+        <div class="us-standards">
             @foreach ($advantages as $idx => $adv)
-                <div class="ca-bento-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }}">
-                    <div>
-                        <span class="ca-bento-icon" aria-hidden="true">
-                            @if ($adv['icon'] === 'shield')
-                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
-                            @elseif ($adv['icon'] === 'sparkles')
-                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" /></svg>
-                            @elseif ($adv['icon'] === 'receipt')
-                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4Z" /><path d="M8 7h8M8 11h8M8 15h5" /></svg>
-                            @else
-                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></svg>
-                            @endif
-                        </span>
-                        <h3 class="ca-bento-title">{{ $adv['title'] }}</h3>
-                        <p class="ca-bento-desc" style="margin-bottom:0;">{{ $adv['desc'] }}</p>
+                <div class="us-std-row ca-reveal ca-delay-{{ ($idx % 4) + 1 }}">
+                    <div class="us-std-head">
+                        @if ($adv['icon'] === 'shield')
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
+                        @elseif ($adv['icon'] === 'sparkles')
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+                        @elseif ($adv['icon'] === 'receipt')
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2H4Z" /><path d="M8 7h8M8 11h8M8 15h5" /></svg>
+                        @else
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                        @endif
+                        <span>{{ $adv['title'] }}</span>
                     </div>
+                    <p class="us-std-desc">{{ $adv['desc'] }}</p>
                 </div>
             @endforeach
         </div>
     </section>
 
-    {{-- 4. 3-STEP CARA PESAN UNTUK PELANGGAN --}}
+    {{-- 4. CARA PESAN (3 LANGKAH) --}}
     <section id="sec-alur" aria-labelledby="heading-alur">
-        <div class="ca-sec-center ca-reveal">
-            <h2 id="heading-alur" class="ca-sec-h2">Cara Pesan Cetak <span class="ca-hero-italic">Custom</span> di {{ $shop->shop_name }}</h2>
-            <p class="ca-sec-p">Tiga langkah ringkas dari pengajuan ide hingga pesanan Anda selesai diproduksi.</p>
+        <div class="us-sec-head ca-reveal">
+            <div>
+                <h2 id="heading-alur" class="us-sec-title">Cara pesan cetak custom di {{ $shop->shop_name }}</h2>
+                <p class="us-sec-sub">Tiga langkah ringkas dari pengajuan desain hingga pesanan Anda selesai diproduksi</p>
+            </div>
         </div>
 
-        <div class="ca-journey-grid">
-            <div class="ca-j-card ca-reveal ca-delay-1">
-                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">1. Pilih Produk &amp; Kirim Desain</h3>
-                <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
-                    Tentukan jenis produk, ukuran, serta jumlah pesanan pada formulir online, lalu unggah file logo atau desain Anda tanpa perlu mendaftar akun.
-                </p>
+        <div class="us-steps-grid">
+            <div class="us-step-card ca-reveal ca-delay-1">
+                <div>
+                    <div class="us-step-num">01</div>
+                    <h3 class="us-step-title">Pilih produk dan kirim desain</h3>
+                    <p class="us-step-desc">
+                        Tentukan jenis produk, ukuran, serta jumlah pesanan pada formulir online, lalu unggah file logo atau desain Anda tanpa perlu mendaftar akun.
+                    </p>
+                </div>
             </div>
 
-            <div class="ca-j-card elevated ca-reveal ca-delay-2">
-                <img src="{{ asset('images/landing/hero-3d-packaging.jpg') }}" alt="" class="ca-j-orb" aria-hidden="true">
-                <h3 style="margin:0 0 8px; font-size:19px; font-weight:700;">2. Konfirmasi Harga &amp; ACC Mockup</h3>
-                <p style="margin:0 0 18px; font-size:13.5px; color:#e0f2fe; line-height:1.65;">
-                    Tim {{ $shop->shop_name }} mengonfirmasi rincian harga dan menyiapkan mockup digital untuk Anda tinjau. Jika sudah pas, cukup klik setuju dari tautan pesanan Anda.
-                </p>
-                <a href="{{ route('public.order') }}" style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:#ffffff;">
-                    <span>Isi Formulir Pesanan</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-                </a>
+            <div class="us-step-card active-step ca-reveal ca-delay-2">
+                <div>
+                    <div class="us-step-num">02</div>
+                    <h3 class="us-step-title">Konfirmasi harga dan ACC mockup</h3>
+                    <p class="us-step-desc">
+                        Tim {{ $shop->shop_name }} mengonfirmasi rincian harga dan menyiapkan mockup digital untuk Anda tinjau. Jika sudah sesuai, cukup klik setuju dari tautan pesanan Anda.
+                    </p>
+                </div>
+                <div>
+                    <a href="{{ route('public.order') }}" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:500; color:var(--accent-ink);">
+                        <span>Isi formulir pesanan</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
             </div>
 
-            <div class="ca-j-card ca-reveal ca-delay-3">
-                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">3. Proses Cetak &amp; Pengambilan</h3>
-                <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
-                    Setelah DP masuk dan mockup disetujui, pesanan langsung kami produksi. Anda akan menerima kabar beserta rincian pelunasan saat barang siap diambil atau dikirim.
-                </p>
+            <div class="us-step-card ca-reveal ca-delay-3">
+                <div>
+                    <div class="us-step-num">03</div>
+                    <h3 class="us-step-title">Proses cetak dan pengambilan</h3>
+                    <p class="us-step-desc">
+                        Setelah DP masuk dan mockup disetujui, pesanan langsung kami produksi. Anda akan menerima kabar beserta rincian pelunasan saat barang siap diambil atau dikirim.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
     {{-- 5. GALERI HASIL PRODUKSI NYATA --}}
     <section id="sec-galeri" aria-labelledby="heading-galeri">
-        <div class="ca-sec-head ca-reveal" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:18px;">
+        <div class="us-sec-head ca-reveal">
             <div>
-                <h2 id="heading-galeri" class="ca-sec-h2">Hasil Cetak <span class="ca-hero-italic">Nyata</span> dari Pelanggan Kami</h2>
-                <p class="ca-sec-p">Dokumentasi sablon gelas cup, paper cup, dan kemasan yang telah kami kerjakan untuk berbagai usaha.</p>
+                <h2 id="heading-galeri" class="us-sec-title">Hasil cetak nyata dari pelanggan kami</h2>
+                <p class="us-sec-sub">Dokumentasi sablon gelas cup, paper cup, dan kemasan yang telah kami kerjakan untuk berbagai usaha</p>
             </div>
-            <a href="{{ route('public.order') }}" class="btn btn-dark btn-sm btn-pill">Pesan Desain Anda &rarr;</a>
+            <a href="{{ route('public.order') }}" class="btn btn-outline btn-sm">
+                <span>Pesan desain Anda</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+            </a>
         </div>
 
-        <div class="ca-gallery-grid">
+        <div class="us-gallery-grid">
             @foreach ($galleryItems as $idx => $gal)
-                <div class="ca-gal-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }}">
-                    <div class="ca-gal-frame">
+                <div class="us-gal-card ca-reveal ca-delay-{{ ($idx % 4) + 1 }}">
+                    <div class="us-gal-frame">
                         <img src="{{ $gal['image'] }}" alt="{{ $gal['title'] }}" loading="lazy">
                     </div>
-                    <div class="ca-gal-meta">
+                    <div class="us-gal-meta">
                         <div style="min-width:0;">
-                            <div style="font-size:13.5px; font-weight:700; color:var(--text);">{{ $gal['title'] }}</div>
-                            <div style="font-size:11.5px; color:var(--text-muted);">{{ $gal['caption'] }}</div>
+                            <div class="us-gal-title">{{ $gal['title'] }}</div>
+                            <div class="us-gal-cap">{{ $gal['caption'] }}</div>
                         </div>
-                        <span class="ca-gal-rate">&#9733; {{ $gal['rating'] }}</span>
+                        <span class="us-gal-spec">{{ $gal['spec'] }}</span>
                     </div>
                 </div>
             @endforeach
         </div>
     </section>
 
-    {{-- 6. EDITORIAL PROMO SPLIT & LOKASI GERAI --}}
-    <section class="ca-editorial ca-reveal" aria-label="Konsultasi dan Lokasi Gerai">
-        <img src="{{ asset('images/landing/hero-1.jpg') }}" alt="Hasil cup sablon {{ $shop->shop_name }}" class="ca-editorial-img" loading="lazy">
+    {{-- 6. LOKASI GERAI DAN KONSULTASI --}}
+    <section class="us-location-card ca-reveal" aria-label="Konsultasi dan Lokasi Gerai">
+        <img src="{{ asset('images/landing/hero-1.jpg') }}" alt="Hasil cup sablon {{ $shop->shop_name }}" class="us-location-img" loading="lazy">
         <div>
-            <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#0284c7; margin-bottom:6px;">
-                Lokasi Percetakan &mdash; {{ $shop->address }}
+            <div class="us-location-meta">
+                <span>{{ $shop->address }}</span>
+                <span class="mono" style="color: var(--text-muted);">Senin–Sabtu, 08.00–17.00 WIB</span>
             </div>
-            <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 32px); line-height:1.18; font-weight:700; letter-spacing:-0.02em; color:var(--text);">
-                Siap Membuat Kemasan Brand Anda Tampil Lebih <span class="ca-hero-italic">Menonjol</span>?
-            </h2>
-            <p style="margin:10px 0 0; font-size:14px; color:var(--text-secondary); line-height:1.65;">
+            <h2 class="us-location-title">Siap membuat kemasan brand Anda tampil lebih menonjol</h2>
+            <p class="us-location-desc">
                 Melayani pemesanan satuan maupun partai besar setiap hari kerja (Senin–Sabtu, 08.00–17.00 WIB). Konsultasikan kebutuhan cetak via WhatsApp <span class="mono">+{{ $shopWa }}</span> atau kunjungi langsung gerai {{ $shop->shop_name }} di {{ $shop->address }}.
             </p>
 
-            <a href="{{ route('public.order') }}" class="ca-promo-bar">
-                <span>Ajukan Pesanan Custom Sekarang</span>
-                <span>&rarr;</span>
-            </a>
-
-            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <div class="us-location-actions">
+                <a href="{{ route('public.order') }}" class="btn btn-primary btn-lg">
+                    <span>Ajukan Pesanan Custom</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                </a>
+                <a href="{{ $waConsultUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+                    <span>Chat WhatsApp</span>
+                </a>
                 @if (! empty($shop->maps_url))
-                    <a href="{{ $shop->maps_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm btn-pill">
-                        Lihat Rute di Google Maps
+                    <a href="{{ $shop->maps_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+                        <span>Lihat Google Maps</span>
                     </a>
                 @endif
-                <a href="{{ $waConsultUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm btn-pill">
-                    Chat WhatsApp Sekarang
-                </a>
             </div>
         </div>
     </section>
 
-    {{-- MOBILE STICKY QUICK ACTION BAR --}}
+    {{-- MOBILE STICKY QUICK BAR --}}
     <div class="ca-mobile-sticky">
-        <a href="{{ route('public.order') }}" class="btn btn-primary btn-sm btn-pill">
+        <a href="{{ route('public.order') }}" class="btn btn-primary btn-sm">
             Pesan Sekarang
         </a>
-        <a href="#lacak-pesanan" class="btn btn-outline btn-sm btn-pill">
+        <a href="#lacak-pesanan" class="btn btn-outline btn-sm">
             Lacak
         </a>
     </div>
 
-    {{-- Smooth Staggered Scroll-Reveal Script --}}
+    {{-- Subtle Entrance Motion Script --}}
     <script>
         (function () {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1200,7 +1045,7 @@
                             obs.unobserve(entry.target);
                         }
                     });
-                }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+                }, { rootMargin: '0px 0px -48px 0px', threshold: 0.08 });
                 els.forEach((el) => observer.observe(el));
             };
             if (document.readyState === 'loading') {

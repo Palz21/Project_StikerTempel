@@ -92,7 +92,7 @@ class LandingPage extends Component
             [
                 'code' => ServiceCategory::CUP->value,
                 'title' => 'Gelas Cup Sablon',
-                'subtitle' => 'Sablon gelas minuman datar maupun oval dengan tinta pekat yang tajam untuk brand kopi dan minuman kekinian.',
+                'subtitle' => 'Sablon gelas minuman datar maupun oval dengan tinta pekat yang tajam untuk brand kopi dan minuman kekinian',
                 'specs' => ['12oz hingga 22oz', 'Datar dan Oval', 'Tutup Flat atau Dome'],
                 'tag' => 'Terlaris',
                 'featured' => true,
@@ -100,9 +100,9 @@ class LandingPage extends Component
             [
                 'code' => ServiceCategory::PLASTIK->value,
                 'title' => 'Plastik Kemasan',
-                'subtitle' => 'Cetak logo toko pada plastik takeaway, kresek usaha, dan kemasan makanan agar lebih berkesan di tangan pembeli.',
+                'subtitle' => 'Cetak logo toko pada plastik takeaway, kresek usaha, dan kemasan makanan agar lebih berkesan di tangan pembeli',
                 'specs' => ['15x30 hingga 25x40', '1 atau 2 Sisi', 'Tinta Tahan Gesek'],
-                'tag' => 'Hemat Grosir',
+                'tag' => 'Partai Besar',
                 'featured' => false,
             ],
             [
@@ -116,7 +116,7 @@ class LandingPage extends Component
             [
                 'code' => ServiceCategory::STIKER->value,
                 'title' => 'Stiker Custom A3+',
-                'subtitle' => 'Label kemasan botol, toples makanan, dan segel kotak dengan potongan kiss-cut atau die-cut yang presisi.',
+                'subtitle' => 'Label kemasan botol, toples makanan, dan segel kotak dengan potongan kiss-cut atau die-cut yang presisi',
                 'specs' => ['Chromo atau Vinyl', 'Kiss-Cut & Die-Cut', 'Glossy atau Doff'],
                 'tag' => 'Siap Tempel',
                 'featured' => false,
@@ -126,22 +126,22 @@ class LandingPage extends Component
         $advantages = [
             [
                 'icon' => 'shield',
-                'title' => 'Langsung Pesan Tanpa Bikin Akun',
+                'title' => 'Langsung pesan tanpa bikin akun',
                 'desc' => 'Cukup isi formulir pemesanan dan nomor WhatsApp aktif Anda—cepat, praktis, tanpa proses registrasi yang berbelit.',
             ],
             [
                 'icon' => 'sparkles',
-                'title' => 'Cek & Revisi Mockup Sebelum Cetak',
+                'title' => 'Cek dan revisi mockup sebelum cetak',
                 'desc' => 'Kami kirimkan simulasi desain terlebih dahulu supaya posisi logo, ukuran, dan warna benar-benar sesuai keinginan Anda.',
             ],
             [
                 'icon' => 'receipt',
-                'title' => 'Rincian Harga & Pembayaran Jelas',
+                'title' => 'Rincian harga dan DP jelas',
                 'desc' => 'Total biaya, nominal DP yang sudah masuk, dan sisa tagihan tersaji rapi pada halaman nota pesanan Anda.',
             ],
             [
                 'icon' => 'device',
-                'title' => 'Konsultasi Bahan & Ukuran',
+                'title' => 'Konsultasi bahan dan ukuran',
                 'desc' => 'Masih ragu memilih ketebalan plastik, ukuran oz cup, atau jenis stiker? Tim kami siap memberi rekomendasi sesuai anggaran Anda.',
             ],
         ];
@@ -150,30 +150,26 @@ class LandingPage extends Component
             [
                 'image' => asset('images/landing/gallery-1.jpg'),
                 'title' => 'Sablon Cup Oval 16oz',
-                'caption' => 'Tinta pekat dan tahan embun untuk minuman dingin.',
-                'badge' => 'Cup Oval',
-                'rating' => '4.9',
+                'caption' => 'Tinta pekat dan tahan embun untuk minuman dingin',
+                'spec' => '16oz Oval',
             ],
             [
                 'image' => asset('images/landing/gallery-2.jpg'),
                 'title' => 'Paper Cup & Dome Lid',
-                'caption' => 'Sablon dua warna rapi untuk gerai kopi dan teh.',
-                'badge' => 'Paper Cup',
-                'rating' => '5.0',
+                'caption' => 'Sablon dua warna rapi untuk gerai kopi dan teh',
+                'spec' => 'Paper Cup',
             ],
             [
                 'image' => asset('images/landing/gallery-3.jpg'),
                 'title' => 'Sablon Cup Dua Warna',
-                'caption' => 'Kontras warna solid dan tajam di gelas bening.',
-                'badge' => '2 Warna',
-                'rating' => '4.9',
+                'caption' => 'Kontras warna solid dan tajam di gelas bening',
+                'spec' => '2 Warna',
             ],
             [
                 'image' => asset('images/landing/gallery-4.jpg'),
                 'title' => 'Cup Karakter Full Print',
-                'caption' => 'Detail garis halus menjaga karakter brand minuman Anda.',
-                'badge' => 'Custom',
-                'rating' => '4.9',
+                'caption' => 'Detail garis halus menjaga karakter brand minuman Anda',
+                'spec' => 'Full Print',
             ],
         ];
 

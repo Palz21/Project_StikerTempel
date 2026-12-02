@@ -4,12 +4,10 @@
     .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
     .lenis.lenis-stopped { overflow: hidden; }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js" defer></script>
-<script>
+<script src="{{ asset('vendor/lenis/lenis.min.js') }}" data-navigate-once></script>
+<script data-navigate-once>
     (function () {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            return;
-        }
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         const initLenis = () => {
             if (typeof window.Lenis === 'undefined') {
@@ -22,54 +20,67 @@
             }
 
             const lenis = new window.Lenis({
-                lerp: 0.095,
+                lerp: reducedMotion ? 0.13 : 0.085,
                 smoothWheel: true,
-                wheelMultiplier: 0.95,
+                wheelMultiplier: 1.0,
                 prevent: (node) => Boolean(
                     node && node.closest && node.closest('.fi-modal-window, .fi-dropdown-panel, [data-lenis-prevent], textarea, select')
                 ),
             });
 
             window.__caLenis = lenis;
+            document.documentElement.classList.add('lenis', 'lenis-smooth');
 
-            if (window.gsap && window.ScrollTrigger) {
-                lenis.on('scroll', window.ScrollTrigger.update);
-                if (!window.__caLenisGsapTickerBound) {
-                    window.__caLenisGsapTickerBound = true;
-                    window.gsap.ticker.add((time) => {
-                        lenis.raf(time * 1000);
-                    });
-                    window.gsap.ticker.lagSmoothing(0);
-                }
-            } else {
-                const raf = (time) => {
-                    if (window.__caLenisGsapTickerBound) {
-                        return;
+            const bindTickerOrRaf = () => {
+                if (window.gsap && window.ScrollTrigger) {
+                    if (!window.__caLenisGsapTickerBound) {
+                        window.__caLenisGsapTickerBound = true;
+                        lenis.on('scroll', window.ScrollTrigger.update);
+                        window.gsap.ticker.add((time) => {
+                            lenis.raf(time * 1000);
+                        });
+                        window.gsap.ticker.lagSmoothing(0);
                     }
-                    lenis.raf(time);
-                    window.__caLenisRaf = window.requestAnimationFrame(raf);
-                };
-                window.__caLenisRaf = window.requestAnimationFrame(raf);
-            }
-
-            document.addEventListener('click', (event) => {
-                const link = event.target.closest('a[href*="#"]');
-                if (!link) {
                     return;
                 }
-                try {
-                    const url = new URL(link.href, window.location.origin);
-                    if (url.pathname === window.location.pathname && url.hash && url.hash.length > 1) {
-                        const target = document.querySelector(url.hash);
-                        if (target) {
-                            event.preventDefault();
-                            lenis.scrollTo(target, { offset: -78 });
+
+                if (!window.__caLenisRafRunning) {
+                    window.__caLenisRafRunning = true;
+                    const raf = (time) => {
+                        if (window.__caLenisGsapTickerBound) {
+                            window.__caLenisRafRunning = false;
+                            return;
                         }
-                    }
-                } catch (_) {
-                    // Ignore malformed hrefs
+                        lenis.raf(time);
+                        window.requestAnimationFrame(raf);
+                    };
+                    window.requestAnimationFrame(raf);
                 }
-            });
+            };
+
+            bindTickerOrRaf();
+
+            if (!window.__caLenisAnchorBound) {
+                window.__caLenisAnchorBound = true;
+                document.addEventListener('click', (event) => {
+                    const link = event.target.closest('a[href*="#"]');
+                    if (!link) {
+                        return;
+                    }
+                    try {
+                        const url = new URL(link.href, window.location.origin);
+                        if (url.pathname === window.location.pathname && url.hash && url.hash.length > 1) {
+                            const target = document.querySelector(url.hash);
+                            if (target) {
+                                event.preventDefault();
+                                lenis.scrollTo(target, { offset: -78 });
+                            }
+                        }
+                    } catch (_) {
+                        // Ignore malformed hrefs
+                    }
+                });
+            }
         };
 
         if (document.readyState === 'loading') {
@@ -77,9 +88,10 @@
         } else {
             initLenis();
         }
-        window.addEventListener('load', initLenis, { once: true });
         document.addEventListener('livewire:navigated', () => {
+            document.documentElement.classList.add('lenis', 'lenis-smooth');
             if (window.__caLenis) {
+                window.__caLenis.scrollTo(0, { immediate: true });
                 window.__caLenis.resize();
             } else {
                 initLenis();

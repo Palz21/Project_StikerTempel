@@ -18,11 +18,13 @@ Dokumen ini menjadi acuan tunggal untuk perancangan antarmuka, token visual, tat
 
 ---
 
-## 2. Arsitektur CSS & Kompilasi
+## 2. Arsitektur CSS, Aset Statis, & SPA Navigation
 
-Seluruh halaman publik memakai **CSS modular mandiri** di dalam [public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php) serta `<style>` lokal per komponen apabila dibutuhkan oleh halaman spesifik (seperti [landing-page.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/livewire/public/landing-page.blade.php)).
+Seluruh halaman publik memakai **CSS statis mandiri** di [public-layout.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/public-layout.css) dan [landing.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/landing.css) (dimuat via `asset()` dengan `?v=filemtime(...)`), sehingga HTML Blade tetap ringkas, CSS ter-cache oleh browser, dan nol ketergantungan pada build Vite saat CI.
 
-- **Dilarang bergantung pada class utilitas Tailwind yang belum terkompilasi** pada view publik agar tampilan selalu konsisten meskipun tanpa build step Vite saat development lokal atau CI.
+- **Navigasi SPA:** Gunakan `wire:navigate` pada tautan antar halaman publik (`/` ↔ `/order` ↔ `/track/{uuid}`) serta `->spa()` di [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php). Data `ShopSetting::current()` di-cache melalui `Cache::remember`.
+- **Bundle JS Lokal & Gambar WebP:** Library `Lenis` (`public/vendor/lenis/lenis.min.js`) dan `GSAP` (`public/vendor/gsap/*.min.js`) disimpan lokal (berasal dari `package.json`), dan gambar landing dikompres ke format `.webp` di `public/images/landing/`.
+- **Dilarang bergantung pada class utilitas Tailwind yang belum terkompilasi** pada view publik agar tampilan selalu konsisten di lokal maupun CI.
 - **Filament Panel Admin** menumpang ekstensi visual melalui [custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php) dengan prefix variabel `--ca-*`.
 
 ---
@@ -129,17 +131,18 @@ Gunakan class standar berikut di seluruh view publik baru maupun hasil pembaruan
 ## 9. Design Effects: Light Sweep, Lenis, & GSAP
 
 1. **Light Sweep (Wajib di Semua Blade & UI):**
-   - Efek pantulan cahaya diagonal (`linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%)`) melalui pseudo-elemen `::after` saat hover pada elemen interaktif.
-   - Halaman publik ([public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php)): diterapkan ke `.btn`, `.nav-link`, `.hero-band`, `.cat-tile`, `.proof-sheet`, serta kartu landing (`.ca-3d-stage`, `.ca-glass-light`, `.ca-glass-dark`, `.ca-bento-card`, `.ca-j-card`, `.ca-gal-card`, `.ca-editorial`, `.ca-promo-bar`).
+   - Efek pantulan cahaya specular dua pita (`rgba(255, 255, 255, 0.88)` + `rgba(56, 189, 248, 0.24)`) melalui pseudo-elemen `::after` saat hover pada tombol/kartu serta `::before` ambient sweep halus pada `.btn-glow`.
+   - Halaman publik ([public-layout.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/public-layout.css) & [landing.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/landing.css)): diterapkan ke `.btn`, `.nav-link`, `.hero-band`, `.cat-tile`, `.proof-sheet`, serta kartu landing (`.ca-3d-stage`, `.ca-glass-light`, `.ca-glass-dark`, `.ca-bento-card`, `.ca-j-card`, `.ca-gal-card`, `.ca-editorial`, `.ca-promo-bar`).
    - Panel Admin Filament ([custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)): diterapkan ke `.fi-btn`, `.fi-wi-stats-overview-stat`, dan `.ca-dash-card`. Jangan pasang `overflow: hidden` ke container `.card` atau `.fi-section` yang menampung dropdown agar select tidak terpotong.
+   - Light Sweep tidak dimatikan pada `prefers-reduced-motion` agar interaksi hover tetap responsif.
 2. **Lenis Smooth Scroll (Wajib di Semua Blade & UI):**
-   - Dikelola terpusat lewat [lenis-scripts.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/lenis-scripts.blade.php), di-include pada `public.blade.php` dan hook `panels::body.end` di [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php).
-   - Wajib mengecualikan modal, dropdown panel, `<select>`, `<textarea>`, dan `[data-lenis-prevent]` melalui opsi `prevent`.
+   - Dimuat lokal lewat [lenis-scripts.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/lenis-scripts.blade.php) (`public/vendor/lenis/lenis.min.js`, `data-navigate-once`), di-include pada `public.blade.php` dan hook `panels::body.end` di [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php).
+   - Wajib mengecualikan modal, dropdown panel, `<select>`, `<textarea>`, dan `[data-lenis-prevent]` melalui opsi `prevent`, serta memanggil `resize()` / reset scroll di `livewire:navigated`. Hindari `html { scroll-behavior: smooth; }` di CSS agar tidak bentrok dengan Lenis.
 3. **GSAP + ScrollTrigger (Khusus Landing Page):**
-   - Dimuat pada [landing-page.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/livewire/public/landing-page.blade.php) untuk timeline entrance hero, parallax halus `.ca-3d-img` dan `.ca-editorial-img`, serta stagger reveal antar kartu yang tersinkronisasi dengan `window.__caLenis` (`ScrollTrigger.update` & `gsap.ticker`).
-4. **Reduced Motion & Aksesibilitas:**
+   - Dimuat lokal di [landing-page.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/livewire/public/landing-page.blade.php) (`public/vendor/gsap/*.min.js`) untuk timeline entrance hero, parallax `ScrollTrigger` `.ca-3d-img` dan `.ca-editorial-img`, serta stagger reveal antar kartu yang tersinkronisasi dengan `window.__caLenis` (`ScrollTrigger.update` & `gsap.ticker`) dan di-cleanup pada `livewire:navigating`.
+4. **Aksesibilitas & Reduced Motion:**
    - Kurva easing baku: `--ease: cubic-bezier(0.22, 1, 0.36, 1)` dan `--ease-expo: cubic-bezier(0.16, 1, 0.3, 1)`.
-   - Wajib mematikan Lenis, GSAP, Light Sweep, float, dan spin di dalam `@media (prefers-reduced-motion: reduce)`.
+   - Saat `prefers-reduced-motion: reduce` aktif, amplitudo gerak GSAP & `lerp` Lenis diturunkan ke mode halus (bukan dimatikan paksa total) agar efek tetap aman tanpa memicu disorientasi.
    - Seluruh tombol interaktif wajib memiliki state `:focus-visible` dan input memiliki ring fokus `box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14)`.
 
 ---

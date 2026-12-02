@@ -559,26 +559,23 @@
         content: '';
         position: absolute;
         inset: 0;
-        transform: translateX(-130%) skewX(-18deg);
-        background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+        transform: translateX(-140%) skewX(-18deg);
+        background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.62) 49%, rgba(224, 242, 254, 0.25) 58%, transparent 78%);
         pointer-events: none;
         transition: transform 620ms var(--ca-ease);
         z-index: 1;
     }
     .fi-wi-stats-overview-stat::after,
     .ca-dash-card::after {
-        background: linear-gradient(110deg, transparent 25%, rgba(2, 132, 199, 0.08) 50%, transparent 75%);
+        background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.85) 46%, rgba(56, 189, 248, 0.22) 56%, transparent 78%);
+    }
+    .dark .fi-wi-stats-overview-stat::after,
+    .dark .ca-dash-card::after {
+        background: linear-gradient(110deg, transparent 20%, rgba(125, 211, 252, 0.22) 48%, rgba(255, 255, 255, 0.14) 56%, transparent 78%);
     }
     .fi-btn:hover::after,
     .fi-wi-stats-overview-stat:hover::after,
     .ca-dash-card:hover::after {
-        transform: translateX(140%) skewX(-18deg);
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .fi-btn::after,
-        .fi-wi-stats-overview-stat::after,
-        .ca-dash-card::after {
-            display: none;
-        }
+        transform: translateX(145%) skewX(-18deg);
     }
 </style>

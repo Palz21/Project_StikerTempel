@@ -177,7 +177,7 @@ class PublicOrderForm extends Component
                 items: $preparedItems,
             );
 
-            $this->redirect(route('public.track', ['uuid' => $order->uuid, 'submitted' => 1]));
+            $this->redirect(route('public.track', ['uuid' => $order->uuid, 'submitted' => 1]), navigate: true);
         } catch (DomainException $e) {
             $this->errorMessage = $e->getMessage();
         }

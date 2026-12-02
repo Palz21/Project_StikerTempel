@@ -47,7 +47,7 @@ class LandingPage extends Component
                 return;
             }
 
-            $this->redirectRoute('public.track', ['uuid' => $order->uuid]);
+            $this->redirectRoute('public.track', ['uuid' => $order->uuid], navigate: true);
 
             return;
         }
@@ -148,28 +148,28 @@ class LandingPage extends Component
 
         $galleryItems = [
             [
-                'image' => asset('images/landing/gallery-1.jpg'),
+                'image' => asset('images/landing/gallery-1.webp'),
                 'title' => 'Sablon Cup Oval 16oz',
                 'caption' => 'Tinta pekat dan tahan embun untuk minuman dingin.',
                 'badge' => 'Cup Oval',
                 'rating' => '4.9',
             ],
             [
-                'image' => asset('images/landing/gallery-2.jpg'),
+                'image' => asset('images/landing/gallery-2.webp'),
                 'title' => 'Paper Cup & Dome Lid',
                 'caption' => 'Sablon dua warna rapi untuk gerai kopi dan teh.',
                 'badge' => 'Paper Cup',
                 'rating' => '5.0',
             ],
             [
-                'image' => asset('images/landing/gallery-3.jpg'),
+                'image' => asset('images/landing/gallery-3.webp'),
                 'title' => 'Sablon Cup Dua Warna',
                 'caption' => 'Kontras warna solid dan tajam di gelas bening.',
                 'badge' => '2 Warna',
                 'rating' => '4.9',
             ],
             [
-                'image' => asset('images/landing/gallery-4.jpg'),
+                'image' => asset('images/landing/gallery-4.webp'),
                 'title' => 'Cup Karakter Full Print',
                 'caption' => 'Detail garis halus menjaga karakter brand minuman Anda.',
                 'badge' => 'Custom',

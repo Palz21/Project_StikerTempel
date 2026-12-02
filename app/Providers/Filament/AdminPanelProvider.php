@@ -27,6 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->spa()
             ->defaultThemeMode(ThemeMode::Light)
             ->brandName('Cindy Advertising')
             ->brandLogo(fn () => view('filament.brand-logo'))

@@ -42,7 +42,11 @@ class PublicOrderForm extends Component
 
     public function mount(): void
     {
-        $this->items = [$this->makeDefaultItem(ServiceCategory::CUP->value)];
+        $requested = strtoupper((string) request()->query('category', ServiceCategory::CUP->value));
+        $allowed = array_map(static fn (ServiceCategory $case): string => $case->value, ServiceCategory::cases());
+        $initialCategory = in_array($requested, $allowed, true) ? $requested : ServiceCategory::CUP->value;
+
+        $this->items = [$this->makeDefaultItem($initialCategory)];
     }
 
     public function addItem(): void

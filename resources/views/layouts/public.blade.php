@@ -468,7 +468,7 @@
     @php($shopHeader = \App\Models\ShopSetting::current())
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="{{ url('/order') }}" class="brand">
+            <a href="{{ route('public.home') }}" class="brand">
                 <span class="brand-box">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="5.5" />
@@ -481,12 +481,17 @@
                 </span>
             </a>
 
-            <a href="{{ url('/order') }}" class="nav-link">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                </svg>
-                <span>Pesan baru</span>
-            </a>
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+                <a href="{{ route('public.home') }}" class="nav-link" style="background: transparent; border-color: var(--hairline); color: var(--text-secondary);">
+                    <span>Beranda</span>
+                </a>
+                <a href="{{ route('public.order') }}" class="nav-link">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    <span>Pesan baru</span>
+                </a>
+            </div>
         </div>
     </header>
 

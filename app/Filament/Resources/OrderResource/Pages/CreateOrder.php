@@ -5,7 +5,10 @@ namespace App\Filament\Resources\OrderResource\Pages;
 use App\Enums\PaymentMethod;
 use App\Filament\Resources\OrderResource;
 use App\Filament\Resources\OrderResource\Support\OrderUiHelper;
+use App\Models\Order;
 use App\Services\OrderService;
+use Filament\Notifications\Actions\Action as NotificationAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 
@@ -47,6 +50,29 @@ class CreateOrder extends CreateRecord
             initialPayment: $initialPayment,
             paymentMethod: $paymentMethod,
         );
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        /** @var Order $order */
+        $order = $this->getRecord()->fresh(['payments']);
+        $waPayload = OrderUiHelper::buildWhatsAppPayload($order);
+
+        return Notification::make()
+            ->success()
+            ->title("Pesanan {$order->order_code} berhasil dibuat")
+            ->body("Tahap: {$order->status->label()} • {$order->payment_status_label}")
+            ->actions([
+                NotificationAction::make('sendWa')
+                    ->label('Buka WhatsApp Pelanggan')
+                    ->url($waPayload['wa_url'], shouldOpenInNewTab: true)
+                    ->button()
+                    ->color('success'),
+                NotificationAction::make('openTrack')
+                    ->label('Lihat /track')
+                    ->url($waPayload['tracking_url'], shouldOpenInNewTab: true),
+            ])
+            ->persistent();
     }
 
     protected function getRedirectUrl(): string

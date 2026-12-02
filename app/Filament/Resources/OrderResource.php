@@ -420,59 +420,9 @@ class OrderResource extends Resource
                 'target_status' => (OrderUiHelper::nextSuggestedStatus($record->status) ?? $record->status)->value,
                 'tracking_number' => $record->tracking_number,
             ])
-            ->form([
-                Forms\Components\Select::make('target_status')
-                    ->label('Pindahkan ke Tahap')
-                    ->options([
-                        OrderStatus::WAITING_ACC_PAYMENT->value => OrderStatus::WAITING_ACC_PAYMENT->label(),
-                        OrderStatus::PRODUCTION_QUEUE->value => OrderStatus::PRODUCTION_QUEUE->label().' (Potong Stok Otomatis 1x)',
-                        OrderStatus::IN_PROGRESS->value => OrderStatus::IN_PROGRESS->label(),
-                        OrderStatus::READY_FOR_PICKUP->value => OrderStatus::READY_FOR_PICKUP->label(),
-                        OrderStatus::COMPLETED->value => OrderStatus::COMPLETED->label(),
-                    ])
-                    ->required()
-                    ->native(false)
-                    ->live(),
-
-                Forms\Components\TextInput::make('tracking_number')
-                    ->label('Nomor Resi Ekspedisi (Opsional)')
-                    ->maxLength(100)
-                    ->visible(fn (Forms\Get $get, ?Order $record): bool => $record?->pickup_method === PickupMethod::EXPEDITION
-                        || (string) $get('target_status') === OrderStatus::READY_FOR_PICKUP->value),
-            ])
+            ->form(OrderUiHelper::statusTransitionFormSchema())
             ->action(function (Order $record, array $data, OrderService $orderService): void {
-                try {
-                    if ($record->status === OrderStatus::PENDING_REVIEW && $record->total_price <= 0) {
-                        Notification::make()
-                            ->warning()
-                            ->title('Harga pesanan masih Rp0')
-                            ->body('Buka "Kelola Detail & Item" untuk mengisi harga satuan item terlebih dahulu sebelum mengonfirmasi pesanan.')
-                            ->send();
-
-                        return;
-                    }
-
-                    if (array_key_exists('tracking_number', $data) && filled($data['tracking_number'])) {
-                        $record->update(['tracking_number' => $data['tracking_number']]);
-                    }
-
-                    $target = OrderStatus::from((string) $data['target_status']);
-                    $updated = $orderService->transitionStatus($record, $target);
-
-                    Notification::make()
-                        ->success()
-                        ->title("Status naik ke {$updated->status->label()}")
-                        ->body($updated->remaining_balance > 0 && $target === OrderStatus::READY_FOR_PICKUP
-                            ? 'Perhatian: Pesanan masih memiliki sisa tagihan Rp'.number_format($updated->remaining_balance, 0, ',', '.').'.'
-                            : null)
-                        ->send();
-                } catch (DomainException $e) {
-                    Notification::make()
-                        ->danger()
-                        ->title('Gagal mengubah status')
-                        ->body($e->getMessage())
-                        ->send();
-                }
+                OrderUiHelper::executeStatusTransition($record, $data, $orderService);
             });
     }
 

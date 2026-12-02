@@ -363,4 +363,69 @@ class AdminAndPublicUiTest extends TestCase
             ->mountTableAction('waGenerator', $activeOrder)
             ->assertOk();
     }
+
+    public function test_unpaid_order_warns_on_ready_for_pickup_and_blocks_completed_until_paid(): void
+    {
+        $owner = User::factory()->create(['role' => UserRole::OWNER, 'is_active' => true]);
+        $this->actingAs($owner);
+
+        $order = app(OrderService::class)->createFromAdmin(
+            [
+                'customer_name' => 'Pelanggan Piutang',
+                'customer_wa' => '081277778888',
+                'status' => OrderStatus::IN_PROGRESS,
+            ],
+            [
+                [
+                    'category' => ServiceCategory::STIKER->value,
+                    'item_name' => 'Stiker Label Botol',
+                    'specs' => [
+                        'material' => 'Vinyl',
+                        'size' => 'A3+',
+                        'cutType' => 'Kiss-Cut',
+                        'lamination' => 'Glossy',
+                    ],
+                    'qty' => 20,
+                    'unit_price' => 15000,
+                ],
+            ],
+            initialPayment: 100000
+        );
+
+        // Unpaid order CAN move to READY_FOR_PICKUP with a warning notification
+        Livewire::test(ListOrders::class)
+            ->callTableAction('advanceStatus', $order, data: [
+                'target_status' => OrderStatus::READY_FOR_PICKUP->value,
+            ])
+            ->assertNotified();
+
+        $this->assertSame(OrderStatus::READY_FOR_PICKUP, $order->fresh()->status);
+
+        // Unpaid order MUST be blocked from transitioning to COMPLETED
+        Livewire::test(EditOrder::class, ['record' => $order->getRouteKey()])
+            ->callAction('advanceStage', data: [
+                'target_status' => OrderStatus::COMPLETED->value,
+            ])
+            ->assertNotified();
+
+        $this->assertSame(OrderStatus::READY_FOR_PICKUP, $order->fresh()->status);
+
+        // After settling remaining balance, transition to COMPLETED succeeds
+        Livewire::test(ListOrders::class)
+            ->callTableAction('quickPay', $order->fresh(), data: [
+                'amount' => 200000,
+                'payment_method' => PaymentMethod::TRANSFER->value,
+                'note' => 'Pelunasan',
+            ]);
+
+        $this->assertTrue($order->fresh()->is_fully_paid);
+
+        Livewire::test(EditOrder::class, ['record' => $order->getRouteKey()])
+            ->callAction('advanceStage', data: [
+                'target_status' => OrderStatus::COMPLETED->value,
+            ])
+            ->assertNotified();
+
+        $this->assertSame(OrderStatus::COMPLETED, $order->fresh()->status);
+    }
 }

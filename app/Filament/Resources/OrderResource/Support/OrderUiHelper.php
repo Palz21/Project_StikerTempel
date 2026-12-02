@@ -3,12 +3,18 @@
 namespace App\Filament\Resources\OrderResource\Support;
 
 use App\Enums\OrderStatus;
+use App\Enums\PickupMethod;
 use App\Enums\ServiceCategory;
 use App\Helpers\WaTemplateHelper;
 use App\Models\Order;
 use App\Models\RawMaterial;
 use App\Models\ShopSetting;
+use App\Services\OrderService;
+use DomainException;
 use Filament\Forms;
+use Filament\Notifications\Actions\Action as NotificationAction;
+use Filament\Notifications\Notification;
+use Illuminate\Support\HtmlString;
 
 class OrderUiHelper
 {
@@ -357,6 +363,147 @@ class OrderUiHelper
             OrderStatus::READY_FOR_PICKUP => OrderStatus::COMPLETED,
             default => null,
         };
+    }
+
+    /**
+     * Shared status transition modal schema for both ListOrders and EditOrder.
+     *
+     * @return array<int, Forms\Components\Component>
+     */
+    public static function statusTransitionFormSchema(): array
+    {
+        return [
+            Forms\Components\Select::make('target_status')
+                ->label('Pindahkan ke Tahap')
+                ->options([
+                    OrderStatus::WAITING_ACC_PAYMENT->value => OrderStatus::WAITING_ACC_PAYMENT->label(),
+                    OrderStatus::PRODUCTION_QUEUE->value => OrderStatus::PRODUCTION_QUEUE->label().' (Potong Stok Otomatis 1x)',
+                    OrderStatus::IN_PROGRESS->value => OrderStatus::IN_PROGRESS->label(),
+                    OrderStatus::READY_FOR_PICKUP->value => OrderStatus::READY_FOR_PICKUP->label(),
+                    OrderStatus::COMPLETED->value => OrderStatus::COMPLETED->label(),
+                ])
+                ->required()
+                ->native(false)
+                ->live(),
+
+            Forms\Components\Placeholder::make('unpaid_warning')
+                ->label('Peringatan Pembayaran')
+                ->visible(function (Forms\Get $get, ?Order $record): bool {
+                    if ($record === null || $record->fresh()->remaining_balance <= 0) {
+                        return false;
+                    }
+
+                    return in_array((string) $get('target_status'), [
+                        OrderStatus::READY_FOR_PICKUP->value,
+                        OrderStatus::COMPLETED->value,
+                    ], true);
+                })
+                ->content(function (Forms\Get $get, ?Order $record): HtmlString {
+                    $remaining = number_format($record?->fresh()->remaining_balance ?? 0, 0, ',', '.');
+                    $isCompletedTarget = (string) $get('target_status') === OrderStatus::COMPLETED->value;
+
+                    $message = $isCompletedTarget
+                        ? "Pesanan masih memiliki sisa tagihan <strong>Rp{$remaining}</strong>. Lunasi terlebih dahulu lewat tombol <em>+ Bayar &rarr; Isi Sisa Tagihan</em> sebelum menandai Selesai."
+                        : "Perhatian: Pesanan masih memiliki sisa tagihan <strong>Rp{$remaining}</strong>. Pastikan pelunasan diterima saat serah terima barang.";
+
+                    return new HtmlString(
+                        '<div style="padding:10px 12px;border-radius:8px;background:#fffbeb;border:1px solid rgba(180,83,9,0.25);color:#b45309;font-size:13px;">'
+                        .$message
+                        .'</div>'
+                    );
+                }),
+
+            Forms\Components\TextInput::make('tracking_number')
+                ->label('Nomor Resi Ekspedisi (Opsional)')
+                ->maxLength(100)
+                ->visible(fn (Forms\Get $get, ?Order $record): bool => $record?->pickup_method === PickupMethod::EXPEDITION
+                    || (string) $get('target_status') === OrderStatus::READY_FOR_PICKUP->value),
+        ];
+    }
+
+    /**
+     * Execute status transition with unpaid guards and quick WhatsApp notification actions.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public static function executeStatusTransition(Order $record, array $data, OrderService $orderService): ?Order
+    {
+        $fresh = $record->fresh(['payments']);
+        if ($fresh === null) {
+            return null;
+        }
+
+        if ($fresh->status === OrderStatus::PENDING_REVIEW && $fresh->total_price <= 0) {
+            Notification::make()
+                ->warning()
+                ->title('Harga pesanan masih Rp0')
+                ->body('Silakan isi harga satuan pada tab "Item Layanan" terlebih dahulu sebelum mengonfirmasi pesanan.')
+                ->send();
+
+            return null;
+        }
+
+        $target = OrderStatus::from((string) $data['target_status']);
+
+        if ($target === OrderStatus::COMPLETED && $fresh->remaining_balance > 0) {
+            $remaining = number_format($fresh->remaining_balance, 0, ',', '.');
+
+            Notification::make()
+                ->danger()
+                ->title("Belum bisa ditandai Selesai (Kurang Rp{$remaining})")
+                ->body('Pesanan harus berstatus Lunas sebelum selesai. Gunakan aksi "+ Bayar" lalu klik "Isi Sisa Tagihan" terlebih dahulu.')
+                ->persistent()
+                ->send();
+
+            return null;
+        }
+
+        try {
+            if (array_key_exists('tracking_number', $data) && filled($data['tracking_number'])) {
+                $fresh->update(['tracking_number' => $data['tracking_number']]);
+            }
+
+            $updated = $orderService->transitionStatus($fresh, $target);
+            $waPayload = self::buildWhatsAppPayload($updated);
+
+            $notification = Notification::make()
+                ->actions([
+                    NotificationAction::make('sendWa')
+                        ->label('Kirim Info via WhatsApp')
+                        ->url($waPayload['wa_url'], shouldOpenInNewTab: true)
+                        ->button()
+                        ->color('success'),
+                    NotificationAction::make('openTrack')
+                        ->label('Lihat /track')
+                        ->url($waPayload['tracking_url'], shouldOpenInNewTab: true),
+                ]);
+
+            if ($target === OrderStatus::READY_FOR_PICKUP && $updated->remaining_balance > 0) {
+                $remaining = number_format($updated->remaining_balance, 0, ',', '.');
+                $notification
+                    ->warning()
+                    ->title("Status naik ke {$updated->status->label()} (Belum Lunas)")
+                    ->body("Perhatian: Masih terdapat sisa tagihan Rp{$remaining}. Klik tombol WhatsApp untuk mengabari pelanggan.")
+                    ->persistent();
+            } else {
+                $notification
+                    ->success()
+                    ->title("Status pesanan kini: {$updated->status->label()}")
+                    ->body('Gunakan tombol di bawah untuk langsung mengirim pembaruan status ke WhatsApp pelanggan.');
+            }
+
+            $notification->send();
+
+            return $updated;
+        } catch (DomainException $e) {
+            Notification::make()
+                ->danger()
+                ->title('Gagal memperbarui status')
+                ->body($e->getMessage())
+                ->send();
+
+            return null;
+        }
     }
 
     /**

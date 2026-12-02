@@ -86,50 +86,179 @@
         <div class="ca-main-grid">
             <div class="ca-card">
                 @if ($isOwner && $monthlyTrend !== null)
-                    <div class="ca-section-head">
-                        <div>
-                            <h2 class="ca-section-title">Arus kas 6 bulan terakhir</h2>
-                            <p class="ca-section-sub">Perbandingan pemasukan order dan pengeluaran operasional per bulan</p>
-                        </div>
-                        <div class="ca-legend">
-                            <span class="ca-legend-item">
-                                <span class="ca-dot" style="background: #0284c7;"></span>
-                                Pemasukan
-                            </span>
-                            <span class="ca-legend-item">
-                                <span class="ca-dot" style="background: #cbd5e1;"></span>
-                                Pengeluaran
-                            </span>
-                        </div>
-                    </div>
+                    @php
+                        $formatShortRp = static function (int $amount): string {
+                            $abs = abs($amount);
+                            $prefix = $amount < 0 ? '-' : '';
+                            if ($abs >= 1_000_000) {
+                                $val = round($abs / 1_000_000, 1);
+                                $formatted = fmod($val, 1.0) === 0.0 ? (string) (int) $val : str_replace('.', ',', (string) $val);
 
-                    <div class="ca-chart-grid">
-                        @foreach ($monthlyTrend['labels'] as $i => $monthLabel)
-                            @php
-                                $inc = $monthlyTrend['income'][$i] ?? 0;
-                                $exp = $monthlyTrend['expense'][$i] ?? 0;
-                                $incH = $inc > 0 ? max(10, (int) round(($inc / $maxTrendValue) * 165)) : 4;
-                                $expH = $exp > 0 ? max(10, (int) round(($exp / $maxTrendValue) * 165)) : 4;
-                                $isCurrentMonth = $i === count($monthlyTrend['labels']) - 1;
-                            @endphp
-                            <div class="ca-chart-col">
-                                <div class="ca-chart-bars">
-                                    <div
-                                        title="Pemasukan {{ $monthLabel }}: Rp{{ number_format($inc, 0, ',', '.') }}"
-                                        class="ca-bar"
-                                        style="height: {{ $incH }}px; background: {{ $isCurrentMonth ? '#0284c7' : '#7dd3fc' }};"
-                                    ></div>
-                                    <div
-                                        title="Pengeluaran {{ $monthLabel }}: Rp{{ number_format($exp, 0, ',', '.') }}"
-                                        class="ca-bar"
-                                        style="height: {{ $expH }}px; background: {{ $isCurrentMonth ? '#94a3b8' : '#e2e8f0' }};"
-                                    ></div>
-                                </div>
-                                <div class="ca-chart-label {{ $isCurrentMonth ? 'ca-chart-label-active' : '' }}">
-                                    {{ $monthLabel }}
+                                return $prefix.'Rp'.$formatted.' jt';
+                            }
+                            if ($abs >= 1_000) {
+                                return $prefix.'Rp'.(int) round($abs / 1_000).' rb';
+                            }
+
+                            return $prefix.'Rp'.$abs;
+                        };
+
+                        $chartSeries = [];
+                        $lastChartIdx = max(0, count($monthlyTrend['labels']) - 1);
+                        foreach ($monthlyTrend['labels'] as $i => $monthLabel) {
+                            $incVal = (int) ($monthlyTrend['income'][$i] ?? 0);
+                            $expVal = (int) ($monthlyTrend['expense'][$i] ?? 0);
+                            $netVal = (int) ($monthlyTrend['net_profit'][$i] ?? ($incVal - $expVal));
+                            $marginPct = $incVal > 0 ? (int) round(($netVal / $incVal) * 100) : 0;
+
+                            $chartSeries[] = [
+                                'label' => $monthLabel,
+                                'incomeFmt' => 'Rp'.number_format($incVal, 0, ',', '.'),
+                                'expenseFmt' => 'Rp'.number_format($expVal, 0, ',', '.'),
+                                'netFmt' => ($netVal < 0 ? '-Rp' : 'Rp').number_format(abs($netVal), 0, ',', '.'),
+                                'isNegative' => $netVal < 0,
+                                'margin' => $marginPct.'%',
+                            ];
+                        }
+
+                        $yTicks = [
+                            ['top' => '0%', 'label' => $formatShortRp($chartMaxScale)],
+                            ['top' => '33.33%', 'label' => $formatShortRp((int) round(($chartMaxScale * 2) / 3))],
+                            ['top' => '66.66%', 'label' => $formatShortRp((int) round($chartMaxScale / 3))],
+                        ];
+                    @endphp
+
+                    <div
+                        x-data="{
+                            activeIdx: {{ $lastChartIdx }},
+                            series: @js($chartSeries),
+                            get current() {
+                                return this.series[this.activeIdx] || this.series[0];
+                            }
+                        }"
+                    >
+                        <div class="ca-section-head">
+                            <div>
+                                <h2 class="ca-section-title">Arus kas 6 bulan terakhir</h2>
+                                <p class="ca-section-sub">Arahkan kursor atau ketuk kolom bulan untuk melihat rincian pemasukan dan laba bersih</p>
+                            </div>
+                            <div class="ca-legend">
+                                <span class="ca-legend-item">
+                                    <span class="ca-dot" style="background: #0284c7;"></span>
+                                    Pemasukan
+                                </span>
+                                <span class="ca-legend-item">
+                                    <span class="ca-dot" style="background: #94a3b8;"></span>
+                                    Pengeluaran
+                                </span>
+                            </div>
+                        </div>
+
+                        {{-- Interactive Selected Month Inspector --}}
+                        <div class="ca-chart-inspector" aria-live="polite">
+                            <div>
+                                <div class="ca-insp-label">Periode terpilih</div>
+                                <div class="ca-insp-val" style="color: var(--ca-sky-dark);" x-text="current.label"></div>
+                            </div>
+                            <div>
+                                <div class="ca-insp-label">Pemasukan</div>
+                                <div class="ca-insp-val" x-text="current.incomeFmt"></div>
+                            </div>
+                            <div>
+                                <div class="ca-insp-label">Pengeluaran</div>
+                                <div class="ca-insp-val" style="color: var(--ca-secondary);" x-text="current.expenseFmt"></div>
+                            </div>
+                            <div>
+                                <div class="ca-insp-label">Laba bersih (<span x-text="current.margin"></span>)</div>
+                                <div
+                                    class="ca-insp-val"
+                                    :style="{ color: current.isNegative ? '#dc2626' : '#047857' }"
+                                    x-text="current.netFmt"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <div class="ca-chart-frame">
+                            <div class="ca-chart-yaxis" aria-hidden="true">
+                                @foreach ($yTicks as $tick)
+                                    <span class="ca-chart-ylabel" style="top: {{ $tick['top'] }};">{{ $tick['label'] }}</span>
+                                @endforeach
+                                <span class="ca-chart-ylabel" style="top: 100%;">Rp0</span>
+                            </div>
+
+                            <div class="ca-chart-scroll">
+                                <div class="ca-chart-stage">
+                                    <div class="ca-chart-ygrid">
+                                        @foreach ($yTicks as $tick)
+                                            <div class="ca-chart-yrow" style="top: {{ $tick['top'] }};"></div>
+                                        @endforeach
+
+                                        <div class="ca-chart-cols">
+                                            @foreach ($monthlyTrend['labels'] as $i => $monthLabel)
+                                                @php
+                                                    $inc = (int) ($monthlyTrend['income'][$i] ?? 0);
+                                                    $exp = (int) ($monthlyTrend['expense'][$i] ?? 0);
+                                                    $incPct = $inc > 0 ? max(4, min(100, (int) round(($inc / $chartMaxScale) * 100))) : 2;
+                                                    $expPct = $exp > 0 ? max(4, min(100, (int) round(($exp / $chartMaxScale) * 100))) : 2;
+                                                    $isCurrentMonth = $i === $lastChartIdx;
+                                                @endphp
+                                                <button
+                                                    type="button"
+                                                    class="ca-chart-col"
+                                                    :class="{ 'is-active': activeIdx === {{ $i }} }"
+                                                    x-on:mouseenter="activeIdx = {{ $i }}"
+                                                    x-on:focus="activeIdx = {{ $i }}"
+                                                    x-on:click="activeIdx = {{ $i }}"
+                                                    title="Rincian {{ $monthLabel }}: Pemasukan Rp{{ number_format($inc, 0, ',', '.') }}, Pengeluaran Rp{{ number_format($exp, 0, ',', '.') }}"
+                                                >
+                                                    <div class="ca-chart-bars">
+                                                        <div
+                                                            class="ca-bar"
+                                                            style="height: {{ $incPct }}%; background: {{ $isCurrentMonth ? '#0284c7' : '#38bdf8' }};"
+                                                        ></div>
+                                                        <div
+                                                            class="ca-bar"
+                                                            style="height: {{ $expPct }}%; background: {{ $isCurrentMonth ? '#64748b' : '#cbd5e1' }};"
+                                                        ></div>
+                                                    </div>
+                                                </button>
+                                            @endforeach
+                                        </div>
+                                    </div>
+
+                                    <div class="ca-chart-xrow">
+                                        @foreach ($monthlyTrend['labels'] as $i => $monthLabel)
+                                            @php
+                                                $isCurrentMonth = $i === $lastChartIdx;
+                                            @endphp
+                                            <div
+                                                class="ca-chart-label {{ $isCurrentMonth ? 'ca-chart-label-active' : '' }}"
+                                                :class="{ 'ca-chart-label-active': activeIdx === {{ $i }} }"
+                                            >
+                                                {{ $monthLabel }}
+                                            </div>
+                                        @endforeach
+                                    </div>
                                 </div>
                             </div>
-                        @endforeach
+                        </div>
+
+                        <div class="ca-chart-footer">
+                            <span>
+                                Total masuk 6 bulan:
+                                <strong class="ca-mono" style="color: var(--ca-ink);">Rp{{ number_format($periodTotals['income'], 0, ',', '.') }}</strong>
+                            </span>
+                            <span>
+                                Total keluar:
+                                <strong class="ca-mono" style="color: var(--ca-ink);">Rp{{ number_format($periodTotals['expense'], 0, ',', '.') }}</strong>
+                            </span>
+                            <span>
+                                Akumulasi laba bersih:
+                                <strong class="ca-mono" style="color: {{ $periodTotals['net_profit'] >= 0 ? '#047857' : '#dc2626' }};">
+                                    {{ $periodTotals['net_profit'] < 0 ? '-Rp' : 'Rp' }}{{ number_format(abs($periodTotals['net_profit']), 0, ',', '.') }}
+                                </strong>
+                            </span>
+                        </div>
                     </div>
                 @else
                     <div class="ca-section-head">
@@ -166,18 +295,36 @@
                     </div>
 
                     <div class="ca-stack" style="gap: 12px;">
+                        @php
+                            $catColors = [
+                                'CUP' => '#0284c7',
+                                'PLASTIK' => '#0ea5e9',
+                                'DTF_BAJU' => '#2563eb',
+                                'STIKER' => '#0369a1',
+                                'LAINNYA' => '#64748b',
+                            ];
+                        @endphp
                         @foreach ($serviceProportion as $catKey => $catStat)
                             @continue($catKey === 'LAINNYA' && $catStat['item_count'] === 0)
                             @php
                                 $pct = (int) round(($catStat['total_revenue'] / $totalServiceRevenue) * 100);
+                                $barColor = $catColors[$catKey] ?? '#0284c7';
                             @endphp
                             <div>
-                                <div style="display:flex; justify-content:space-between; font-size:12px;">
-                                    <span style="font-weight:500; color:var(--ca-ink);">{{ $catStat['label'] }}</span>
-                                    <span class="ca-mono" style="color:var(--ca-muted);">{{ $catStat['item_count'] }} item ({{ $pct }}%)</span>
+                                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 8px; font-size:12px;">
+                                    <span style="display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--ca-ink);">
+                                        <span class="ca-dot" style="width:8px; height:8px; border-radius:999px; background:{{ $barColor }};"></span>
+                                        {{ $catStat['label'] }}
+                                    </span>
+                                    <span class="ca-mono" style="color:var(--ca-muted); font-size:11.5px;">
+                                        Rp{{ number_format($catStat['total_revenue'], 0, ',', '.') }} ({{ $pct }}%)
+                                    </span>
+                                </div>
+                                <div style="font-size:11px; color:var(--ca-muted); margin-top:2px;">
+                                    {{ $catStat['item_count'] }} item tercatat
                                 </div>
                                 <div class="ca-bar-track">
-                                    <div class="ca-bar-fill" style="width: {{ max($catStat['item_count'] > 0 ? 6 : 0, $pct) }}%;"></div>
+                                    <div class="ca-bar-fill" style="width: {{ max($catStat['item_count'] > 0 ? 6 : 0, $pct) }}%; background: {{ $barColor }};"></div>
                                 </div>
                             </div>
                         @endforeach
@@ -195,13 +342,13 @@
                     @else
                         <div>
                             @foreach ($lowStockMaterials as $mat)
-                                <div class="ca-list-row">
+                                <a href="{{ RawMaterialResource::getUrl('edit', ['record' => $mat]) }}" wire:navigate class="ca-list-row ca-list-row-link">
                                     <div>
                                         <div style="font-weight:500; color:var(--ca-ink);">{{ $mat->name }}</div>
                                         <div style="font-size:12px; color:var(--ca-muted);">Min. {{ number_format($mat->min_stock, 0, ',', '.') }} {{ $mat->unit }}</div>
                                     </div>
                                     <span class="ca-badge-danger">{{ number_format($mat->stock_qty, 0, ',', '.') }} {{ $mat->unit }}</span>
-                                </div>
+                                </a>
                             @endforeach
                         </div>
                     @endif
@@ -209,7 +356,7 @@
             </div>
         </div>
 
-        {{-- Recent Orders Table --}}
+        {{-- Recent Orders Table + Stage Quick Filter Pills --}}
         <div class="ca-card">
             <div class="ca-section-head">
                 <div>
@@ -217,6 +364,21 @@
                     <p class="ca-section-sub">Klik kode nota untuk membuka detail item, mockup, dan catatan pembayaran</p>
                 </div>
                 <a href="{{ OrderResource::getUrl('index') }}" wire:navigate class="ca-link">Buka semua pesanan</a>
+            </div>
+
+            <div class="ca-stage-strip" aria-label="Filter cepat tahap produksi">
+                @foreach ([
+                    [OrderStatus::PENDING_REVIEW, 'pending_review'],
+                    [OrderStatus::WAITING_ACC_PAYMENT, 'all'],
+                    [OrderStatus::PRODUCTION_QUEUE, 'production'],
+                    [OrderStatus::IN_PROGRESS, 'production'],
+                    [OrderStatus::READY_FOR_PICKUP, 'ready'],
+                ] as [$stage, $tab])
+                    <a href="{{ OrderResource::getUrl('index', ['activeTab' => $tab]) }}" wire:navigate class="ca-stage-pill">
+                        <span>{{ $stage->label() }}</span>
+                        <span class="ca-pill-sky ca-mono">{{ $stageCounts[$stage->value] ?? 0 }}</span>
+                    </a>
+                @endforeach
             </div>
 
             @if ($recentOrders->isEmpty())
@@ -240,6 +402,9 @@
                                         <a href="{{ OrderResource::getUrl('edit', ['record' => $order]) }}" wire:navigate class="ca-link ca-mono">
                                             {{ $order->order_code }}
                                         </a>
+                                        <div class="ca-mono" style="font-size:11px; color:var(--ca-muted); margin-top:2px;">
+                                            {{ $order->items->count() }} item | {{ $order->created_at?->format('d M H:i') }}
+                                        </div>
                                     </td>
                                     <td>
                                         <div style="font-weight:500;">{{ $order->customer_name }}</div>

@@ -34,19 +34,45 @@
         --ca-border-strong: rgba(148, 163, 184, 0.24);
     }
 
-    /* === Filament Core Chrome Polish === */
+    /* === Filament Core Chrome Polish + Atmospheric Studio Vignette === */
     .fi-body {
         background-color: var(--ca-bg);
+        background-image:
+            radial-gradient(ellipse 82% 76% at 50% 42%, transparent 48%, rgba(15, 23, 42, 0.085) 100%),
+            radial-gradient(42% 38% at 14% 12%, rgba(56, 189, 248, 0.14), transparent 70%),
+            radial-gradient(40% 38% at 88% 82%, rgba(14, 165, 233, 0.11), transparent 72%),
+            linear-gradient(to right, rgba(2, 132, 199, 0.035) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(2, 132, 199, 0.035) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
+        background-attachment: fixed;
         color: var(--ca-ink);
     }
+    .dark .fi-body {
+        background-image:
+            radial-gradient(ellipse 80% 74% at 50% 42%, transparent 44%, rgba(2, 6, 23, 0.45) 100%),
+            radial-gradient(42% 38% at 14% 12%, rgba(56, 189, 248, 0.11), transparent 70%),
+            radial-gradient(40% 38% at 88% 82%, rgba(37, 99, 235, 0.12), transparent 72%),
+            linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    }
     .fi-sidebar {
-        background-color: var(--ca-surface);
+        background-color: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-right: 1px solid var(--ca-hairline);
     }
+    .dark .fi-sidebar {
+        background-color: rgba(17, 28, 48, 0.90);
+    }
     .fi-topbar > nav {
-        background-color: var(--ca-surface);
+        background-color: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
         border-bottom: 1px solid var(--ca-hairline);
-        box-shadow: none;
+        box-shadow: 0 4px 18px -12px rgba(15, 23, 42, 0.12);
+    }
+    .dark .fi-topbar > nav {
+        background-color: rgba(17, 28, 48, 0.86);
     }
     .fi-sidebar-item-button {
         min-height: 38px;
@@ -69,16 +95,17 @@
     .fi-ta-ctn,
     .fi-wi-stats-overview-stat,
     .fi-simple-main {
-        background-color: var(--ca-surface);
+        background-color: rgba(255, 255, 255, 0.96);
         border-radius: 14px;
         border: 1px solid var(--ca-hairline);
-        box-shadow: 0 1px 3px rgba(2, 132, 199, 0.05);
+        box-shadow: 0 4px 14px -6px rgba(2, 132, 199, 0.08);
     }
     .dark .fi-section,
     .dark .fi-ta-ctn,
     .dark .fi-wi-stats-overview-stat,
     .dark .fi-simple-main {
-        box-shadow: none;
+        background-color: rgba(17, 28, 48, 0.96);
+        box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
     }
     .fi-ta-header-cell {
         background-color: var(--ca-surface-alt);
@@ -105,8 +132,8 @@
     .fi-header-heading,
     .fi-simple-header-heading,
     .fi-section-header-heading {
-        font-weight: 500;
-        letter-spacing: -0.01em;
+        font-weight: 600;
+        letter-spacing: -0.015em;
     }
     .fi-wi-stats-overview-stat-value,
     .fi-ta-text-item-label {
@@ -125,10 +152,23 @@
         font-weight: 500;
     }
     .fi-simple-layout {
-        background: linear-gradient(180deg, #e0f2fe 0%, #f4f8fc 44%, #f4f8fc 100%);
+        background-color: #edf4fc;
+        background-image:
+            radial-gradient(ellipse 78% 72% at 50% 42%, rgba(255, 255, 255, 0.22) 32%, rgba(14, 116, 144, 0.11) 76%, rgba(15, 23, 42, 0.20) 100%),
+            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.22), transparent 65%),
+            radial-gradient(45% 42% at 85% 85%, rgba(37, 99, 235, 0.15), transparent 65%),
+            linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
     }
     .dark .fi-simple-layout {
-        background: linear-gradient(180deg, #0c2238 0%, #0b1220 45%, #0b1220 100%);
+        background-color: #0b1220;
+        background-image:
+            radial-gradient(ellipse 78% 72% at 50% 42%, transparent 34%, rgba(2, 6, 23, 0.65) 100%),
+            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.16), transparent 65%),
+            radial-gradient(45% 42% at 85% 85%, rgba(37, 99, 235, 0.18), transparent 65%),
+            linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
     }
 
     /* === Brand Logo === */
@@ -175,7 +215,10 @@
         font-variant-numeric: tabular-nums;
     }
     .ca-hero {
-        background: linear-gradient(135deg, var(--ca-surface) 0%, var(--ca-sky-tint) 100%);
+        background:
+            radial-gradient(ellipse 72% 76% at 88% 18%, rgba(56, 189, 248, 0.14), transparent 62%),
+            radial-gradient(ellipse 85% 90% at 50% 50%, transparent 56%, rgba(2, 132, 199, 0.06) 100%),
+            linear-gradient(135deg, var(--ca-surface) 0%, var(--ca-sky-tint) 100%);
         border: 1px solid var(--ca-sky-border);
         border-radius: 16px;
         padding: 24px;
@@ -348,10 +391,12 @@
     .ca-link:hover { text-decoration: underline; }
 
     /* 6-Month Bar Chart */
+    /* 6-Month Responsive & Interactive Detail Bar Chart */
     .ca-legend {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 16px;
+        gap: 14px;
         font-size: 12px;
         color: var(--ca-secondary);
     }
@@ -366,15 +411,88 @@
         border-radius: 3px;
         display: inline-block;
     }
-    .ca-chart-grid {
+    .ca-chart-inspector {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--ca-surface-alt);
+        border: 1px solid var(--ca-sky-border);
+        margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+        .ca-chart-inspector {
+            grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr));
+            align-items: center;
+        }
+    }
+    .ca-insp-label {
+        font-size: 11px;
+        color: var(--ca-muted);
+    }
+    .ca-insp-val {
+        font-family: var(--ca-font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ca-ink);
+        margin-top: 2px;
+    }
+    .ca-chart-frame {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 8px;
+        align-items: start;
+        padding-top: 12px;
+    }
+    .ca-chart-yaxis {
+        position: relative;
+        height: 196px;
+    }
+    .ca-chart-ylabel {
+        position: absolute;
+        right: 0;
+        transform: translateY(-50%);
+        text-align: right;
+        font-family: var(--ca-font-mono);
+        font-size: 10.5px;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--ca-muted);
+    }
+    .ca-chart-scroll {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        padding-top: 12px;
+        margin-top: -12px;
+        padding-bottom: 4px;
+    }
+    .ca-chart-stage {
+        position: relative;
+        min-width: 380px;
+    }
+    .ca-chart-ygrid {
+        position: relative;
+        height: 196px;
+        border-bottom: 1px solid var(--ca-border-strong);
+    }
+    .ca-chart-yrow {
+        position: absolute;
+        left: 0;
+        right: 0;
+        border-top: 1px dashed var(--ca-hairline);
+        pointer-events: none;
+    }
+    .ca-chart-cols {
+        position: relative;
+        z-index: 2;
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 12px;
-        align-items: end;
-        height: 230px;
-        padding-top: 12px;
-        border-bottom: 1px solid var(--ca-hairline);
-        padding-bottom: 12px;
+        gap: 8px;
+        height: 100%;
+        padding: 0 6px;
     }
     .ca-chart-col {
         display: flex;
@@ -382,23 +500,40 @@
         align-items: center;
         justify-content: flex-end;
         height: 100%;
-        gap: 8px;
+        border-radius: 10px 10px 0 0;
+        padding: 6px 4px 0;
+        cursor: pointer;
+        border: 1px solid transparent;
+        border-bottom: none;
+        background: transparent;
+        transition: background-color 160ms var(--ca-ease), border-color 160ms var(--ca-ease);
+    }
+    .ca-chart-col:hover,
+    .ca-chart-col.is-active {
+        background: var(--ca-sky-tint);
+        border-color: var(--ca-sky-border);
     }
     .ca-chart-bars {
         display: flex;
         align-items: flex-end;
         justify-content: center;
-        gap: 6px;
-        height: 175px;
+        gap: 5px;
+        height: 100%;
         width: 100%;
     }
     .ca-bar {
-        width: 18px;
-        border-radius: 5px 5px 0 0;
-        transition: opacity 140ms var(--ca-ease);
+        width: clamp(14px, 2.2vw, 24px);
+        border-radius: 6px 6px 0 0;
+        transition: height 320ms var(--ca-ease), filter 160ms var(--ca-ease), transform 160ms var(--ca-ease);
     }
-    @media (min-width: 640px) {
-        .ca-bar { width: 24px; }
+    .ca-chart-col.is-active .ca-bar {
+        filter: saturate(1.12);
+    }
+    .ca-chart-xrow {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 8px;
+        padding: 8px 6px 0;
     }
     .ca-chart-label {
         font-family: var(--ca-font-mono);
@@ -408,11 +543,23 @@
     }
     .ca-chart-label-active {
         color: var(--ca-sky-dark);
-        font-weight: 500;
+        font-weight: 600;
     }
     .dark .ca-chart-label-active { color: #7dd3fc; }
+    .ca-chart-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--ca-hairline);
+        font-size: 12px;
+        color: var(--ca-secondary);
+    }
 
-    /* Admin 5-Stage Pipeline Cards */
+    /* Admin Pipeline Quick Pills & 5-Stage Cards */
     .ca-stage-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -433,6 +580,41 @@
     .ca-stage-card:hover {
         background: var(--ca-sky-soft);
         border-color: var(--ca-sky-border);
+    }
+    .ca-stage-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    .ca-stage-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--ca-surface-alt);
+        border: 1px solid var(--ca-hairline);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ca-secondary);
+        text-decoration: none;
+        transition: background-color 150ms var(--ca-ease), border-color 150ms var(--ca-ease), color 150ms var(--ca-ease);
+    }
+    .ca-stage-pill:hover {
+        background: var(--ca-sky-soft);
+        border-color: var(--ca-sky-border);
+        color: var(--ca-sky-dark);
+    }
+    .ca-list-row-link {
+        text-decoration: none;
+        border-radius: 8px;
+        padding: 10px 8px;
+        margin: 0 -8px;
+        transition: background-color 140ms var(--ca-ease);
+    }
+    .ca-list-row-link:hover {
+        background: var(--ca-sky-tint);
     }
 
     /* Progress Bars & Low Stock List */
@@ -552,6 +734,7 @@
     .ca-hero,
     .ca-card,
     .ca-stage-card,
+    .ca-stage-pill,
     .ca-btn {
         position: relative;
         overflow: hidden;
@@ -561,7 +744,8 @@
     .fi-wi-stats-overview-stat::after,
     .ca-hero::after,
     .ca-card::after,
-    .ca-stage-card::after {
+    .ca-stage-card::after,
+    .ca-stage-pill::after {
         content: '';
         position: absolute;
         inset: 0;
@@ -588,7 +772,8 @@
     .fi-wi-stats-overview-stat:hover::after,
     .ca-hero:hover::after,
     .ca-card:hover::after,
-    .ca-stage-card:hover::after {
+    .ca-stage-card:hover::after,
+    .ca-stage-pill:hover::after {
         transform: translateX(145%) skewX(-18deg);
     }
 </style>

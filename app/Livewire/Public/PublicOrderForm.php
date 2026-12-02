@@ -4,6 +4,7 @@ namespace App\Livewire\Public;
 
 use App\Enums\PickupMethod;
 use App\Enums\ServiceCategory;
+use App\Models\Order;
 use App\Models\ShopSetting;
 use App\Services\OrderService;
 use DomainException;
@@ -63,6 +64,14 @@ class PublicOrderForm extends Component
         unset($this->items[$index], $this->logoFiles[$index]);
         $this->items = array_values($this->items);
         $this->logoFiles = array_values($this->logoFiles);
+    }
+
+    public function clearLogoFile(int $index): void
+    {
+        if (array_key_exists($index, $this->logoFiles)) {
+            $this->logoFiles[$index] = null;
+        }
+        $this->resetErrorBag("logoFiles.{$index}");
     }
 
     public function selectCategory(int $index, string $category): void
@@ -185,11 +194,16 @@ class PublicOrderForm extends Component
 
     public function render(): View
     {
+        $shop = ShopSetting::current();
+        $shopWa = Order::normalizeWhatsApp($shop->whatsapp_number);
+        $consultText = "Halo Tim {$shop->shop_name}, saya sedang mengisi form pesanan online dan ingin konsultasi bahan/ukuran.";
+
         return view('livewire.public.public-order-form', [
-            'shop' => ShopSetting::current(),
+            'shop' => $shop,
             'categories' => ServiceCategory::cases(),
             'pickupMethods' => PickupMethod::cases(),
-        ])->title('Form Pemesanan Online – '.ShopSetting::current()->shop_name);
+            'waConsultUrl' => "https://wa.me/{$shopWa}?text=".rawurlencode($consultText),
+        ])->title('Form Pemesanan Online – '.$shop->shop_name);
     }
 
     /**

@@ -90,11 +90,24 @@
         }
         document.addEventListener('livewire:navigated', () => {
             document.documentElement.classList.add('lenis', 'lenis-smooth');
+            if (!window.__caLenis) {
+                initLenis();
+            }
+
             if (window.__caLenis) {
+                const hash = window.location.hash;
+                if (hash && hash.length > 1) {
+                    const target = document.querySelector(hash);
+                    if (target) {
+                        window.__caLenis.resize();
+                        window.requestAnimationFrame(() => {
+                            window.__caLenis.scrollTo(target, { offset: -78 });
+                        });
+                        return;
+                    }
+                }
                 window.__caLenis.scrollTo(0, { immediate: true });
                 window.__caLenis.resize();
-            } else {
-                initLenis();
             }
         });
     })();

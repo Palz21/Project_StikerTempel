@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Enums\ServiceCategory;
+use App\Enums\UserRole;
 use App\Livewire\Public\LandingPage;
 use App\Models\ShopSetting;
+use App\Models\User;
 use App\Services\OrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -41,6 +43,8 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('vendor/gsap/gsap.min.js')
             ->assertSee('wire:navigate')
             ->assertSee('Cek Status Pesanan')
+            ->assertSee('ca-spec-chip')
+            ->assertSee('ca-j-step')
             ->assertSee('/order?category=STIKER')
             ->assertSee('/admin')
             ->assertSee('Portal Staf / Admin')
@@ -129,11 +133,50 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('Jenis cutting')
             ->assertSee('Ambil Sendiri di Toko')
             ->assertSee('ca-sweep-card')
+            ->assertSee('cat-tile-icon')
+            ->assertSee('pickup-info-box')
+            ->assertSee('summary-item-list')
             ->assertSee('Kembali ke Beranda')
             ->assertDontSee('•')
             ->assertDontSee('·')
             ->assertDontSee('—')
             ->assertDontSee('&mdash;')
+            ->assertDontSee('Workshop')
+            ->assertDontSee('workshop');
+    }
+
+    public function test_order_tracker_and_owner_dashboard_render_optimized_components(): void
+    {
+        $order = app(OrderService::class)->createFromAdmin(
+            ['customer_name' => 'Pelanggan Tracking', 'customer_wa' => '081234560001'],
+            [['category' => ServiceCategory::CUP->value, 'item_name' => 'Cup 16oz', 'qty' => 250, 'unit_price' => 1000]]
+        );
+
+        $this->get(route('public.track', ['uuid' => $order->uuid]))
+            ->assertOk()
+            ->assertSee('stage-guide')
+            ->assertSee('Salin Tautan Nota')
+            ->assertSee('Salin info')
+            ->assertDontSee('•')
+            ->assertDontSee('·')
+            ->assertDontSee('—')
+            ->assertDontSee('Workshop')
+            ->assertDontSee('workshop');
+
+        $owner = User::factory()->create([
+            'role' => UserRole::OWNER,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($owner)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('ca-chart-inspector')
+            ->assertSee('ca-chart-stage')
+            ->assertSee('ca-stage-strip')
+            ->assertDontSee('•')
+            ->assertDontSee('·')
+            ->assertDontSee('—')
             ->assertDontSee('Workshop')
             ->assertDontSee('workshop');
     }

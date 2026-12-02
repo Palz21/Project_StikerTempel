@@ -187,9 +187,10 @@
                             maxlength="4"
                             wire:model="phone_last4"
                             class="ca-dark-input"
-                            placeholder="Contoh: 7890 (opsional)"
+                            placeholder="Contoh: 7890"
                             autocomplete="off"
                         >
+                        <span style="display:block; margin-top:4px; font-size:11px; color:#94a3b8;">Wajib saat memakai kode pesanan; boleh kosong jika langsung menempel tautan nota.</span>
                         @error('phone_last4') <span style="display:block; margin-top:4px; font-size:11.5px; color:#fca5a5;">{{ $message }}</span> @enderror
                     </div>
 
@@ -231,6 +232,13 @@
                         </div>
                         <h3 class="ca-bento-title">{{ $svc['title'] }}</h3>
                         <p class="ca-bento-desc">{{ $svc['subtitle'] }}</p>
+                        @if (! empty($svc['specs']))
+                            <div class="ca-spec-row">
+                                @foreach ($svc['specs'] as $specChip)
+                                    <span class="ca-spec-chip">{{ $specChip }}</span>
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
 
                     <div class="ca-bento-link">
@@ -271,18 +279,24 @@
 
         <div class="ca-journey-grid">
             <div class="ca-j-card ca-reveal ca-delay-1">
-                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">1. Pilih Produk &amp; Kirim Desain</h3>
-                <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
-                    Tentukan jenis produk, ukuran, serta jumlah pesanan pada formulir online, lalu unggah file logo atau desain Anda tanpa perlu mendaftar akun.
-                </p>
+                <div>
+                    <span class="ca-j-step">01</span>
+                    <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">1. Pilih Produk &amp; Kirim Desain</h3>
+                    <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
+                        Tentukan jenis produk, ukuran, serta jumlah pesanan pada formulir online, lalu unggah file logo atau desain Anda tanpa perlu mendaftar akun.
+                    </p>
+                </div>
             </div>
 
             <div class="ca-j-card elevated ca-reveal ca-delay-2">
                 <img src="{{ asset('images/landing/hero-3d-packaging.webp') }}" alt="" class="ca-j-orb" aria-hidden="true">
-                <h3 style="margin:0 0 8px; font-size:19px; font-weight:700;">2. Konfirmasi Harga &amp; ACC Mockup</h3>
-                <p style="margin:0 0 18px; font-size:13.5px; color:#e0f2fe; line-height:1.65;">
-                    Tim {{ $shop->shop_name }} mengonfirmasi rincian harga dan menyiapkan mockup digital untuk Anda tinjau. Jika sudah pas, cukup klik setuju dari tautan pesanan Anda.
-                </p>
+                <div>
+                    <span class="ca-j-step">02</span>
+                    <h3 style="margin:0 0 8px; font-size:19px; font-weight:700;">2. Konfirmasi Harga &amp; ACC Mockup</h3>
+                    <p style="margin:0 0 18px; font-size:13.5px; color:#e0f2fe; line-height:1.65;">
+                        Tim {{ $shop->shop_name }} mengonfirmasi rincian harga dan menyiapkan mockup digital untuk Anda tinjau. Jika sudah pas, cukup klik setuju dari tautan pesanan Anda.
+                    </p>
+                </div>
                 <a href="{{ route('public.order') }}" wire:navigate style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:#ffffff;">
                     <span>Isi Formulir Pesanan</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
@@ -290,10 +304,13 @@
             </div>
 
             <div class="ca-j-card ca-reveal ca-delay-3">
-                <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">3. Proses Cetak &amp; Pengambilan</h3>
-                <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
-                    Setelah DP masuk dan mockup disetujui, pesanan langsung kami produksi. Anda akan menerima kabar beserta rincian pelunasan saat barang siap diambil atau dikirim.
-                </p>
+                <div>
+                    <span class="ca-j-step">03</span>
+                    <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;">3. Proses Cetak &amp; Pengambilan</h3>
+                    <p style="margin:0; font-size:13.5px; color:var(--text-secondary); line-height:1.65;">
+                        Setelah DP masuk dan mockup disetujui, pesanan langsung kami produksi. Anda akan menerima kabar beserta rincian pelunasan saat barang siap diambil atau dikirim.
+                    </p>
+                </div>
             </div>
         </div>
     </section>

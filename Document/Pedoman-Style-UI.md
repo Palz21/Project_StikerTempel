@@ -80,10 +80,15 @@ Muat Google Fonts pada `<head>` di [public.blade.php](file:///d:/File%20Kuliah/S
 
 ## 5. Latar Belakang Grafis & Vignette Halaman
 
-Semua halaman publik mewarisi 3 lapisan `.bg-canvas` (`position: fixed; inset: 0; z-index: -1`) dari [public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php#L73-L114) agar kanvas luar tidak terlihat putih polos:
+Semua halaman publik mewarisi 3 lapisan `.bg-canvas` (`position: fixed; inset: 0; z-index: -1`) dari [public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php#L17-L21) agar kanvas luar tidak terlihat putih polos:
 1. `.bg-mesh`: gradasi radial multi-titik warna langit dan biru lembut dengan animasi halus `caAuraDrift`.
 2. `.bg-grid`: pola kotak arsitektural `46px × 46px` dengan `mask-image` radial agar memudar ke tepi.
 3. `.bg-vignette`: vignette tepi lembut untuk mengarahkan fokus ke konten utama di tengah.
+
+Di luar kanvas utama:
+- Header sub-rute (`.hero-band`) pada `/order` dan `/track/{uuid}` memakai radial sky highlight serta edge vignette lembut agar selaras dengan hero landing.
+- Galeri (`.ca-gal-frame::after`) memakai vignette foto halus agar gambar menyatu ke bingkai putih.
+- Panel Admin Filament (`.fi-body`, `.fi-simple-layout`, dan `.ca-hero` di [custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)) turut menerapkan lapisan gradien vignette studio dan grid `46px × 46px` pada tema terang maupun gelap, disertai chart interaktif responsif (`.ca-chart-stage` + `.ca-chart-inspector`) dengan garis bantu Y-axis dan inspektor periode aktif.
 
 ---
 

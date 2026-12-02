@@ -46,13 +46,23 @@
                 <p class="card-sub" style="margin-top:4px;">
                     Pemesan: <strong style="font-weight:500; color:var(--text);">{{ $order->customer_name }}</strong>
                 </p>
-                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                <div
+                    x-data="{ copiedLink: false }"
+                    class="hero-band-actions"
+                >
                     <a href="{{ route('public.home') }}" wire:navigate class="btn btn-outline btn-sm">
                         &larr; Beranda
                     </a>
                     <a href="{{ route('public.order') }}" wire:navigate class="btn btn-outline btn-sm">
                         Buat Pesanan Baru
                     </a>
+                    <button
+                        type="button"
+                        class="btn btn-outline btn-sm"
+                        x-on:click="navigator.clipboard?.writeText(window.location.href); copiedLink = true; setTimeout(() => copiedLink = false, 2000)"
+                    >
+                        <span x-text="copiedLink ? 'Tautan Tersalin' : 'Salin Tautan Nota'"></span>
+                    </button>
                 </div>
             </div>
 
@@ -96,6 +106,24 @@
                     </div>
                 @endforeach
             </div>
+
+            @php
+                $stageGuideText = match ($order->status) {
+                    OrderStatus::PENDING_REVIEW => 'Pesanan masuk. Tim toko sedang memeriksa detail item untuk menyiapkan total biaya dan mockup.',
+                    OrderStatus::WAITING_ACC_PAYMENT => 'Silakan periksa lembar mockup di bawah, klik Setujui desain (ACC) bila sudah pas, lalu lakukan pembayaran DP.',
+                    OrderStatus::PRODUCTION_QUEUE => 'Desain disetujui. Pesanan Anda sudah masuk antrean mesin cetak.',
+                    OrderStatus::IN_PROGRESS => 'Pesanan Anda sedang diproses di lini produksi toko kami.',
+                    OrderStatus::READY_FOR_PICKUP => 'Pesanan telah selesai diproduksi dan siap diambil di toko atau segera dikirim.',
+                    OrderStatus::COMPLETED => 'Pesanan telah selesai diterima. Terima kasih telah mempercayakan cetak brand Anda bersama kami.',
+                    default => '',
+                };
+            @endphp
+            @if ($stageGuideText !== '')
+                <div class="stage-guide">
+                    <span class="tag tag-info mono">Tahap {{ $currentStageNum }}/6</span>
+                    <span>{{ $stageGuideText }}</span>
+                </div>
+            @endif
         @endif
     </section>
 
@@ -233,7 +261,7 @@
                                     {{ $item->category->label() }} &ndash; {{ OrderUiHelper::formatSpecs($item->category, $item->specs) }}
                                 </div>
                             </div>
-                            <div style="text-align:right;">
+                            <div class="item-price-col">
                                 <div class="mono" style="font-size:13px; color:var(--text-secondary);">{{ number_format($item->qty, 0, ',', '.') }} pcs</div>
                                 @if ($item->subtotal > 0)
                                     <div class="mono" style="font-size:15px; font-weight:500; color:var(--text); margin-top:2px;">
@@ -285,8 +313,22 @@
                 </div>
 
                 @if ($order->remaining_balance > 0 && $order->status !== OrderStatus::CANCELLED)
-                    <div class="subpanel" style="margin-bottom:16px;">
-                        <div class="label" style="margin-bottom:4px;">Rekening {{ $shop->shop_name }}</div>
+                    <div
+                        x-data="{ copiedBank: false, bankText: @js($shop->bank_info) }"
+                        class="subpanel"
+                        style="margin-bottom:16px;"
+                    >
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                            <div class="label">Rekening {{ $shop->shop_name }}</div>
+                            <button
+                                type="button"
+                                class="btn btn-outline btn-sm"
+                                style="min-height:26px; padding:0 10px; font-size:11.5px;"
+                                x-on:click="navigator.clipboard?.writeText(bankText); copiedBank = true; setTimeout(() => copiedBank = false, 2000)"
+                            >
+                                <span x-text="copiedBank ? 'Tersalin' : 'Salin info'"></span>
+                            </button>
+                        </div>
                         <div style="white-space:pre-line; font-size:13px; color:var(--text);">{{ $shop->bank_info }}</div>
                     </div>
                 @endif

@@ -9,7 +9,7 @@
         <p class="page-sub">
             Pilih layanan gelas cup, plastik kemasan, sablon DTF, atau stiker di bawah ini. Setelah dikirim, Anda langsung mendapat tautan pribadi untuk memantau progres dan menyetujui desain.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+        <div class="hero-band-actions">
             <a href="{{ route('public.home') }}" wire:navigate class="btn btn-outline btn-sm">
                 &larr; Kembali ke Beranda
             </a>
@@ -44,16 +44,26 @@
                     <div class="field">
                         <label class="label" for="customer_wa">Nomor WhatsApp aktif <span class="req">*</span></label>
                         <input id="customer_wa" type="tel" class="input mono" wire:model="customer_wa" placeholder="081234567890" required>
+                        <span class="hint">Dipakai untuk mengirim mockup desain &amp; 4 digit terakhir untuk cek status.</span>
                         @error('customer_wa') <span class="err">{{ $message }}</span> @enderror
                     </div>
 
                     <div class="field">
                         <label class="label" for="pickup_method">Metode pengambilan <span class="req">*</span></label>
-                        <select id="pickup_method" class="select" wire:model="pickup_method">
+                        <select id="pickup_method" class="select" wire:model.live="pickup_method">
                             @foreach ($pickupMethods as $method)
                                 <option value="{{ $method->value }}">{{ $method->label() }}</option>
                             @endforeach
                         </select>
+                        <div class="pickup-info-box">
+                            @if ($pickup_method === 'SELF_PICKUP')
+                                Ambil langsung di {{ $shop->address }} (Senin–Sabtu, 08.00–17.00 WIB).
+                            @elseif ($pickup_method === 'INSTANT_COURIER')
+                                Pengiriman via kurir instan area Sidoarjo/Surabaya setelah pesanan selesai &amp; lunas.
+                            @else
+                                Pengiriman luar kota menggunakan ekspedisi/kargo sesuai konfirmasi ongkir dari admin.
+                            @endif
+                        </div>
                         @error('pickup_method') <span class="err">{{ $message }}</span> @enderror
                     </div>
 
@@ -101,6 +111,19 @@
                                         class="cat-tile {{ $isSelected ? 'selected' : '' }}"
                                         wire:click="selectCategory({{ $idx }}, '{{ $cat->value }}')"
                                     >
+                                        <span class="cat-tile-icon" aria-hidden="true">
+                                            @if ($cat->value === 'CUP')
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.5 13h-9L6 7Z" /><path d="M5 7h14" /><path d="M9 7V4h6v3" /></svg>
+                                            @elseif ($cat->value === 'PLASTIK')
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+                                            @elseif ($cat->value === 'DTF_BAJU')
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3-2 2h-4L8 4Z" /></svg>
+                                            @elseif ($cat->value === 'STIKER')
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6l-6 7H7a3 3 0 0 1-3-3V7Z" /><path d="M14 20v-4a3 3 0 0 1 3-3h3" /></svg>
+                                            @else
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="5" y="5" rx="3" /><path d="M9 12h6M12 9v6" /></svg>
+                                            @endif
+                                        </span>
                                         <span>{{ $cat->label() }}</span>
                                     </button>
                                 @endforeach
@@ -254,7 +277,28 @@
                             <div class="field">
                                 <label class="label">File logo atau desain mentah (JPG, PNG, WEBP maks 2 MB)</label>
                                 <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="input" style="padding:6px 10px;" wire:model="logoFiles.{{ $idx }}">
-                                <div wire:loading wire:target="logoFiles.{{ $idx }}" class="hint">Mengunggah gambar</div>
+                                <div wire:loading wire:target="logoFiles.{{ $idx }}" class="hint">Mengunggah gambar...</div>
+                                @php($uploadedLogo = $logoFiles[$idx] ?? null)
+                                @if ($uploadedLogo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile)
+                                    <div class="upload-preview-card">
+                                        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                                            @if (method_exists($uploadedLogo, 'isPreviewable') && $uploadedLogo->isPreviewable())
+                                                <img src="{{ $uploadedLogo->temporaryUrl() }}" alt="Pratinjau logo item {{ $idx + 1 }}" class="upload-preview-thumb">
+                                            @endif
+                                            <div style="min-width:0;">
+                                                <div style="font-size:12.5px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                                    {{ $uploadedLogo->getClientOriginalName() }}
+                                                </div>
+                                                <div class="mono" style="font-size:11px; color:var(--text-muted);">
+                                                    {{ number_format(($uploadedLogo->getSize() ?? 0) / 1024, 0, ',', '.') }} KB &ndash; Siap dikirim
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-danger-ghost" wire:click="clearLogoFile({{ $idx }})">
+                                            Hapus
+                                        </button>
+                                    </div>
+                                @endif
                                 @error("logoFiles.{$idx}") <span class="err">{{ $message }}</span> @enderror
                             </div>
                         </div>
@@ -270,15 +314,35 @@
 
                 <div class="stat-line">
                     <span style="color:var(--text-secondary);">Pemesan</span>
-                    <span style="font-weight:500;">{{ $customer_name !== '' ? $customer_name : '-' }}</span>
+                    <span style="font-weight:500; text-align:right;">{{ $customer_name !== '' ? $customer_name : '-' }}</span>
+                </div>
+                <div class="stat-line">
+                    <span style="color:var(--text-secondary);">Pengambilan</span>
+                    <span style="font-weight:500; text-align:right; font-size:12.5px;">
+                        {{ \App\Enums\PickupMethod::tryFrom($pickup_method)?->label() ?? $pickup_method }}
+                    </span>
                 </div>
                 <div class="stat-line">
                     <span style="color:var(--text-secondary);">Jumlah item</span>
                     <span class="mono" style="font-weight:500;">{{ count($items) }} layanan</span>
                 </div>
+
+                <div class="summary-item-list">
+                    @foreach ($items as $sIdx => $sItem)
+                        <div class="summary-item-row">
+                            <span style="color:var(--text-secondary); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                                #{{ $sIdx + 1 }} {{ \App\Enums\ServiceCategory::tryFrom($sItem['category'] ?? '')?->label() ?? ($sItem['category'] ?? '') }}
+                            </span>
+                            <span class="mono" style="font-weight:600; color:var(--text); flex-shrink:0;">
+                                {{ number_format((int) ($sItem['qty'] ?? 0), 0, ',', '.') }} pcs
+                            </span>
+                        </div>
+                    @endforeach
+                </div>
+
                 <div class="stat-line" style="margin-bottom:16px;">
                     <span style="color:var(--text-secondary);">Total kuantitas</span>
-                    <span class="mono" style="font-weight:500; color:var(--accent-ink);">
+                    <span class="mono" style="font-weight:600; color:var(--accent-ink);">
                         {{ number_format(collect($items)->sum(fn ($i) => (int) ($i['qty'] ?? 0)), 0, ',', '.') }} pcs
                     </span>
                 </div>
@@ -291,11 +355,14 @@
 
             <div class="card ca-sweep-card" style="margin-bottom:0;">
                 <h3 class="card-title" style="font-size:14px; margin-bottom:10px;">Alur setelah kirim</h3>
-                <ol style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:13px; display:flex; flex-direction:column; gap:8px;">
+                <ol style="margin:0 0 14px; padding-left:18px; color:var(--text-secondary); font-size:13px; display:flex; flex-direction:column; gap:8px;">
                     <li>Anda langsung menerima tautan nota digital pribadi.</li>
                     <li>Admin menghitung harga final dan mengunggah lembar mockup.</li>
                     <li>Anda memeriksa desain lalu klik ACC sebelum naik cetak.</li>
                 </ol>
+                <a href="{{ $waConsultUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm btn-block">
+                    <span>Tanya Bahan / Harga via WhatsApp</span>
+                </a>
             </div>
         </aside>
     </form>

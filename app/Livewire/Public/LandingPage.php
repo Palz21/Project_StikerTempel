@@ -78,7 +78,7 @@ class LandingPage extends Component
             return;
         }
 
-        $this->redirectRoute('public.track', ['uuid' => $order->uuid]);
+        $this->redirectRoute('public.track', ['uuid' => $order->uuid], navigate: true);
     }
 
     public function render(): View

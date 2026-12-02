@@ -23,6 +23,18 @@
                     >
                         <span x-text="copied ? 'Tersalin' : 'Salin link'"></span>
                     </x-filament::button>
+
+                    <x-filament::button
+                        tag="a"
+                        :href="$this->publicOrderUrl"
+                        target="_blank"
+                        rel="noopener"
+                        size="sm"
+                        color="gray"
+                        icon="heroicon-o-arrow-top-right-on-square"
+                    >
+                        Buka form
+                    </x-filament::button>
                 </div>
             </div>
         </div>

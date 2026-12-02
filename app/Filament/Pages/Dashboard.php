@@ -61,9 +61,36 @@ class Dashboard extends BaseDashboard
         ];
 
         $maxTrendValue = 1;
+        $chartMaxScale = 300000;
+        $periodTotals = [
+            'income' => 0,
+            'expense' => 0,
+            'net_profit' => 0,
+        ];
+
         if ($monthlyTrend !== null) {
             $allVals = array_merge($monthlyTrend['income'], $monthlyTrend['expense'], [1]);
             $maxTrendValue = max($allVals);
+            $periodTotals = [
+                'income' => array_sum($monthlyTrend['income']),
+                'expense' => array_sum($monthlyTrend['expense']),
+                'net_profit' => array_sum($monthlyTrend['net_profit']),
+            ];
+
+            if ($maxTrendValue > 0) {
+                $step = match (true) {
+                    $maxTrendValue >= 30_000_000 => 10_000_000,
+                    $maxTrendValue >= 15_000_000 => 5_000_000,
+                    $maxTrendValue >= 3_000_000 => 1_000_000,
+                    $maxTrendValue >= 1_500_000 => 500_000,
+                    $maxTrendValue >= 300_000 => 100_000,
+                    default => 50_000,
+                };
+                $chartMaxScale = (int) (ceil($maxTrendValue / $step) * $step);
+                if ($chartMaxScale % 3 !== 0) {
+                    $chartMaxScale += (3 - ($chartMaxScale % 3)) * $step;
+                }
+            }
         }
 
         $totalServiceRevenue = max(1, array_sum(array_column($serviceProportion, 'total_revenue')));
@@ -77,6 +104,8 @@ class Dashboard extends BaseDashboard
             'activeOrdersCount' => $activeOrdersCount,
             'monthlyTrend' => $monthlyTrend,
             'maxTrendValue' => $maxTrendValue,
+            'chartMaxScale' => max(1, $chartMaxScale),
+            'periodTotals' => $periodTotals,
             'serviceProportion' => $serviceProportion,
             'totalServiceRevenue' => $totalServiceRevenue,
             'lowStockMaterials' => $lowStockMaterials,

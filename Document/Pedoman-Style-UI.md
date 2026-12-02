@@ -1,6 +1,6 @@
-# Pedoman Style UI & Blade — Cindy Advertising
+# Pedoman Style UI & Blade – Cindy Advertising
 
-Dokumen ini menjadi acuan tunggal untuk perancangan antarmuka, token visual, tata letak responsif, motion, copywriting, serta konvensi penulisan komponen Blade di seluruh halaman web **Cindy Advertising** (publik maupun panel admin).
+Dokumen ini menjadi acuan tunggal untuk perancangan antarmuka, token visual, tata letak responsif, design effect (Light Sweep, Lenis, GSAP), copywriting, serta konvensi penulisan komponen Blade di seluruh halaman web **Cindy Advertising** (publik maupun panel admin).
 
 ---
 
@@ -9,11 +9,12 @@ Dokumen ini menjadi acuan tunggal untuk perancangan antarmuka, token visual, tat
 1. **Pelanggan sebagai Subjek Utama:** Seluruh halaman publik (`/`), formulir pemesanan (`/order`), dan pelacakan (`/track`) ditujukan untuk **pelanggan** (pemilik usaha kuliner, brand minuman, UMKM retail, komunitas). **Cindy Advertising** diposisikan sebagai penyedia jasa percetakan, bukan pengguna sistem.
 2. **Sapaan Langsung & Bebas Jargon Internal:** Gunakan sapaan langsung (**"Anda"** / **"Usaha Anda"**). Hindari istilah teknis pengembangan atau proses internal dapur seperti `UUID v4`, `anti-IDOR`, `database`, atau `aliran kas`.
 3. **Bahasa Profesional Non-Workshop:** Hindari kata `Workshop` atau `workshop`. Gunakan istilah bisnis yang lebih representatif seperti `gerai`, `tim produksi`, `percetakan`, atau `lokasi usaha`.
-4. **Identitas Usaha Baku (Sinkron dengan `ShopSetting`):**
+4. **Penggunaan En Dash (`–` / `&ndash;`) Baku:** Biasakan selalu menggunakan **en dash (`–` / `&ndash;`)** sebagai pemisah judul, label, rentang jam, dan keterangan UI di seluruh Blade maupun string PHP (Filament & Livewire). Dilarang menggunakan em dash (`—` / `&mdash;`).
+5. **Identitas Usaha Baku (Sinkron dengan `ShopSetting`):**
    - Nama Usaha: `Cindy Advertising`
    - Alamat: `Jalan Wadung Asri No.141, Sidoarjo, Jawa Timur, Indonesia`
    - Jam Operasional: `Senin–Sabtu, 08.00–17.00 WIB`
-5. **Pemisahan Akses Staf:** Halaman utama dan navbar tidak menampilkan tombol/tautan login staf yang menonjol. Tautan `Portal Staf / Admin` (`/admin`) hanya diletakkan secara halus pada baris sekunder di footer.
+6. **Pemisahan Akses Staf:** Halaman utama dan navbar tidak menampilkan tombol/tautan login staf yang menonjol. Tautan `Portal Staf / Admin` (`/admin`) hanya diletakkan secara halus pada baris sekunder di footer.
 
 ---
 
@@ -118,18 +119,28 @@ Gunakan class standar berikut di seluruh view publik baru maupun hasil pembaruan
 
 ## 8. Aturan Elemen Terlarang (*Zero-Clutter Guardrails*)
 
-1. **Dilarang memakai titik biru dekoratif & kapsul overlay gambar:** Elemen seperti `.ca-3d-float-dot`, `.ca-3d-float-badge`, `.ca-kicker`, dan `.ca-cobalt-pill` tidak boleh dipakai lagi di kartu, kicker, maupun gambar utama.
-2. **Dilarang memakai karakter middot (`•`, `·`)** sebagai pemisah teks di landing page atau elemen baru; gunakan spasi, pemisah garis `|`, atau tata letak kolom grid/flex (`gap`). *(Catatan: apabila melakukan pembaruan pada `order-tracker.blade.php` atau `public-order-form.blade.php`, ganti `<span>·</span>` yang tersisa dengan `|` atau gap).*
-3. **Hindari pengulangan kata/label berlebihan** di dalam tombol dan kartu sempit mobile; pastikan badge/pill penting memiliki `white-space: nowrap; flex-shrink: 0;` dan kontainer header memakai `flex-wrap: wrap` bila judul panjang.
+1. **Dilarang memakai em dash (`—`, `&mdash;`):** Seluruh pemisah di UI wajib memakai en dash (`–`, `&ndash;`).
+2. **Dilarang memakai titik biru dekoratif, label lokasi uppercase, & kapsul overlay gambar:** Elemen seperti `.ca-3d-float-dot`, `.ca-3d-float-badge`, `.ca-kicker`, `.ca-cobalt-pill`, maupun baris uppercase `Lokasi Percetakan ...` di atas judul promo tidak boleh dipakai lagi.
+3. **Dilarang memakai karakter middot (`•`, `·`)** sebagai pemisah teks di landing page atau elemen baru; gunakan spasi, pemisah garis `|`, atau tata letak kolom grid/flex (`gap`). *(Catatan: apabila melakukan pembaruan pada `order-tracker.blade.php` atau `public-order-form.blade.php`, ganti `<span>·</span>` yang tersisa dengan `|` atau gap).*
+4. **Hindari pengulangan kata/label berlebihan** di dalam tombol dan kartu sempit mobile; pastikan badge/pill penting memiliki `white-space: nowrap; flex-shrink: 0;` dan kontainer header memakai `flex-wrap: wrap` bila judul panjang.
 
 ---
 
-## 9. Motion & Aksesibilitas
+## 9. Design Effects: Light Sweep, Lenis, & GSAP
 
-- **Kurva Easing Baku:** `--ease: cubic-bezier(0.22, 1, 0.36, 1)` dan `--ease-expo: cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Scroll Reveal (`.ca-reveal`):** Kelas pembantu `.js-motion` hanya aktif ketika JavaScript dan `IntersectionObserver` tersedia; elemen muncul bertahap lewat `.ca-delay-1` sampai `.ca-delay-4` (`0.06s`–`0.24s`).
-- **Reduced Motion:** Wajib mematikan animasi slide, float, spin, mesh drift, dan transisi reveal di dalam `@media (prefers-reduced-motion: reduce)`.
-- **Kontras & Fokus:** Seluruh tombol interaktif wajib memiliki state `:focus-visible` dan input memiliki ring fokus `box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14)`.
+1. **Light Sweep (Wajib di Semua Blade & UI):**
+   - Efek pantulan cahaya diagonal (`linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%)`) melalui pseudo-elemen `::after` saat hover pada elemen interaktif.
+   - Halaman publik ([public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php)): diterapkan ke `.btn`, `.nav-link`, `.hero-band`, `.cat-tile`, `.proof-sheet`, serta kartu landing (`.ca-3d-stage`, `.ca-glass-light`, `.ca-glass-dark`, `.ca-bento-card`, `.ca-j-card`, `.ca-gal-card`, `.ca-editorial`, `.ca-promo-bar`).
+   - Panel Admin Filament ([custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)): diterapkan ke `.fi-btn`, `.fi-wi-stats-overview-stat`, dan `.ca-dash-card`. Jangan pasang `overflow: hidden` ke container `.card` atau `.fi-section` yang menampung dropdown agar select tidak terpotong.
+2. **Lenis Smooth Scroll (Wajib di Semua Blade & UI):**
+   - Dikelola terpusat lewat [lenis-scripts.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/lenis-scripts.blade.php), di-include pada `public.blade.php` dan hook `panels::body.end` di [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php).
+   - Wajib mengecualikan modal, dropdown panel, `<select>`, `<textarea>`, dan `[data-lenis-prevent]` melalui opsi `prevent`.
+3. **GSAP + ScrollTrigger (Khusus Landing Page):**
+   - Dimuat pada [landing-page.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/livewire/public/landing-page.blade.php) untuk timeline entrance hero, parallax halus `.ca-3d-img` dan `.ca-editorial-img`, serta stagger reveal antar kartu yang tersinkronisasi dengan `window.__caLenis` (`ScrollTrigger.update` & `gsap.ticker`).
+4. **Reduced Motion & Aksesibilitas:**
+   - Kurva easing baku: `--ease: cubic-bezier(0.22, 1, 0.36, 1)` dan `--ease-expo: cubic-bezier(0.16, 1, 0.3, 1)`.
+   - Wajib mematikan Lenis, GSAP, Light Sweep, float, dan spin di dalam `@media (prefers-reduced-motion: reduce)`.
+   - Seluruh tombol interaktif wajib memiliki state `:focus-visible` dan input memiliki ring fokus `box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14)`.
 
 ---
 

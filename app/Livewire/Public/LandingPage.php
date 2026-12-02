@@ -127,7 +127,7 @@ class LandingPage extends Component
             [
                 'icon' => 'shield',
                 'title' => 'Langsung Pesan Tanpa Bikin Akun',
-                'desc' => 'Cukup isi formulir pemesanan dan nomor WhatsApp aktif Anda—cepat, praktis, tanpa proses registrasi yang berbelit.',
+                'desc' => 'Cukup isi formulir pemesanan dan nomor WhatsApp aktif Anda – cepat, praktis, tanpa proses registrasi yang berbelit.',
             ],
             [
                 'icon' => 'sparkles',
@@ -184,6 +184,6 @@ class LandingPage extends Component
             'services' => $services,
             'advantages' => $advantages,
             'galleryItems' => $galleryItems,
-        ])->title("{$shop->shop_name} — Percetakan Kemasan Custom & Sablon DTF");
+        ])->title("{$shop->shop_name} – Percetakan Kemasan Custom & Sablon DTF");
     }
 }

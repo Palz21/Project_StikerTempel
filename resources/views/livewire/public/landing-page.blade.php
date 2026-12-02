@@ -204,25 +204,73 @@
         }
         .btn-pill { border-radius: 999px; }
         .btn-glow {
-            position: relative;
-            overflow: hidden;
             box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.52);
         }
-        .btn-glow::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-            transform: skewX(-20deg);
-            transition: left 550ms var(--ease-expo);
-        }
-        .btn-glow:hover::after { left: 140%; }
         .btn-glow:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.65);
+        }
+        /* Landing Light Sweep Specular Pass across Interactive Cards & 3D Stage */
+        .ca-3d-stage,
+        .ca-glass-light,
+        .ca-glass-dark,
+        .ca-bento-card,
+        .ca-j-card,
+        .ca-gal-card,
+        .ca-editorial,
+        .ca-promo-bar {
+            position: relative;
+            overflow: hidden;
+        }
+        .ca-3d-stage::after,
+        .ca-glass-light::after,
+        .ca-glass-dark::after,
+        .ca-bento-card::after,
+        .ca-j-card::after,
+        .ca-gal-card::after,
+        .ca-editorial::after,
+        .ca-promo-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translateX(-135%) skewX(-18deg);
+            background: linear-gradient(110deg, transparent 24%, rgba(255, 255, 255, 0.42) 50%, transparent 76%);
+            pointer-events: none;
+            transition: transform 680ms var(--ease-expo);
+            z-index: 2;
+        }
+        .ca-bento-card::after,
+        .ca-j-card::after,
+        .ca-gal-card::after,
+        .ca-editorial::after {
+            background: linear-gradient(110deg, transparent 26%, rgba(2, 132, 199, 0.09) 50%, transparent 74%);
+        }
+        .ca-bento-card.featured::after,
+        .ca-j-card.elevated::after,
+        .ca-glass-dark::after {
+            background: linear-gradient(110deg, transparent 24%, rgba(255, 255, 255, 0.24) 50%, transparent 76%);
+        }
+        .ca-3d-stage:hover::after,
+        .ca-glass-light:hover::after,
+        .ca-glass-dark:hover::after,
+        .ca-bento-card:hover::after,
+        .ca-j-card:hover::after,
+        .ca-gal-card:hover::after,
+        .ca-editorial:hover::after,
+        .ca-promo-bar:hover::after {
+            transform: translateX(145%) skewX(-18deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ca-3d-stage::after,
+            .ca-glass-light::after,
+            .ca-glass-dark::after,
+            .ca-bento-card::after,
+            .ca-j-card::after,
+            .ca-gal-card::after,
+            .ca-editorial::after,
+            .ca-promo-bar::after {
+                display: none;
+            }
         }
         .ca-circle-btn {
             width: 46px;
@@ -1127,9 +1175,6 @@
     <section class="ca-editorial ca-reveal" aria-label="Konsultasi dan Lokasi Gerai">
         <img src="{{ asset('images/landing/hero-1.jpg') }}" alt="Hasil cup sablon {{ $shop->shop_name }}" class="ca-editorial-img" loading="lazy">
         <div>
-            <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#0284c7; margin-bottom:6px;">
-                Lokasi Percetakan &mdash; {{ $shop->address }}
-            </div>
             <h2 style="margin:0; font-size:clamp(22px, 2.4vw, 32px); line-height:1.18; font-weight:700; letter-spacing:-0.02em; color:var(--text);">
                 Siap Membuat Kemasan Brand Anda Tampil Lebih <span class="ca-hero-italic">Menonjol</span>?
             </h2>
@@ -1165,17 +1210,22 @@
         </a>
     </div>
 
-    {{-- Smooth Staggered Scroll-Reveal Script --}}
+    {{-- GSAP + ScrollTrigger Motion Engine (Landing Page Only, Paired with Global Lenis) --}}
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
     <script>
         (function () {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 return;
             }
-            if (!('IntersectionObserver' in window)) {
-                return;
-            }
-            document.documentElement.classList.add('js-motion');
-            const initReveal = () => {
+
+            let gsapCtx = null;
+
+            const initFallbackObserver = () => {
+                if (!('IntersectionObserver' in window)) {
+                    return;
+                }
+                document.documentElement.classList.add('js-motion');
                 const els = document.querySelectorAll('.ca-reveal:not(.is-visible)');
                 const observer = new IntersectionObserver((entries, obs) => {
                     entries.forEach((entry) => {
@@ -1187,12 +1237,100 @@
                 }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
                 els.forEach((el) => observer.observe(el));
             };
+
+            const initLandingGsap = () => {
+                if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
+                    initFallbackObserver();
+                    return;
+                }
+
+                window.gsap.registerPlugin(window.ScrollTrigger);
+                document.documentElement.classList.remove('js-motion');
+                document.querySelectorAll('.ca-reveal').forEach((el) => el.classList.add('is-visible'));
+
+                if (window.__caLenis && !window.__caLenisGsapTickerBound) {
+                    window.__caLenisGsapTickerBound = true;
+                    window.__caLenis.on('scroll', window.ScrollTrigger.update);
+                    window.gsap.ticker.add((time) => {
+                        window.__caLenis.raf(time * 1000);
+                    });
+                    window.gsap.ticker.lagSmoothing(0);
+                }
+
+                if (gsapCtx) {
+                    gsapCtx.revert();
+                }
+
+                gsapCtx = window.gsap.context(() => {
+                    const heroTl = window.gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.72 } });
+                    heroTl
+                        .from('.ca-hero-title', { y: 24, opacity: 0, clearProps: 'transform,opacity' })
+                        .from('.ca-brush-script', { y: 16, opacity: 0, clearProps: 'transform,opacity' }, '-=0.48')
+                        .from('.ca-hero-sub', { y: 16, opacity: 0, clearProps: 'transform,opacity' }, '-=0.48')
+                        .from('.ca-hero-cta > *', { y: 14, opacity: 0, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.45')
+                        .from('.ca-micro-trust span', { y: 10, opacity: 0, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.4')
+                        .from('.ca-3d-stage', { y: 26, scale: 0.96, opacity: 0, duration: 0.85, clearProps: 'transform,opacity' }, 0.12)
+                        .from('.ca-hero-notch', { y: 18, opacity: 0, duration: 0.65, clearProps: 'transform,opacity' }, '-=0.5');
+
+                    // Subtle ScrollTrigger parallax depth on studio visual frames
+                    window.gsap.to('.ca-3d-img', {
+                        yPercent: -6,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '.ca-hero',
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: 0.6,
+                        },
+                    });
+
+                    window.gsap.to('.ca-editorial-img', {
+                        yPercent: -5,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '.ca-editorial',
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 0.6,
+                        },
+                    });
+
+                    // Staggered ScrollTrigger reveals across landing bands
+                    ['.ca-bento-grid .ca-bento-card', '.ca-journey-grid .ca-j-card', '.ca-gallery-grid .ca-gal-card', '.ca-showcase-grid > div'].forEach((selector) => {
+                        const items = window.gsap.utils.toArray(selector);
+                        if (items.length === 0) {
+                            return;
+                        }
+                        window.gsap.from(items, {
+                            y: 24,
+                            opacity: 0,
+                            duration: 0.65,
+                            stagger: 0.08,
+                            ease: 'power3.out',
+                            clearProps: 'transform,opacity',
+                            scrollTrigger: {
+                                trigger: items[0].parentElement,
+                                start: 'top 84%',
+                                once: true,
+                            },
+                        });
+                    });
+                });
+            };
+
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initReveal, { once: true });
+                document.addEventListener('DOMContentLoaded', initLandingGsap, { once: true });
             } else {
-                initReveal();
+                initLandingGsap();
             }
-            document.addEventListener('livewire:navigated', initReveal);
+            window.addEventListener('load', () => {
+                if (!gsapCtx) {
+                    initLandingGsap();
+                } else if (window.ScrollTrigger) {
+                    window.ScrollTrigger.refresh();
+                }
+            }, { once: true });
+            document.addEventListener('livewire:navigated', initLandingGsap);
         })();
     </script>
 </div>

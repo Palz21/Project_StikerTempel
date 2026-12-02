@@ -340,7 +340,7 @@ class OrderUiHelper
                 ]),
 
             Forms\Components\FileUpload::make('logo_file')
-                ->label('File Logo / Desain Mentah (Opsional — JPG/PNG/WEBP maks 2 MB)')
+                ->label('File Logo / Desain Mentah (Opsional – JPG/PNG/WEBP maks 2 MB)')
                 ->disk('local_uploads')
                 ->visibility('private')
                 ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

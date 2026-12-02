@@ -51,7 +51,7 @@ class EditOrder extends EditRecord
                 ->label('Generator WA')
                 ->icon('heroicon-o-chat-bubble-left-ellipsis')
                 ->color('success')
-                ->modalHeading(fn (): string => "Pesan WhatsApp — {$this->getRecord()->order_code}")
+                ->modalHeading(fn (): string => "Pesan WhatsApp – {$this->getRecord()->order_code}")
                 ->modalDescription('Salin teks pesan atau klik "Buka WhatsApp" untuk mengirim langsung ke nomor pelanggan.')
                 ->modalContent(function () {
                     /** @var Order $record */

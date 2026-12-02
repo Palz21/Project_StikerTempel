@@ -189,7 +189,7 @@ class PublicOrderForm extends Component
             'shop' => ShopSetting::current(),
             'categories' => ServiceCategory::cases(),
             'pickupMethods' => PickupMethod::cases(),
-        ])->title('Form Pemesanan Online — '.ShopSetting::current()->shop_name);
+        ])->title('Form Pemesanan Online – '.ShopSetting::current()->shop_name);
     }
 
     /**

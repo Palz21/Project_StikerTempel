@@ -544,4 +544,41 @@
         line-height: 1.5;
         font-family: inherit;
     }
+
+    /* === Global Light Sweep Effect (Filament Admin Controls & Stat Cards) === */
+    .fi-btn,
+    .fi-wi-stats-overview-stat,
+    .ca-dash-card,
+    .fi-sidebar-item-button {
+        position: relative;
+        overflow: hidden;
+    }
+    .fi-btn::after,
+    .fi-wi-stats-overview-stat::after,
+    .ca-dash-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        transform: translateX(-130%) skewX(-18deg);
+        background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+        pointer-events: none;
+        transition: transform 620ms var(--ca-ease);
+        z-index: 1;
+    }
+    .fi-wi-stats-overview-stat::after,
+    .ca-dash-card::after {
+        background: linear-gradient(110deg, transparent 25%, rgba(2, 132, 199, 0.08) 50%, transparent 75%);
+    }
+    .fi-btn:hover::after,
+    .fi-wi-stats-overview-stat:hover::after,
+    .ca-dash-card:hover::after {
+        transform: translateX(140%) skewX(-18deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .fi-btn::after,
+        .fi-wi-stats-overview-stat::after,
+        .ca-dash-card::after {
+            display: none;
+        }
+    }
 </style>

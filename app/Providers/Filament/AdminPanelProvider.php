@@ -40,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
                 'info' => Color::Sky,
             ])
             ->renderHook('panels::styles.after', fn () => view('filament.custom-styles'))
+            ->renderHook('panels::body.end', fn () => view('components.lenis-scripts'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

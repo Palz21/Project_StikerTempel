@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Cindy Advertising — Percetakan Kemasan Custom & Sablon DTF' }}</title>
+    <title>{{ $title ?? 'Cindy Advertising – Percetakan Kemasan Custom & Sablon DTF' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -400,8 +400,10 @@
         .hint { font-size: 12px; color: var(--text-muted); }
         .err { font-size: 12px; color: var(--danger-ink); font-weight: 500; }
 
-        /* Buttons */
+        /* Buttons & Global Light Sweep Design Effect */
         .btn {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -416,6 +418,64 @@
             cursor: pointer;
             white-space: nowrap;
             transition: background-color 200ms var(--ease-expo), border-color 200ms var(--ease-expo), color 200ms var(--ease-expo), transform 200ms var(--ease-expo), box-shadow 200ms var(--ease-expo);
+        }
+        .btn > * { position: relative; z-index: 1; }
+        .btn::after,
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translateX(-135%) skewX(-20deg);
+            background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+            pointer-events: none;
+            transition: transform 620ms var(--ease-expo);
+            z-index: 0;
+        }
+        .btn-outline::after {
+            background: linear-gradient(108deg, transparent 22%, rgba(2, 132, 199, 0.14) 50%, transparent 78%);
+        }
+        .btn:hover:not(:disabled)::after,
+        .nav-link:hover::after {
+            transform: translateX(145%) skewX(-20deg);
+        }
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-band,
+        .cat-tile,
+        .proof-sheet {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-band::after,
+        .cat-tile::after,
+        .proof-sheet::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translateX(-130%) skewX(-18deg);
+            background: linear-gradient(108deg, transparent 28%, rgba(255, 255, 255, 0.55) 50%, transparent 72%);
+            pointer-events: none;
+            transition: transform 760ms var(--ease-expo);
+        }
+        .cat-tile::after {
+            background: linear-gradient(108deg, transparent 25%, rgba(2, 132, 199, 0.12) 50%, transparent 75%);
+            transition-duration: 580ms;
+        }
+        .hero-band:hover::after,
+        .cat-tile:hover::after,
+        .proof-sheet:hover::after {
+            transform: translateX(140%) skewX(-18deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .btn::after,
+            .nav-link::after,
+            .hero-band::after,
+            .cat-tile::after,
+            .proof-sheet::after {
+                display: none;
+            }
         }
         .btn:active:not(:disabled) { transform: scale(0.98); }
         .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22); }
@@ -638,7 +698,7 @@
     </main>
 
     <footer class="footer">
-        <div>{{ $shopHeader->shop_name }} &mdash; {{ $shopHeader->address }}</div>
+        <div>{{ $shopHeader->shop_name }} &ndash; {{ $shopHeader->address }}</div>
         <div style="margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;">
             <span style="white-space: nowrap;">Buka Senin–Sabtu, 08.00–17.00 WIB</span>
             <span style="opacity: 0.45;" aria-hidden="true">|</span>
@@ -647,5 +707,6 @@
     </footer>
 
     @livewireScripts
+    @include('components.lenis-scripts')
 </body>
 </html>

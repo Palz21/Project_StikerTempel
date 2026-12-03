@@ -21,7 +21,7 @@ class RawMaterialResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-archive-box';
 
-    protected static ?string $navigationLabel = 'Stok Bahan Baku';
+    protected static ?string $navigationLabel = 'Bahan Baku';
 
     protected static ?string $modelLabel = 'Bahan Baku';
 

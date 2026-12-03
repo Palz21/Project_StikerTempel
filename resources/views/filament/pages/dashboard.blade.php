@@ -82,10 +82,37 @@
             </a>
         </div>
 
-        {{-- Asymmetric 2/3 + 1/3 Main Visual & Side Lists --}}
-        <div class="ca-main-grid">
+        {{-- Full-width 5-Stage Pipeline Row for Non-Owner (prevents empty column gap) --}}
+        @if (! $isOwner)
             <div class="ca-card">
-                @if ($isOwner && $monthlyTrend !== null)
+                <div class="ca-section-head">
+                    <div>
+                        <h2 class="ca-section-title">Antrean tahap produksi</h2>
+                        <p class="ca-section-sub">Distribusi pesanan aktif di setiap tahap kerja toko</p>
+                    </div>
+                </div>
+
+                <div class="ca-stage-grid">
+                    @foreach ([
+                        [OrderStatus::PENDING_REVIEW, 'pending_review'],
+                        [OrderStatus::WAITING_ACC_PAYMENT, 'all'],
+                        [OrderStatus::PRODUCTION_QUEUE, 'production'],
+                        [OrderStatus::IN_PROGRESS, 'production'],
+                        [OrderStatus::READY_FOR_PICKUP, 'ready'],
+                    ] as [$stage, $tab])
+                        <a href="{{ OrderResource::getUrl('index', ['activeTab' => $tab]) }}" wire:navigate class="ca-stage-card">
+                            <div style="font-size: 12px; color: var(--ca-muted);">{{ $stage->label() }}</div>
+                            <div class="ca-kpi-value" style="margin-top: 8px;">{{ $stageCounts[$stage->value] ?? 0 }}</div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
+        {{-- Balanced Asymmetric 2/3 + 1/3 Main Visual & Side Lists --}}
+        <div class="ca-main-grid">
+            @if ($isOwner && $monthlyTrend !== null)
+                <div class="ca-card ca-card-fill">
                     @php
                         $formatShortRp = static function (int $amount): string {
                             $abs = abs($amount);
@@ -260,30 +287,10 @@
                             </span>
                         </div>
                     </div>
-                @else
-                    <div class="ca-section-head">
-                        <div>
-                            <h2 class="ca-section-title">Antrean tahap produksi</h2>
-                            <p class="ca-section-sub">Distribusi pesanan aktif di setiap tahap kerja toko</p>
-                        </div>
-                    </div>
-
-                    <div class="ca-stage-grid">
-                        @foreach ([
-                            [OrderStatus::PENDING_REVIEW, 'pending_review'],
-                            [OrderStatus::WAITING_ACC_PAYMENT, 'all'],
-                            [OrderStatus::PRODUCTION_QUEUE, 'production'],
-                            [OrderStatus::IN_PROGRESS, 'production'],
-                            [OrderStatus::READY_FOR_PICKUP, 'ready'],
-                        ] as [$stage, $tab])
-                            <a href="{{ OrderResource::getUrl('index', ['activeTab' => $tab]) }}" wire:navigate class="ca-stage-card">
-                                <div style="font-size: 12px; color: var(--ca-muted);">{{ $stage->label() }}</div>
-                                <div class="ca-kpi-value" style="margin-top: 8px;">{{ $stageCounts[$stage->value] ?? 0 }}</div>
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
+                </div>
+            @else
+                @include('filament.pages.partials.recent-orders-card', ['showStageStrip' => false])
+            @endif
 
             <div class="ca-stack" style="gap: 16px;">
                 <div class="ca-card">
@@ -331,7 +338,7 @@
                     </div>
                 </div>
 
-                <div class="ca-card">
+                <div class="ca-card ca-card-fill">
                     <div class="ca-section-head" style="margin-bottom: 8px;">
                         <h2 class="ca-section-title">Stok bahan menipis</h2>
                         <a href="{{ RawMaterialResource::getUrl('index', ['activeTab' => 'low_stock']) }}" wire:navigate class="ca-link">Lihat semua</a>
@@ -356,80 +363,9 @@
             </div>
         </div>
 
-        {{-- Recent Orders Table + Stage Quick Filter Pills --}}
-        <div class="ca-card">
-            <div class="ca-section-head">
-                <div>
-                    <h2 class="ca-section-title">Pesanan terbaru</h2>
-                    <p class="ca-section-sub">Klik kode nota untuk membuka detail item, mockup, dan catatan pembayaran</p>
-                </div>
-                <a href="{{ OrderResource::getUrl('index') }}" wire:navigate class="ca-link">Buka semua pesanan</a>
-            </div>
-
-            <div class="ca-stage-strip" aria-label="Filter cepat tahap produksi">
-                @foreach ([
-                    [OrderStatus::PENDING_REVIEW, 'pending_review'],
-                    [OrderStatus::WAITING_ACC_PAYMENT, 'all'],
-                    [OrderStatus::PRODUCTION_QUEUE, 'production'],
-                    [OrderStatus::IN_PROGRESS, 'production'],
-                    [OrderStatus::READY_FOR_PICKUP, 'ready'],
-                ] as [$stage, $tab])
-                    <a href="{{ OrderResource::getUrl('index', ['activeTab' => $tab]) }}" wire:navigate class="ca-stage-pill">
-                        <span>{{ $stage->label() }}</span>
-                        <span class="ca-pill-sky ca-mono">{{ $stageCounts[$stage->value] ?? 0 }}</span>
-                    </a>
-                @endforeach
-            </div>
-
-            @if ($recentOrders->isEmpty())
-                <p class="ca-section-sub" style="padding: 16px 0;">Belum ada pesanan yang tercatat.</p>
-            @else
-                <div class="ca-table-wrap">
-                    <table class="ca-table">
-                        <thead>
-                            <tr>
-                                <th>Kode nota</th>
-                                <th>Pelanggan</th>
-                                <th>Tahap</th>
-                                <th class="ca-right">Total</th>
-                                <th class="ca-right">Pembayaran</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($recentOrders as $order)
-                                <tr>
-                                    <td>
-                                        <a href="{{ OrderResource::getUrl('edit', ['record' => $order]) }}" wire:navigate class="ca-link ca-mono">
-                                            {{ $order->order_code }}
-                                        </a>
-                                        <div class="ca-mono" style="font-size:11px; color:var(--ca-muted); margin-top:2px;">
-                                            {{ $order->items->count() }} item | {{ $order->created_at?->format('d M H:i') }}
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div style="font-weight:500;">{{ $order->customer_name }}</div>
-                                        <div class="ca-mono" style="font-size:12px; color:var(--ca-muted);">{{ $order->customer_wa }}</div>
-                                    </td>
-                                    <td>
-                                        <span class="ca-tag ca-tag-neutral">{{ $order->status->label() }}</span>
-                                    </td>
-                                    <td class="ca-right ca-mono">Rp{{ number_format($order->total_price, 0, ',', '.') }}</td>
-                                    <td class="ca-right">
-                                        @php
-                                            $payTagClass = match ($order->payment_status_color) {
-                                                'success' => 'ca-tag-success',
-                                                'warning' => 'ca-tag-warn',
-                                                default => 'ca-tag-neutral',
-                                            };
-                                        @endphp
-                                        <span class="ca-tag {{ $payTagClass }}">{{ $order->payment_status_label }}</span>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            @endif
-        </div>
+        {{-- Full-width Recent Orders for Owner (Admin already displays it balanced inside .ca-main-grid) --}}
+        @if ($isOwner)
+            @include('filament.pages.partials.recent-orders-card', ['showStageStrip' => true])
+        @endif
     </div>
 </x-filament-panels::page>

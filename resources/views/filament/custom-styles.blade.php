@@ -67,14 +67,38 @@
         background-color: rgba(17, 28, 48, 0.90);
     }
     .fi-topbar > nav {
-        background-color: rgba(255, 255, 255, 0.86);
+        background-color: rgba(255, 255, 255, 0.88);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--ca-hairline);
-        box-shadow: 0 4px 18px -12px rgba(15, 23, 42, 0.12);
+        border-bottom: 1.5px solid var(--ca-border-strong);
+        box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.14);
     }
     .dark .fi-topbar > nav {
-        background-color: rgba(17, 28, 48, 0.86);
+        background-color: rgba(17, 28, 48, 0.88);
+    }
+    .fi-topbar-item-button {
+        border-radius: 10px;
+        transition:
+            transform 420ms var(--ca-ease-spring),
+            background-color 160ms var(--ca-ease),
+            color 160ms var(--ca-ease);
+    }
+    .fi-topbar-item-button:hover {
+        background-color: var(--ca-sky-tint);
+        transform: translateY(-1px);
+    }
+    .fi-topbar-item-active .fi-topbar-item-button {
+        background-color: var(--ca-sky-soft);
+        box-shadow: inset 0 0 0 1px var(--ca-sky-border);
+    }
+    .fi-topbar-item-active .fi-topbar-item-label,
+    .fi-topbar-item-active .fi-topbar-item-icon {
+        color: var(--ca-sky-dark) !important;
+        font-weight: 600;
+    }
+    .dark .fi-topbar-item-active .fi-topbar-item-label,
+    .dark .fi-topbar-item-active .fi-topbar-item-icon {
+        color: #7dd3fc !important;
     }
     .fi-sidebar-item-button {
         min-height: 38px;
@@ -374,15 +398,23 @@
         color: var(--ca-muted);
     }
 
-    /* Asymmetric 2/3 + 1/3 Main Grid */
+    /* Balanced Asymmetric 2/3 + 1/3 Main Grid */
     .ca-main-grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 20px;
-        align-items: start;
+        align-items: stretch;
     }
     @media (min-width: 1024px) {
         .ca-main-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    }
+    .ca-main-grid > .ca-stack {
+        height: 100%;
+    }
+    .ca-card-fill {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
     }
     .ca-section-head {
         display: flex;

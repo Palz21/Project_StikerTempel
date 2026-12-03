@@ -190,5 +190,20 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertDontSee('—')
             ->assertDontSee('Workshop')
             ->assertDontSee('workshop');
+
+        $admin = User::factory()->create([
+            'role' => UserRole::ADMIN,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Antrean tahap produksi')
+            ->assertSee('Pesanan terbaru')
+            ->assertSee('ca-card-fill')
+            ->assertDontSee('ca-brand-icon')
+            ->assertDontSee('Workshop')
+            ->assertDontSee('workshop');
     }
 }

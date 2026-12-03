@@ -30,7 +30,7 @@ class OrderResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
 
-    protected static ?string $navigationLabel = 'Manajemen Pesanan';
+    protected static ?string $navigationLabel = 'Pesanan';
 
     protected static ?string $modelLabel = 'Pesanan';
 

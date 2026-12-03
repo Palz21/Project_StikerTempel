@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(fn () => view('filament.brand-logo'))
             ->brandLogoHeight('2rem')
             ->font('Plus Jakarta Sans')
-            ->sidebarWidth('16.5rem')
+            ->topNavigation()
             ->maxContentWidth('full')
             ->colors([
                 'primary' => Color::Sky,

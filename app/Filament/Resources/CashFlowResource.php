@@ -19,7 +19,7 @@ class CashFlowResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-banknotes';
 
-    protected static ?string $navigationLabel = 'Arus Kas & Keuangan';
+    protected static ?string $navigationLabel = 'Arus Kas';
 
     protected static ?string $modelLabel = 'Transaksi Kas';
 

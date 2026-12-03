@@ -34,6 +34,8 @@ class Dashboard extends BaseDashboard
 
         $summary = $analytics->summary($monthStart, $monthEnd);
         $monthlyTrend = $isOwner ? $analytics->monthlyTrend(6) : null;
+        $cashSnapshots = $isOwner ? $analytics->cashPeriodSnapshots() : null;
+        $orderSnapshots = $analytics->orderActivitySnapshots();
         $serviceProportion = $analytics->serviceProportion();
 
         $activeOrdersCount = Order::query()
@@ -103,6 +105,8 @@ class Dashboard extends BaseDashboard
             'summary' => $summary,
             'activeOrdersCount' => $activeOrdersCount,
             'monthlyTrend' => $monthlyTrend,
+            'cashSnapshots' => $cashSnapshots,
+            'orderSnapshots' => $orderSnapshots,
             'maxTrendValue' => $maxTrendValue,
             'chartMaxScale' => max(1, $chartMaxScale),
             'periodTotals' => $periodTotals,

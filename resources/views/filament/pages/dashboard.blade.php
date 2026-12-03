@@ -23,7 +23,9 @@
                 </p>
             </div>
 
-            <div class="ca-actions">
+            <div class="ca-actions" style="align-items: center;">
+                <x-weather-widget variant="admin" />
+
                 <a href="{{ OrderResource::getUrl('create') }}" wire:navigate class="ca-btn ca-btn-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />
@@ -82,13 +84,54 @@
             </a>
         </div>
 
-        {{-- Full-width 5-Stage Pipeline Row for Non-Owner (prevents empty column gap) --}}
+        {{-- Periodic Cash Flow Snapshots (Owner) / Order Activity Strip (Admin) --}}
+        @if ($isOwner && $cashSnapshots !== null)
+            <div class="ca-card">
+                <div class="ca-section-head" style="margin-bottom: 12px;">
+                    <div>
+                        <h2 class="ca-section-title">Rekap total kas periodik</h2>
+                        <p class="ca-section-sub">Ringkasan kas masuk, keluar, dan saldo bersih untuk hari ini, kemarin, minggu ini, minggu lalu, hingga kumulatif</p>
+                    </div>
+                    <a href="{{ CashFlowResource::getUrl('index') }}" wire:navigate class="ca-link">Buka buku kas</a>
+                </div>
+
+                <div class="ca-period-grid">
+                    @foreach (['today', 'yesterday', 'this_week', 'last_week', 'all_time'] as $pKey)
+                        @php
+                            $snap = $cashSnapshots[$pKey];
+                        @endphp
+                        <div class="ca-period-card {{ in_array($pKey, ['today', 'all_time'], true) ? 'is-accent' : '' }}">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                                <span style="font-size:12px; font-weight:600; color:var(--ca-secondary);">{{ $snap['label'] }}</span>
+                                @if ($pKey === 'today')
+                                    <span class="ca-pill-sky" style="font-size:10.5px;">Live</span>
+                                @endif
+                            </div>
+                            <div class="ca-mono" style="margin-top:8px; font-size:17px; font-weight:600; color:{{ $snap['net'] >= 0 ? 'var(--ca-ink)' : '#dc2626' }};">
+                                {{ $snap['net'] < 0 ? '-Rp' : 'Rp' }}{{ number_format(abs($snap['net']), 0, ',', '.') }}
+                            </div>
+                            <div class="ca-mono" style="margin-top:6px; font-size:11px; color:var(--ca-muted); display:flex; flex-direction:column; gap:2px;">
+                                <span style="color:#047857;">+Rp{{ number_format($snap['income'], 0, ',', '.') }} masuk</span>
+                                <span style="color:var(--ca-secondary);">-Rp{{ number_format($snap['expense'], 0, ',', '.') }} keluar</span>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
+        {{-- Full-width 5-Stage Pipeline Row + Order Snapshot for Non-Owner --}}
         @if (! $isOwner)
             <div class="ca-card">
                 <div class="ca-section-head">
                     <div>
-                        <h2 class="ca-section-title">Antrean tahap produksi</h2>
-                        <p class="ca-section-sub">Distribusi pesanan aktif di setiap tahap kerja toko</p>
+                        <h2 class="ca-section-title">Antrean tahap produksi &amp; ringkasan harian</h2>
+                        <p class="ca-section-sub">
+                            Pesanan masuk hari ini: <strong class="ca-mono">{{ $orderSnapshots['today']['count'] }}</strong>
+                            | Kemarin: <strong class="ca-mono">{{ $orderSnapshots['yesterday']['count'] }}</strong>
+                            | Minggu ini: <strong class="ca-mono">{{ $orderSnapshots['this_week']['count'] }}</strong>
+                            | Minggu lalu: <strong class="ca-mono">{{ $orderSnapshots['last_week']['count'] }}</strong>
+                        </p>
                     </div>
                 </div>
 
@@ -258,12 +301,16 @@
                                             @php
                                                 $isCurrentMonth = $i === $lastChartIdx;
                                             @endphp
-                                            <div
+                                            <button
+                                                type="button"
                                                 class="ca-chart-label {{ $isCurrentMonth ? 'ca-chart-label-active' : '' }}"
                                                 :class="{ 'ca-chart-label-active': activeIdx === {{ $i }} }"
+                                                x-on:click="activeIdx = {{ $i }}"
+                                                x-on:mouseenter="activeIdx = {{ $i }}"
+                                                x-on:focus="activeIdx = {{ $i }}"
                                             >
                                                 {{ $monthLabel }}
-                                            </div>
+                                            </button>
                                         @endforeach
                                     </div>
                                 </div>

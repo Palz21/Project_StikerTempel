@@ -32,6 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Cindy Advertising')
             ->brandLogo(fn () => view('filament.brand-logo'))
             ->brandLogoHeight('2rem')
+            ->favicon(asset('favicon-32x32.png'))
             ->font('Plus Jakarta Sans')
             ->topNavigation()
             ->maxContentWidth('full')

@@ -1,14 +1,19 @@
 <div>
     <div class="hero-band">
-        <div class="page-meta">
-            <span>{{ $shop->shop_name }}</span>
-            <span style="opacity:0.45;" aria-hidden="true">|</span>
-            <span>Pemesanan pre-order tanpa login</span>
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:14px;">
+            <div style="min-width:0; flex:1 1 420px;">
+                <div class="page-meta">
+                    <span>{{ $shop->shop_name }}</span>
+                    <span style="opacity:0.45;" aria-hidden="true">|</span>
+                    <span>Pemesanan pre-order tanpa daftar akun</span>
+                </div>
+                <h1 class="page-title">Formulir pesanan cetak custom</h1>
+                <p class="page-sub">
+                    Pilih layanan gelas cup, plastik kemasan, sablon DTF, atau stiker di bawah ini. Setelah dikirim, Anda langsung mendapat tautan pribadi untuk memantau progres dan menyetujui desain.
+                </p>
+            </div>
+            <x-weather-widget variant="public" />
         </div>
-        <h1 class="page-title">Formulir pesanan cetak custom</h1>
-        <p class="page-sub">
-            Pilih layanan gelas cup, plastik kemasan, sablon DTF, atau stiker di bawah ini. Setelah dikirim, Anda langsung mendapat tautan pribadi untuk memantau progres dan menyetujui desain.
-        </p>
         <div class="hero-band-actions">
             <a href="{{ route('public.home') }}" wire:navigate class="btn btn-outline btn-sm">
                 &larr; Kembali ke Beranda

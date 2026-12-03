@@ -101,15 +101,18 @@
         </div>
     </section>
 
-    {{-- CUSTOMER VALUE STRIP --}}
+    {{-- CUSTOMER VALUE STRIP + AMBIENT WEATHER --}}
     <div class="ca-trust-strip ca-reveal">
-        <span style="font-size: 13px; font-weight: 600; color: var(--text);">Melayani pelaku usaha minuman, kuliner UMKM, toko retail, hingga komunitas di Sidoarjo dan sekitarnya</span>
-        <div class="ca-trust-pill-row">
-            <span class="ca-trust-chip">Tinta Pekat &amp; Tahan Embun</span>
-            <span class="ca-trust-chip">ACC Desain Sebelum Cetak</span>
-            <span class="ca-trust-chip">Harga &amp; DP Transparan</span>
-            <span class="ca-trust-chip">Ambil di Lokasi atau Ekspedisi</span>
+        <div style="display:flex; flex-direction:column; gap:10px; flex:1 1 520px; min-width:0;">
+            <span style="font-size: 13px; font-weight: 600; color: var(--text);">Melayani pelaku usaha minuman, kuliner UMKM, toko retail, hingga komunitas di Sidoarjo dan sekitarnya</span>
+            <div class="ca-trust-pill-row">
+                <span class="ca-trust-chip">Tinta Pekat &amp; Tahan Embun</span>
+                <span class="ca-trust-chip">ACC Desain Sebelum Cetak</span>
+                <span class="ca-trust-chip">Harga &amp; DP Transparan</span>
+                <span class="ca-trust-chip">Ambil di Lokasi atau Ekspedisi</span>
+            </div>
         </div>
+        <x-weather-widget variant="public" />
     </div>
 
     {{-- 2. ROYAL COBALT SHOWCASE + CEK STATUS PESANAN --}}

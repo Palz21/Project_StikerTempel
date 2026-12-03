@@ -128,4 +128,85 @@ class FinanceAnalyticsService
 
         return $result;
     }
+
+    /**
+     * Multi-period cash flow snapshots (today, yesterday, this week, last week, this month, total balance).
+     *
+     * @return array<string, array{label: string, income: int, expense: int, net: int}>
+     */
+    public function cashPeriodSnapshots(): array
+    {
+        $now = Carbon::now();
+
+        $totalIncome = (int) CashFlow::query()->where('type', CashFlowType::INCOME)->sum('amount');
+        $totalExpense = (int) CashFlow::query()->where('type', CashFlowType::EXPENSE)->sum('amount');
+
+        return [
+            'today' => ['label' => 'Hari ini', ...$this->cashWindow($now->copy()->startOfDay(), $now->copy()->endOfDay())],
+            'yesterday' => ['label' => 'Kemarin', ...$this->cashWindow($now->copy()->subDay()->startOfDay(), $now->copy()->subDay()->endOfDay())],
+            'this_week' => ['label' => 'Minggu ini', ...$this->cashWindow($now->copy()->startOfWeek(), $now->copy()->endOfWeek())],
+            'last_week' => ['label' => 'Minggu lalu', ...$this->cashWindow($now->copy()->subWeek()->startOfWeek(), $now->copy()->subWeek()->endOfWeek())],
+            'this_month' => ['label' => 'Bulan ini', ...$this->cashWindow($now->copy()->startOfMonth(), $now->copy()->endOfMonth())],
+            'all_time' => [
+                'label' => 'Saldo kumulatif',
+                'income' => $totalIncome,
+                'expense' => $totalExpense,
+                'net' => $totalIncome - $totalExpense,
+            ],
+        ];
+    }
+
+    /**
+     * Operational order entry volume across recent periods (safe for Admin & Owner).
+     *
+     * @return array<string, array{label: string, count: int, value: int}>
+     */
+    public function orderActivitySnapshots(): array
+    {
+        $now = Carbon::now();
+
+        return [
+            'today' => ['label' => 'Hari ini', ...$this->orderWindow($now->copy()->startOfDay(), $now->copy()->endOfDay())],
+            'yesterday' => ['label' => 'Kemarin', ...$this->orderWindow($now->copy()->subDay()->startOfDay(), $now->copy()->subDay()->endOfDay())],
+            'this_week' => ['label' => 'Minggu ini', ...$this->orderWindow($now->copy()->startOfWeek(), $now->copy()->endOfWeek())],
+            'last_week' => ['label' => 'Minggu lalu', ...$this->orderWindow($now->copy()->subWeek()->startOfWeek(), $now->copy()->subWeek()->endOfWeek())],
+        ];
+    }
+
+    /**
+     * @return array{income: int, expense: int, net: int}
+     */
+    private function cashWindow(CarbonInterface $from, CarbonInterface $to): array
+    {
+        $income = (int) CashFlow::query()
+            ->where('type', CashFlowType::INCOME)
+            ->whereBetween('date', [$from, $to])
+            ->sum('amount');
+
+        $expense = (int) CashFlow::query()
+            ->where('type', CashFlowType::EXPENSE)
+            ->whereBetween('date', [$from, $to])
+            ->sum('amount');
+
+        return [
+            'income' => $income,
+            'expense' => $expense,
+            'net' => $income - $expense,
+        ];
+    }
+
+    /**
+     * @return array{count: int, value: int}
+     */
+    private function orderWindow(CarbonInterface $from, CarbonInterface $to): array
+    {
+        $base = Order::query()
+            ->where('status', '!=', OrderStatus::CANCELLED)
+            ->whereBetween('created_at', [$from, $to]);
+
+        return [
+            'count' => (int) (clone $base)->count(),
+            'value' => (int) (clone $base)->sum('total_price'),
+        ];
+    }
 }

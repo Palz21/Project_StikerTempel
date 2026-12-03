@@ -36,26 +36,30 @@
         --ca-border-strong: rgba(148, 163, 184, 0.42);
     }
 
-    /* === Filament Core Chrome Polish + Atmospheric Studio Vignette === */
+    /* === Filament Core Chrome Polish + Atmospheric Studio Vignette + Static PNG Grain/Halftone === */
     .fi-body {
         background-color: var(--ca-bg);
         background-image:
-            radial-gradient(ellipse 82% 76% at 50% 42%, transparent 48%, rgba(15, 23, 42, 0.085) 100%),
-            radial-gradient(42% 38% at 14% 12%, rgba(56, 189, 248, 0.14), transparent 70%),
-            radial-gradient(40% 38% at 88% 82%, rgba(14, 165, 233, 0.11), transparent 72%),
-            linear-gradient(to right, rgba(2, 132, 199, 0.035) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(2, 132, 199, 0.035) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
+            radial-gradient(ellipse 76% 74% at 50% 42%, rgba(255, 255, 255, 0.34) 36%, rgba(14, 116, 144, 0.11) 78%, rgba(15, 23, 42, 0.24) 100%),
+            url('/images/bg-grain.png'),
+            url('/images/bg-halftone.png'),
+            radial-gradient(42% 38% at 10% 10%, rgba(56, 189, 248, 0.20), transparent 68%),
+            radial-gradient(40% 38% at 90% 86%, rgba(14, 165, 233, 0.16), transparent 70%),
+            linear-gradient(to right, rgba(2, 132, 199, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(2, 132, 199, 0.045) 1px, transparent 1px);
+        background-size: 100% 100%, 180px 180px, 60px 60px, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
         background-attachment: fixed;
         color: var(--ca-ink);
     }
     .dark .fi-body {
         background-image:
-            radial-gradient(ellipse 80% 74% at 50% 42%, transparent 44%, rgba(2, 6, 23, 0.45) 100%),
-            radial-gradient(42% 38% at 14% 12%, rgba(56, 189, 248, 0.11), transparent 70%),
-            radial-gradient(40% 38% at 88% 82%, rgba(37, 99, 235, 0.12), transparent 72%),
-            linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            radial-gradient(ellipse 78% 74% at 50% 42%, transparent 38%, rgba(2, 6, 23, 0.62) 100%),
+            url('/images/bg-grain.png'),
+            url('/images/bg-halftone.png'),
+            radial-gradient(42% 38% at 14% 12%, rgba(56, 189, 248, 0.14), transparent 70%),
+            radial-gradient(40% 38% at 88% 82%, rgba(37, 99, 235, 0.14), transparent 72%),
+            linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
     }
     .fi-sidebar {
         background-color: rgba(255, 255, 255, 0.90);
@@ -196,18 +200,22 @@
     .fi-simple-layout {
         background-color: #edf4fc;
         background-image:
-            radial-gradient(ellipse 78% 72% at 50% 42%, rgba(255, 255, 255, 0.22) 32%, rgba(14, 116, 144, 0.11) 76%, rgba(15, 23, 42, 0.20) 100%),
-            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.22), transparent 65%),
-            radial-gradient(45% 42% at 85% 85%, rgba(37, 99, 235, 0.15), transparent 65%),
+            radial-gradient(ellipse 74% 70% at 50% 44%, rgba(255, 255, 255, 0.36) 32%, rgba(14, 116, 144, 0.14) 76%, rgba(15, 23, 42, 0.28) 100%),
+            url('/images/bg-grain.png'),
+            url('/images/bg-halftone.png'),
+            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.24), transparent 65%),
+            radial-gradient(45% 42% at 85% 85%, rgba(37, 99, 235, 0.18), transparent 65%),
             linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
+        background-size: 100% 100%, 180px 180px, 60px 60px, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
     }
     .dark .fi-simple-layout {
         background-color: #0b1220;
         background-image:
-            radial-gradient(ellipse 78% 72% at 50% 42%, transparent 34%, rgba(2, 6, 23, 0.65) 100%),
-            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.16), transparent 65%),
+            radial-gradient(ellipse 78% 72% at 50% 42%, transparent 34%, rgba(2, 6, 23, 0.72) 100%),
+            url('/images/bg-grain.png'),
+            url('/images/bg-halftone.png'),
+            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.18), transparent 65%),
             radial-gradient(45% 42% at 85% 85%, rgba(37, 99, 235, 0.18), transparent 65%),
             linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
@@ -541,7 +549,7 @@
     }
     .ca-chart-cols {
         position: relative;
-        z-index: 2;
+        z-index: 5;
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 8px;
@@ -549,13 +557,17 @@
         padding: 0 6px;
     }
     .ca-chart-col {
+        position: relative;
+        z-index: 5;
+        appearance: none;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-end;
-        height: 100%;
+        height: 196px;
         border-radius: 10px 10px 0 0;
         padding: 6px 4px 0;
+        margin: 0;
         cursor: pointer;
         border: 1px solid transparent;
         border-bottom: none;
@@ -572,8 +584,9 @@
         align-items: flex-end;
         justify-content: center;
         gap: 5px;
-        height: 100%;
+        height: 188px;
         width: 100%;
+        pointer-events: none;
     }
     .ca-bar {
         width: clamp(14px, 2.2vw, 24px);
@@ -584,22 +597,61 @@
         filter: saturate(1.12);
     }
     .ca-chart-xrow {
+        position: relative;
+        z-index: 5;
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 8px;
-        padding: 8px 6px 0;
+        padding: 6px 6px 0;
     }
     .ca-chart-label {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 8px;
+        padding: 4px 2px;
+        cursor: pointer;
         font-family: var(--ca-font-mono);
         font-size: 11px;
         color: var(--ca-muted);
         text-align: center;
+        transition: background-color 160ms var(--ca-ease), border-color 160ms var(--ca-ease), color 160ms var(--ca-ease), transform 320ms var(--ca-ease-spring);
+    }
+    .ca-chart-label:hover {
+        background: var(--ca-sky-tint);
+        color: var(--ca-sky-dark);
     }
     .ca-chart-label-active {
+        background: var(--ca-sky-soft);
+        border-color: var(--ca-sky-border);
         color: var(--ca-sky-dark);
         font-weight: 600;
     }
     .dark .ca-chart-label-active { color: #7dd3fc; }
+
+    /* Multi-period Cash / Order Snapshots Grid */
+    .ca-period-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    @media (min-width: 768px) {
+        .ca-period-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1200px) {
+        .ca-period-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .ca-period-card {
+        border: 1.5px solid var(--ca-hairline);
+        border-radius: 12px;
+        padding: 13px 14px;
+        background: var(--ca-surface);
+        box-shadow: 0 2px 6px rgba(2, 132, 199, 0.05);
+    }
+    .ca-period-card.is-accent {
+        background: linear-gradient(135deg, var(--ca-surface) 0%, var(--ca-sky-tint) 100%);
+        border-color: var(--ca-sky-border);
+    }
     .ca-chart-footer {
         display: flex;
         flex-wrap: wrap;

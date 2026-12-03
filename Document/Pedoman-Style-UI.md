@@ -80,15 +80,19 @@ Muat Google Fonts pada `<head>` di [public.blade.php](file:///d:/File%20Kuliah/S
 
 ## 5. Latar Belakang Grafis & Vignette Halaman
 
-Semua halaman publik mewarisi 3 lapisan `.bg-canvas` (`position: fixed; inset: 0; z-index: -1`) dari [public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php#L17-L21) agar kanvas luar tidak terlihat putih polos:
+Semua halaman publik mewarisi 5 lapisan `.bg-canvas` (`position: fixed; inset: 0; z-index: -1`) dari [public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php#L22-L35) agar kanvas luar tidak terlihat putih polos dan konten utama tetap menonjol:
 1. `.bg-mesh`: gradasi radial multi-titik warna langit dan biru lembut dengan animasi halus `caAuraDrift`.
 2. `.bg-grid`: pola kotak arsitektural `46px × 46px` dengan `mask-image` radial agar memudar ke tepi.
-3. `.bg-vignette`: vignette tepi lembut untuk mengarahkan fokus ke konten utama di tengah.
+3. `.bg-texture`: overlay static PNG (`public/images/bg-grain.png`) untuk tekstur studio cetak yang halus.
+4. `.bg-halftone-flanks`: overlay static PNG (`public/images/bg-halftone.png`) bermasker horizontal sehingga titik halftone halus membingkai margin kiri-kanan layar lebar.
+5. `.bg-vignette` & `.bg-reg-marks`: spotlight vignette tengah-ke-tepi plus tanda registrasi cetak sudut pada layar lebar.
 
 Di luar kanvas utama:
+- **Favicon 2D/3D Minimalis:** Menggunakan aset terpadu `public/favicon-32x32.png`, `public/favicon-16x16.png`, `public/apple-touch-icon.png`, `public/favicon.ico`, dan vektor `public/favicon.svg` di seluruh halaman publik serta panel Filament admin (`->favicon()`).
+- **Ambient Weather Widget:** Komponen [weather-widget.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/weather-widget.blade.php) menampilkan cuaca lokal Sidoarjo secara asynchronous via Open-Meteo (cache 15 menit di `localStorage` + jam lokal WIB) dalam gaya glassmorphism.
 - Header sub-rute (`.hero-band`) pada `/order` dan `/track/{uuid}` memakai radial sky highlight serta edge vignette lembut agar selaras dengan hero landing.
 - Galeri (`.ca-gal-frame::after`) memakai vignette foto halus agar gambar menyatu ke bingkai putih.
-- Panel Admin Filament (`.fi-body`, `.fi-simple-layout`, dan `.ca-hero` di [custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)) turut menerapkan lapisan gradien vignette studio dan grid `46px × 46px` pada tema terang maupun gelap, disertai chart interaktif responsif (`.ca-chart-stage` + `.ca-chart-inspector`) dengan garis bantu Y-axis dan inspektor periode aktif.
+- Panel Admin Filament (`.fi-body`, `.fi-simple-layout`, dan `.ca-hero` di [custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)) turut menerapkan lapisan gradien vignette studio, grid `46px × 46px`, serta static PNG `bg-grain.png` & `bg-halftone.png` pada tema terang maupun gelap, disertai chart interaktif responsif (`.ca-chart-stage` + `.ca-chart-inspector` + tombol bulan yang dapat diklik pada batang maupun label) serta strip `Rekap total kas periodik` (hari ini, kemarin, minggu ini, minggu lalu, saldo kumulatif).
 
 ---
 

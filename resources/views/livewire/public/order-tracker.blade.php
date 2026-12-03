@@ -70,9 +70,12 @@
                 </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <span class="tag {{ $statusTagClass }}">{{ $order->status->label() }}</span>
-                <span class="tag {{ $paymentTagClass }}">{{ $order->payment_status_label }}</span>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <span class="tag {{ $statusTagClass }}">{{ $order->status->label() }}</span>
+                    <span class="tag {{ $paymentTagClass }}">{{ $order->payment_status_label }}</span>
+                </div>
+                <x-weather-widget variant="public" />
             </div>
         </div>
 

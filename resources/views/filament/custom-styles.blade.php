@@ -9,15 +9,15 @@
         --ca-sky-dark: #0369a1;
         --ca-sky-soft: #e0f2fe;
         --ca-sky-tint: #f0f9ff;
-        --ca-sky-border: rgba(2, 132, 199, 0.22);
+        --ca-sky-border: rgba(2, 132, 199, 0.36);
         --ca-bg: #f4f8fc;
         --ca-surface: #ffffff;
         --ca-surface-alt: #f8fbff;
         --ca-ink: #0f172a;
         --ca-secondary: #475569;
         --ca-muted: #64748b;
-        --ca-hairline: rgba(15, 23, 42, 0.08);
-        --ca-border-strong: rgba(15, 23, 42, 0.14);
+        --ca-hairline: rgba(15, 23, 42, 0.18);
+        --ca-border-strong: rgba(15, 23, 42, 0.28);
         --ca-font-serif: 'Playfair Display', Georgia, serif;
         --ca-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
@@ -31,9 +31,9 @@
         --ca-muted: #94a3b8;
         --ca-sky-soft: rgba(14, 165, 233, 0.18);
         --ca-sky-tint: rgba(14, 165, 233, 0.09);
-        --ca-sky-border: rgba(56, 189, 248, 0.28);
-        --ca-hairline: rgba(148, 163, 184, 0.14);
-        --ca-border-strong: rgba(148, 163, 184, 0.24);
+        --ca-sky-border: rgba(56, 189, 248, 0.44);
+        --ca-hairline: rgba(148, 163, 184, 0.28);
+        --ca-border-strong: rgba(148, 163, 184, 0.42);
     }
 
     /* === Filament Core Chrome Polish + Atmospheric Studio Vignette === */
@@ -99,7 +99,7 @@
     .fi-simple-main {
         background-color: rgba(255, 255, 255, 0.96);
         border-radius: 14px;
-        border: 1px solid var(--ca-hairline);
+        border: 1.5px solid var(--ca-border-strong);
         box-shadow: 0 4px 14px -6px rgba(2, 132, 199, 0.08);
     }
     .dark .fi-section,
@@ -109,15 +109,31 @@
         background-color: rgba(17, 28, 48, 0.96);
         box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
     }
+    .fi-ta-header-ctn {
+        border-bottom: 1.5px solid var(--ca-hairline);
+    }
     .fi-ta-header-cell {
         background-color: var(--ca-surface-alt);
+        border-bottom: 1.5px solid var(--ca-border-strong);
+        border-right: 1px solid var(--ca-hairline);
     }
+    .fi-ta-header-cell:last-child { border-right: none; }
+    .fi-ta-row {
+        border-bottom: 1.5px solid var(--ca-hairline);
+    }
+    .fi-ta-cell {
+        border-right: 1px solid rgba(15, 23, 42, 0.09);
+    }
+    .dark .fi-ta-cell {
+        border-right-color: rgba(148, 163, 184, 0.14);
+    }
+    .fi-ta-cell:last-child { border-right: none; }
     .fi-ta-row:hover {
         background-color: var(--ca-sky-tint);
     }
     .fi-tabs {
         background-color: var(--ca-surface);
-        border: 1px solid var(--ca-hairline);
+        border: 1.5px solid var(--ca-hairline);
         border-radius: 12px;
         padding: 4px;
     }
@@ -317,10 +333,10 @@
     }
     .ca-card {
         background: var(--ca-surface);
-        border: 1px solid var(--ca-hairline);
+        border: 1.5px solid var(--ca-border-strong);
         border-radius: 14px;
         padding: 20px;
-        box-shadow: 0 1px 3px rgba(2, 132, 199, 0.05);
+        box-shadow: 0 2px 6px rgba(2, 132, 199, 0.06);
         text-decoration: none;
         display: block;
     }
@@ -663,6 +679,9 @@
     .ca-table-wrap {
         width: 100%;
         overflow-x: auto;
+        border: 1.5px solid var(--ca-border-strong);
+        border-radius: 12px;
+        background: var(--ca-surface);
     }
     .ca-table {
         width: 100%;
@@ -671,20 +690,25 @@
         font-size: 13px;
     }
     .ca-table th {
-        padding: 10px 12px;
+        padding: 11px 14px;
         font-size: 12px;
-        font-weight: 500;
-        color: var(--ca-muted);
+        font-weight: 600;
+        color: var(--ca-secondary);
         background: var(--ca-surface-alt);
-        border-bottom: 1px solid var(--ca-hairline);
+        border-bottom: 1.5px solid var(--ca-border-strong);
+        border-right: 1px solid var(--ca-hairline);
         white-space: nowrap;
     }
     .ca-table td {
-        padding: 12px;
-        border-bottom: 1px solid var(--ca-hairline);
+        padding: 12px 14px;
+        border-bottom: 1.5px solid var(--ca-hairline);
+        border-right: 1px solid rgba(15, 23, 42, 0.09);
         color: var(--ca-ink);
         vertical-align: middle;
     }
+    .dark .ca-table td { border-right-color: rgba(148, 163, 184, 0.14); }
+    .ca-table th:last-child,
+    .ca-table td:last-child { border-right: none; }
     .ca-table tr:last-child td { border-bottom: none; }
     .ca-table tbody tr:hover { background: var(--ca-sky-tint); }
     .ca-right { text-align: right; }

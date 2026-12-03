@@ -398,7 +398,7 @@
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(8px);
-    border: 1px solid var(--hairline);
+    border: 1.5px solid var(--hairline);
 }
 .ca-trust-pill-row {
     display: flex;
@@ -409,7 +409,7 @@
     padding: 5px 12px;
     border-radius: 999px;
     background: var(--bg);
-    border: 1px solid var(--hairline);
+    border: 1.5px solid var(--hairline);
     font-size: 12px;
     font-weight: 500;
     color: var(--text-secondary);
@@ -575,7 +575,7 @@
     flex-direction: column;
     justify-content: space-between;
     background: rgba(255, 255, 255, 0.94);
-    border: 1px solid var(--hairline);
+    border: 1.5px solid var(--hairline);
     border-radius: 18px;
     padding: 22px;
     transition: transform 460ms var(--ease-spring), border-color 240ms var(--ease-expo), box-shadow 320ms var(--ease-spring);
@@ -683,7 +683,7 @@
     flex-direction: column;
     justify-content: space-between;
     background: rgba(255, 255, 255, 0.94);
-    border: 1px solid var(--hairline);
+    border: 1.5px solid var(--hairline);
     border-radius: 20px;
     padding: 26px 24px;
     transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo);
@@ -747,7 +747,7 @@
 }
 .ca-gal-card {
     background: #ffffff;
-    border: 1px solid var(--hairline);
+    border: 1.5px solid var(--hairline);
     border-radius: 18px;
     padding: 10px;
     transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo), box-shadow 280ms var(--ease-expo);

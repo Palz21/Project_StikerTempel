@@ -94,9 +94,11 @@ Di luar kanvas utama:
 
 ## 6. Tata Letak Responsif, Navbar, & Spacing
 
-1. **Lebar Kontainer Dinamis (Fullscreen dengan Margin Tepi):**
-   - Halaman utama & kerangka global (`.topbar`, `.container`, `.footer`): `width: 100%; max-width: 1760px; margin: 0 auto;` dengan padding horizontal responsif `clamp(12px, 2.5vw, 40px)`.
+1. **Lebar Kontainer & Kapsul Navbar Kompak (Opsi 3.1):**
+   - Kerangka global (`.container`, `.footer`) memakai `width: 100%; max-width: 1760px; margin: 0 auto;` dengan padding horizontal responsif `clamp(12px, 2.5vw, 40px)`.
+   - Navbar `.topbar` di desktop (`>= 920px`) memakai kapsul kompak terpusat (`width: fit-content; min-width: min(820px, 100%); max-width: min(1040px, 100%)`) agar tidak meninggalkan ruang kosong berlebih di layar laptop, sementara pada mobile (`< 920px`) melebar penuh `100%`.
    - Halaman alur transaksi (`/order`, `/track`) menjaga keterbacaan kolom form dengan `.hero-band`, `.split-order` (`1fr` -> `minmax(0, 1fr) 340px`), dan `.split-track` (`1fr` -> `minmax(0, 1.35fr) minmax(0, 0.85fr)`) berlebar maksimal `1320px`.
+   - Border elemen kartu, form input, dan tabel memakai ketebalan tegas `1.5px` (`--hairline: rgba(15, 23, 42, 0.16)`, `--ca-border-strong: rgba(15, 23, 42, 0.28)`).
 2. **Navbar Floating Glass Pill (`.topbar`):**
    - Tanpa kotak ikon logo; gunakan wordmark murni `Cindy <em>Advertising</em>` + subjudul `Kemasan Custom & Sablon DTF`.
    - Navigasi tengah (`.nav-center`) hanya muncul di desktop (`>= 920px`).
@@ -150,6 +152,7 @@ Gunakan class standar berikut di seluruh view publik baru maupun hasil pembaruan
 4. **Lenis Smooth Scroll (Wajib di Semua Blade & UI):**
    - Dimuat lokal lewat [lenis-scripts.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/lenis-scripts.blade.php) (`public/vendor/lenis/lenis.min.js`, `data-navigate-once`), di-include pada `public.blade.php` dan hook `panels::body.end` di [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php).
    - Wajib mengecualikan modal, dropdown panel, `<select>`, `<textarea>`, dan `[data-lenis-prevent]` melalui opsi `prevent`, serta menangani anchor `#hash` saat `livewire:navigated`. Hindari `html { scroll-behavior: smooth; }` di CSS agar tidak bentrok dengan Lenis.
+   - **Smooth Page Transition (`@view-transition` + `#ca-nav-progress` + `.ca-page-leaving`/`.ca-page-entering`)**: disuntikkan via [lenis-scripts.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/lenis-scripts.blade.php) untuk seluruh halaman publik maupun panel Filament admin agar perpindahan antar halaman terasa halus dan segera membersihkan class animasi pada `animationend` sehingga `position: sticky` tetap berfungsi.
 5. **GSAP + ScrollTrigger (Khusus Landing Page):**
    - Dimuat lokal di [landing-page.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/livewire/public/landing-page.blade.php) (`public/vendor/gsap/*.min.js`) untuk timeline entrance hero, parallax `ScrollTrigger` `.ca-3d-img` dan `.ca-editorial-img`, serta stagger reveal antar kartu yang tersinkronisasi dengan `window.__caLenis` (`ScrollTrigger.update` & `gsap.ticker`) dan di-cleanup pada `livewire:navigating`.
 6. **Aksesibilitas & Reduced Motion:**

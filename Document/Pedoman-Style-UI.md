@@ -134,20 +134,26 @@ Gunakan class standar berikut di seluruh view publik baru maupun hasil pembaruan
 
 ---
 
-## 9. Design Effects: Light Sweep, Lenis, & GSAP
+## 9. Design Effects: Light Sweep, Lenis, GSAP, Spring Physics, & Morphing Icon
 
 1. **Light Sweep (Wajib di Semua Blade & UI):**
    - Efek pantulan cahaya specular dua pita (`rgba(255, 255, 255, 0.88)` + `rgba(56, 189, 248, 0.24)`) melalui pseudo-elemen `::after` saat hover pada tombol/kartu serta `::before` ambient sweep halus pada `.btn-glow`.
    - Halaman publik ([public-layout.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/public-layout.css) & [landing.css](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/public/css/landing.css)): diterapkan ke `.btn`, `.nav-link`, `.hero-band`, `.cat-tile`, `.proof-sheet`, `.ca-sweep-card`, serta kartu landing (`.ca-3d-stage`, `.ca-glass-light`, `.ca-glass-dark`, `.ca-bento-card`, `.ca-j-card`, `.ca-gal-card`, `.ca-editorial`, `.ca-promo-bar`).
-   - Panel Admin Filament ([custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)): diterapkan ke `.fi-btn`, `.fi-wi-stats-overview-stat`, `.ca-hero`, `.ca-card`, `.ca-stage-card`, dan `.ca-btn`. Jangan pasang `overflow: hidden` ke container `.card` yang berisi `<select>` atau `.fi-section` agar dropdown tidak terpotong.
-   - Font panel Filament disamakan ke `Plus Jakarta Sans` pada [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php), dan Light Sweep tidak dimatikan pada `prefers-reduced-motion`.
-2. **Lenis Smooth Scroll (Wajib di Semua Blade & UI):**
+   - Panel Admin Filament ([custom-styles.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/filament/custom-styles.blade.php)): diterapkan ke `.fi-btn`, `.fi-wi-stats-overview-stat`, `.ca-hero`, `.ca-card`, `.ca-stage-card`, `.ca-stage-pill`, dan `.ca-btn`. Jangan pasang `overflow: hidden` ke container `.card` yang berisi `<select>` atau `.fi-section` agar dropdown tidak terpotong.
+   - Wordmark admin & publik bebas ikon logo dummy: gunakan wordmark tipografi `Cindy <em>Advertising</em>` (tanpa `.ca-brand-icon`).
+2. **Spring Physics (Elastic Bounce):**
+   - Token kurva pegas: `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` (`--ca-ease-spring` di panel admin) dan GSAP `back.out(1.35)` di landing page.
+   - Diterapkan pada micro-interaction tombol/pil (hover lift + `:active scale(0.94)`), seleksi tile layanan (`.cat-tile.selected` dengan `@keyframes caSpringPop`), switch toggle kustom (`.ca-toggle-track` & `.ca-toggle-thumb`), sheet menu mobile (`.ca-mobile-drawer` dengan `@keyframes caSpringSheetIn`), panel revisi (`.ca-spring-sheet`), dan kartu bento/galeri.
+3. **Morphing Icon (State Transition):**
+   - Tombol hamburger menu mobile (`.ca-morph-burger`) bertransisi mulus menjadi tanda silang (`X`) melalui rotasi dan translasi garis SVG dengan `--ease-spring`.
+   - Kontainer `.ca-morph-icon` (`.ca-icon-default` <-> `.ca-icon-active`) dipakai pada tombol salin (`Salin Tautan Nota`, `Salin info`, `Salin link`, `Salin teks`) dari ikon clipboard ke centang, serta pada tombol `Ajukan revisi` <-> `Tutup form revisi`.
+4. **Lenis Smooth Scroll (Wajib di Semua Blade & UI):**
    - Dimuat lokal lewat [lenis-scripts.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/lenis-scripts.blade.php) (`public/vendor/lenis/lenis.min.js`, `data-navigate-once`), di-include pada `public.blade.php` dan hook `panels::body.end` di [AdminPanelProvider.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/app/Providers/Filament/AdminPanelProvider.php).
-   - Wajib mengecualikan modal, dropdown panel, `<select>`, `<textarea>`, dan `[data-lenis-prevent]` melalui opsi `prevent`, serta memanggil `resize()` / reset scroll di `livewire:navigated`. Hindari `html { scroll-behavior: smooth; }` di CSS agar tidak bentrok dengan Lenis.
-3. **GSAP + ScrollTrigger (Khusus Landing Page):**
+   - Wajib mengecualikan modal, dropdown panel, `<select>`, `<textarea>`, dan `[data-lenis-prevent]` melalui opsi `prevent`, serta menangani anchor `#hash` saat `livewire:navigated`. Hindari `html { scroll-behavior: smooth; }` di CSS agar tidak bentrok dengan Lenis.
+5. **GSAP + ScrollTrigger (Khusus Landing Page):**
    - Dimuat lokal di [landing-page.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/livewire/public/landing-page.blade.php) (`public/vendor/gsap/*.min.js`) untuk timeline entrance hero, parallax `ScrollTrigger` `.ca-3d-img` dan `.ca-editorial-img`, serta stagger reveal antar kartu yang tersinkronisasi dengan `window.__caLenis` (`ScrollTrigger.update` & `gsap.ticker`) dan di-cleanup pada `livewire:navigating`.
-4. **Aksesibilitas & Reduced Motion:**
-   - Kurva easing baku: `--ease: cubic-bezier(0.22, 1, 0.36, 1)` dan `--ease-expo: cubic-bezier(0.16, 1, 0.3, 1)`.
+6. **Aksesibilitas & Reduced Motion:**
+   - Kurva easing standar: `--ease: cubic-bezier(0.22, 1, 0.36, 1)`, `--ease-expo: cubic-bezier(0.16, 1, 0.3, 1)`, dan `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)`.
    - Saat `prefers-reduced-motion: reduce` aktif, amplitudo gerak GSAP & `lerp` Lenis diturunkan ke mode halus (bukan dimatikan paksa total) agar efek tetap aman tanpa memicu disorientasi.
    - Seluruh tombol interaktif wajib memiliki state `:focus-visible` dan input memiliki ring fokus `box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14)`.
 

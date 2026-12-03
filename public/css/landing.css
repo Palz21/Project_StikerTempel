@@ -578,12 +578,15 @@
     border: 1px solid var(--hairline);
     border-radius: 18px;
     padding: 22px;
-    transition: transform 280ms var(--ease-expo), border-color 240ms var(--ease-expo), box-shadow 280ms var(--ease-expo);
+    transition: transform 460ms var(--ease-spring), border-color 240ms var(--ease-expo), box-shadow 320ms var(--ease-spring);
 }
 .ca-bento-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px) scale(1.01);
     border-color: var(--sky-border);
     box-shadow: 0 18px 34px -14px rgba(2, 132, 199, 0.24);
+}
+.ca-bento-card:active {
+    transform: scale(0.98);
 }
 .ca-bento-card.featured {
     background: linear-gradient(155deg, #0284c7 0%, #1d4ed8 100%);
@@ -604,9 +607,9 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 14px;
-    transition: transform 260ms var(--ease-expo);
+    transition: transform 440ms var(--ease-spring);
 }
-.ca-bento-card:hover .ca-bento-icon { transform: scale(1.08) rotate(-3deg); }
+.ca-bento-card:hover .ca-bento-icon { transform: scale(1.12) rotate(-5deg); }
 .ca-bento-card.featured .ca-bento-icon {
     background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
@@ -884,6 +887,7 @@
     backdrop-filter: blur(12px);
     border: 1px solid var(--sky-border);
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    animation: caSpringSheetIn 520ms var(--ease-spring);
 }
 @media (min-width: 641px) {
     .ca-mobile-sticky { display: none; }

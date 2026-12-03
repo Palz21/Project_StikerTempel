@@ -61,6 +61,10 @@
                         class="btn btn-outline btn-sm"
                         x-on:click="navigator.clipboard?.writeText(window.location.href); copiedLink = true; setTimeout(() => copiedLink = false, 2000)"
                     >
+                        <span class="ca-morph-icon" :class="{ 'is-active': copiedLink }" aria-hidden="true">
+                            <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                            <svg class="ca-icon-active" style="color: var(--positive-ink);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                        </span>
                         <span x-text="copiedLink ? 'Tautan Tersalin' : 'Salin Tautan Nota'"></span>
                     </button>
                 </div>
@@ -184,12 +188,16 @@
                                     class="btn btn-outline"
                                     wire:click="$toggle('showRevisionBox')"
                                 >
-                                    Ajukan revisi
+                                    <span class="ca-morph-icon {{ $showRevisionBox ? 'is-active' : '' }}" aria-hidden="true">
+                                        <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                                        <svg class="ca-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                                    </span>
+                                    <span>{{ $showRevisionBox ? 'Tutup form revisi' : 'Ajukan revisi' }}</span>
                                 </button>
                             </div>
 
                             @if ($showRevisionBox)
-                                <form wire:submit="submitRevisionRequest" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+                                <form wire:submit="submitRevisionRequest" class="ca-spring-sheet" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
                                     <div class="field">
                                         <label class="label" for="clientNote">Catatan bagian yang perlu direvisi <span class="req">*</span></label>
                                         <textarea
@@ -326,6 +334,10 @@
                                 style="min-height:26px; padding:0 10px; font-size:11.5px;"
                                 x-on:click="navigator.clipboard?.writeText(bankText); copiedBank = true; setTimeout(() => copiedBank = false, 2000)"
                             >
+                                <span class="ca-morph-icon" :class="{ 'is-active': copiedBank }" aria-hidden="true">
+                                    <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                                    <svg class="ca-icon-active" style="color: var(--positive-ink);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                                </span>
                                 <span x-text="copiedBank ? 'Tersalin' : 'Salin info'"></span>
                             </button>
                         </div>

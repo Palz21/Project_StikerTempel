@@ -127,6 +127,11 @@ class PublicLandingAndLookupTest extends TestCase
 
     public function test_public_order_form_preselects_category_from_query_parameter(): void
     {
+        $this->get('/order?category=DTF_BAJU')
+            ->assertOk()
+            ->assertSee('ca-toggle-track')
+            ->assertSee('ca-toggle-thumb');
+
         $this->get('/order?category=STIKER')
             ->assertOk()
             ->assertSee('Bahan stiker')
@@ -136,6 +141,8 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('cat-tile-icon')
             ->assertSee('pickup-info-box')
             ->assertSee('summary-item-list')
+            ->assertSee('ca-morph-burger')
+            ->assertSee('ca-mobile-drawer')
             ->assertSee('Kembali ke Beranda')
             ->assertDontSee('•')
             ->assertDontSee('·')
@@ -157,6 +164,7 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('stage-guide')
             ->assertSee('Salin Tautan Nota')
             ->assertSee('Salin info')
+            ->assertSee('ca-morph-icon')
             ->assertDontSee('•')
             ->assertDontSee('·')
             ->assertDontSee('—')
@@ -174,6 +182,7 @@ class PublicLandingAndLookupTest extends TestCase
             ->assertSee('ca-chart-inspector')
             ->assertSee('ca-chart-stage')
             ->assertSee('ca-stage-strip')
+            ->assertDontSee('ca-brand-icon')
             ->assertDontSee('•')
             ->assertDontSee('·')
             ->assertDontSee('—')

@@ -222,8 +222,11 @@
                                         </select>
                                     </div>
                                     <div class="field span-full">
-                                        <label style="display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--text); cursor:pointer;">
-                                            <input type="checkbox" wire:model="items.{{ $idx }}.specs.bringOwnApparel" style="width:16px; height:16px; accent-color:var(--accent);">
+                                        <label class="ca-toggle-row">
+                                            <input type="checkbox" class="ca-toggle-input" wire:model="items.{{ $idx }}.specs.bringOwnApparel">
+                                            <span class="ca-toggle-track" aria-hidden="true">
+                                                <span class="ca-toggle-thumb"></span>
+                                            </span>
                                             <span>Membawa kaos atau pakaian polosan sendiri ke toko</span>
                                         </label>
                                     </div>

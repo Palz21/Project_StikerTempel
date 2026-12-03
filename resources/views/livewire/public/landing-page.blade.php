@@ -428,16 +428,17 @@
                 gsapCtx = window.gsap.context(() => {
                     const yOffset = reducedMotion ? 16 : 30;
                     const dur = reducedMotion ? 0.5 : 0.78;
+                    const springEase = reducedMotion ? 'power2.out' : 'back.out(1.35)';
 
                     const heroTl = window.gsap.timeline({ defaults: { ease: 'power3.out', duration: dur } });
                     heroTl
                         .from('.ca-hero-title', { y: yOffset, opacity: 0, clearProps: 'transform,opacity' })
                         .from('.ca-brush-script', { y: 18, opacity: 0, clearProps: 'transform,opacity' }, '-=0.55')
                         .from('.ca-hero-sub', { y: 18, opacity: 0, clearProps: 'transform,opacity' }, '-=0.55')
-                        .from('.ca-hero-cta > *', { y: 16, opacity: 0, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.50')
+                        .from('.ca-hero-cta > *', { y: 16, scale: 0.94, opacity: 0, ease: springEase, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.50')
                         .from('.ca-micro-trust span', { y: 12, opacity: 0, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.45')
-                        .from('.ca-3d-stage', { y: yOffset + 8, scale: 0.95, opacity: 0, duration: dur + 0.12, clearProps: 'transform,opacity' }, 0.08)
-                        .from('.ca-hero-notch', { y: 20, opacity: 0, clearProps: 'transform,opacity' }, '-=0.52');
+                        .from('.ca-3d-stage', { y: yOffset + 8, scale: 0.93, opacity: 0, ease: springEase, duration: dur + 0.12, clearProps: 'transform,opacity' }, 0.08)
+                        .from('.ca-hero-notch', { y: 20, scale: 0.96, opacity: 0, ease: springEase, clearProps: 'transform,opacity' }, '-=0.52');
 
                     // Parallax Depth on Scroll
                     window.gsap.to('.ca-3d-img', {
@@ -474,11 +475,12 @@
                             return;
                         }
                         window.gsap.from(items, {
-                            y: reducedMotion ? 16 : 32,
+                            y: reducedMotion ? 16 : 30,
+                            scale: reducedMotion ? 1 : 0.96,
                             opacity: 0,
-                            duration: reducedMotion ? 0.45 : 0.60,
+                            duration: reducedMotion ? 0.45 : 0.64,
                             stagger: 0.06,
-                            ease: 'power3.out',
+                            ease: springEase,
                             clearProps: 'transform,opacity',
                             scrollTrigger: {
                                 trigger: items[0].parentElement,

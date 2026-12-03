@@ -21,7 +21,11 @@
     </div>
 
     @php($shopHeader = \App\Models\ShopSetting::current())
-    <div class="topbar-wrap">
+    <div
+        class="topbar-wrap"
+        x-data="{ mobileMenuOpen: false }"
+        x-on:keydown.escape.window="mobileMenuOpen = false"
+    >
         <header class="topbar">
             <div class="topbar-inner">
                 <a href="{{ route('public.home') }}" wire:navigate class="brand">
@@ -40,9 +44,47 @@
                     <a href="{{ route('public.order') }}" wire:navigate class="nav-link">
                         <span>Pesan Sekarang</span>
                     </a>
+                    <button
+                        type="button"
+                        class="ca-menu-toggle"
+                        :class="{ 'is-open': mobileMenuOpen }"
+                        :aria-expanded="mobileMenuOpen.toString()"
+                        aria-label="Buka atau tutup menu navigasi"
+                        x-on:click="mobileMenuOpen = ! mobileMenuOpen"
+                    >
+                        <svg class="ca-morph-burger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                            <line class="line-top" x1="4" y1="7" x2="20" y2="7" />
+                            <line class="line-mid" x1="4" y1="12" x2="20" y2="12" />
+                            <line class="line-bot" x1="4" y1="17" x2="20" y2="17" />
+                        </svg>
+                    </button>
                 </div>
             </div>
         </header>
+
+        <nav
+            x-show="mobileMenuOpen"
+            x-cloak
+            class="ca-mobile-drawer"
+            aria-label="Menu Navigasi Mobile"
+        >
+            <a href="{{ route('public.home') }}#sec-layanan" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
+                <span>Layanan Cetak</span>
+                <span>&rarr;</span>
+            </a>
+            <a href="{{ route('public.home') }}#sec-galeri" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
+                <span>Hasil Cetak Nyata</span>
+                <span>&rarr;</span>
+            </a>
+            <a href="{{ route('public.home') }}#sec-alur" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
+                <span>Cara Pesan</span>
+                <span>&rarr;</span>
+            </a>
+            <a href="{{ route('public.home') }}#lacak-pesanan" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
+                <span>Lacak Status Pesanan</span>
+                <span>&rarr;</span>
+            </a>
+        </nav>
     </div>
 
     <main class="container">

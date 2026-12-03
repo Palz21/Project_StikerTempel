@@ -1,9 +1,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
     :root {
         --ca-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ca-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         --ca-sky: #0284c7;
         --ca-sky-dark: #0369a1;
         --ca-sky-soft: #e0f2fe;
@@ -17,6 +18,7 @@
         --ca-muted: #64748b;
         --ca-hairline: rgba(15, 23, 42, 0.08);
         --ca-border-strong: rgba(15, 23, 42, 0.14);
+        --ca-font-serif: 'Playfair Display', Georgia, serif;
         --ca-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
@@ -171,36 +173,40 @@
             linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
     }
 
-    /* === Brand Logo === */
+    /* === Brand Wordmark (Tanpa Template Ikon Logo) === */
     .ca-brand {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-    }
-    .ca-brand-icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        background: var(--ca-sky-soft);
-        color: var(--ca-sky);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
     }
     .ca-brand-text {
         display: flex;
         flex-direction: column;
-        line-height: 1.1;
+        line-height: 1.08;
+    }
+    .fi-simple-header .ca-brand-text {
+        align-items: center;
+        text-align: center;
     }
     .ca-brand-title {
-        font-size: 15px;
-        font-weight: 600;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
         color: var(--ca-ink);
+        white-space: nowrap;
     }
+    .ca-brand-title em {
+        font-family: var(--ca-font-serif);
+        font-style: italic;
+        font-weight: 700;
+        color: var(--ca-sky);
+        margin-left: 2px;
+    }
+    .dark .ca-brand-title em { color: #38bdf8; }
     .ca-brand-sub {
-        font-size: 11px;
+        font-size: 10.5px;
+        font-weight: 500;
         color: var(--ca-muted);
+        letter-spacing: 0.02em;
         margin-top: 2px;
     }
 
@@ -775,5 +781,79 @@
     .ca-stage-card:hover::after,
     .ca-stage-pill:hover::after {
         transform: translateX(145%) skewX(-18deg);
+    }
+
+    /* === Spring Physics (Elastic Bounce) & Morphing State Transitions === */
+    .ca-btn,
+    .ca-stage-pill,
+    .ca-stage-card,
+    .ca-card-link,
+    .fi-btn,
+    .fi-tabs-item,
+    .fi-fo-toggle,
+    .fi-fo-toggle > span,
+    .fi-icon-btn {
+        transition:
+            transform 420ms var(--ca-ease-spring),
+            background-color 180ms var(--ca-ease),
+            border-color 180ms var(--ca-ease),
+            box-shadow 260ms var(--ca-ease-spring),
+            color 180ms var(--ca-ease);
+    }
+    .ca-btn:hover,
+    .ca-stage-pill:hover,
+    .fi-btn:hover {
+        transform: translateY(-2px);
+    }
+    .ca-btn:active,
+    .ca-stage-pill:active,
+    .fi-btn:active,
+    .ca-card-link:active,
+    .ca-stage-card:active {
+        transform: scale(0.95);
+    }
+    .ca-card-link:hover,
+    .ca-stage-card:hover {
+        transform: translateY(-3px);
+    }
+    .fi-sidebar-collapse-button svg,
+    .fi-icon-btn svg {
+        transition: transform 440ms var(--ca-ease-spring);
+    }
+    .fi-sidebar-collapse-button:hover svg,
+    .fi-icon-btn:hover svg {
+        transform: scale(1.12);
+    }
+
+    /* Morphing Icon Container (Copy <-> Check, Menu <-> Close) */
+    .ca-morph-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+    }
+    .ca-morph-icon > svg {
+        position: absolute;
+        inset: 0;
+        transition: transform 420ms var(--ca-ease-spring), opacity 220ms var(--ca-ease);
+    }
+    .ca-morph-icon .ca-icon-default {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    .ca-morph-icon .ca-icon-active {
+        opacity: 0;
+        transform: scale(0.35) rotate(-32deg);
+    }
+    .ca-morph-icon.is-active .ca-icon-default {
+        opacity: 0;
+        transform: scale(0.35) rotate(28deg);
+    }
+    .ca-morph-icon.is-active .ca-icon-active {
+        opacity: 1;
+        transform: scale(1.08) rotate(0deg);
     }
 </style>

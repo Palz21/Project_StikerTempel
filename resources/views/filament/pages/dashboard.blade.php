@@ -180,14 +180,26 @@
                             $expVal = (int) ($monthlyTrend['expense'][$i] ?? 0);
                             $netVal = (int) ($monthlyTrend['net_profit'][$i] ?? ($incVal - $expVal));
                             $marginPct = $incVal > 0 ? (int) round(($netVal / $incVal) * 100) : 0;
+                            $hist = $monthlyHistory[$i] ?? [
+                                'full_label' => $monthLabel,
+                                'orders_count' => 0,
+                                'cash_count' => 0,
+                                'orders' => [],
+                                'cash_flows' => [],
+                            ];
 
                             $chartSeries[] = [
                                 'label' => $monthLabel,
+                                'fullLabel' => $hist['full_label'],
                                 'incomeFmt' => 'Rp'.number_format($incVal, 0, ',', '.'),
                                 'expenseFmt' => 'Rp'.number_format($expVal, 0, ',', '.'),
                                 'netFmt' => ($netVal < 0 ? '-Rp' : 'Rp').number_format(abs($netVal), 0, ',', '.'),
                                 'isNegative' => $netVal < 0,
                                 'margin' => $marginPct.'%',
+                                'ordersCount' => (int) $hist['orders_count'],
+                                'cashCount' => (int) $hist['cash_count'],
+                                'orders' => $hist['orders'],
+                                'cashFlows' => $hist['cash_flows'],
                             ];
                         }
 
@@ -201,16 +213,32 @@
                     <div
                         x-data="{
                             activeIdx: {{ $lastChartIdx }},
+                            detailOpen: false,
+                            detailTab: 'orders',
                             series: @js($chartSeries),
                             get current() {
                                 return this.series[this.activeIdx] || this.series[0];
+                            },
+                            openDetail(idx) {
+                                this.activeIdx = idx;
+                                this.detailOpen = true;
+                            },
+                            prevMonth() {
+                                if (this.activeIdx > 0) this.activeIdx--;
+                            },
+                            nextMonth() {
+                                if (this.activeIdx < this.series.length - 1) this.activeIdx++;
+                            },
+                            formatRp(val) {
+                                return 'Rp' + Number(val || 0).toLocaleString('id-ID');
                             }
                         }"
+                        x-on:keydown.escape.window="detailOpen = false"
                     >
                         <div class="ca-section-head">
                             <div>
                                 <h2 class="ca-section-title">Arus kas 6 bulan terakhir</h2>
-                                <p class="ca-section-sub">Arahkan kursor atau ketuk kolom bulan untuk melihat rincian pemasukan dan laba bersih</p>
+                                <p class="ca-section-sub">Arahkan kursor untuk ringkasan, lalu klik batang atau nama bulan untuk membuka popout histori</p>
                             </div>
                             <div class="ca-legend">
                                 <span class="ca-legend-item">
@@ -228,7 +256,17 @@
                         <div class="ca-chart-inspector" aria-live="polite">
                             <div>
                                 <div class="ca-insp-label">Periode terpilih</div>
-                                <div class="ca-insp-val" style="color: var(--ca-sky-dark);" x-text="current.label"></div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+                                    <span class="ca-insp-val" style="color: var(--ca-sky-dark); margin-top:0;" x-text="current.label"></span>
+                                    <button
+                                        type="button"
+                                        class="ca-pill-sky"
+                                        style="cursor:pointer; border:1px solid var(--ca-sky-border); font-size:11px;"
+                                        x-on:click="openDetail(activeIdx)"
+                                    >
+                                        Lihat histori
+                                    </button>
+                                </div>
                             </div>
                             <div>
                                 <div class="ca-insp-label">Pemasukan</div>
@@ -278,8 +316,8 @@
                                                     :class="{ 'is-active': activeIdx === {{ $i }} }"
                                                     x-on:mouseenter="activeIdx = {{ $i }}"
                                                     x-on:focus="activeIdx = {{ $i }}"
-                                                    x-on:click="activeIdx = {{ $i }}"
-                                                    title="Rincian {{ $monthLabel }}: Pemasukan Rp{{ number_format($inc, 0, ',', '.') }}, Pengeluaran Rp{{ number_format($exp, 0, ',', '.') }}"
+                                                    x-on:click="openDetail({{ $i }})"
+                                                    title="Klik untuk membuka histori {{ $monthLabel }}"
                                                 >
                                                     <div class="ca-chart-bars">
                                                         <div
@@ -305,7 +343,7 @@
                                                 type="button"
                                                 class="ca-chart-label {{ $isCurrentMonth ? 'ca-chart-label-active' : '' }}"
                                                 :class="{ 'ca-chart-label-active': activeIdx === {{ $i }} }"
-                                                x-on:click="activeIdx = {{ $i }}"
+                                                x-on:click="openDetail({{ $i }})"
                                                 x-on:mouseenter="activeIdx = {{ $i }}"
                                                 x-on:focus="activeIdx = {{ $i }}"
                                             >
@@ -332,6 +370,159 @@
                                     {{ $periodTotals['net_profit'] < 0 ? '-Rp' : 'Rp' }}{{ number_format(abs($periodTotals['net_profit']), 0, ',', '.') }}
                                 </strong>
                             </span>
+                        </div>
+
+                        {{-- Popout Histori Pesanan & Kas Bulan Terpilih (hanya muncul saat diklik) --}}
+                        <div
+                            x-show="detailOpen"
+                            x-cloak
+                            class="ca-popout-backdrop"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="ca-popout-title"
+                            x-on:click.self="detailOpen = false"
+                        >
+                            <div class="ca-popout-dialog" data-lenis-prevent>
+                                <div class="ca-popout-head">
+                                    <div>
+                                        <div style="font-size:11.5px; color:var(--ca-sky-dark); font-weight:600;">Histori Bulanan</div>
+                                        <h3 id="ca-popout-title" style="margin:2px 0 0; font-size:18px; font-weight:700; color:var(--ca-ink);" x-text="current.fullLabel"></h3>
+                                    </div>
+                                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                                        <button
+                                            type="button"
+                                            class="ca-btn ca-btn-secondary"
+                                            style="height:32px; padding:0 10px; font-size:12px;"
+                                            :disabled="activeIdx === 0"
+                                            x-on:click="prevMonth()"
+                                        >
+                                            &larr; Sebelumnya
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="ca-btn ca-btn-secondary"
+                                            style="height:32px; padding:0 10px; font-size:12px;"
+                                            :disabled="activeIdx === series.length - 1"
+                                            x-on:click="nextMonth()"
+                                        >
+                                            Berikutnya &rarr;
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="ca-btn ca-btn-secondary"
+                                            style="height:32px; padding:0 10px; font-size:13px;"
+                                            aria-label="Tutup popout histori"
+                                            x-on:click="detailOpen = false"
+                                        >
+                                            Tutup
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="ca-popout-body" data-lenis-prevent>
+                                    <div class="ca-popout-kpis">
+                                        <div class="ca-popout-kpi">
+                                            <div class="ca-insp-label">Pemasukan</div>
+                                            <div class="ca-insp-val" style="color:#047857;" x-text="current.incomeFmt"></div>
+                                        </div>
+                                        <div class="ca-popout-kpi">
+                                            <div class="ca-insp-label">Pengeluaran</div>
+                                            <div class="ca-insp-val" x-text="current.expenseFmt"></div>
+                                        </div>
+                                        <div class="ca-popout-kpi">
+                                            <div class="ca-insp-label">Laba bersih (<span x-text="current.margin"></span>)</div>
+                                            <div class="ca-insp-val" :style="{ color: current.isNegative ? '#dc2626' : '#0284c7' }" x-text="current.netFmt"></div>
+                                        </div>
+                                        <div class="ca-popout-kpi">
+                                            <div class="ca-insp-label">Aktivitas tercatat</div>
+                                            <div class="ca-insp-val" style="font-size:13px;">
+                                                <span x-text="current.ordersCount"></span> order | <span x-text="current.cashCount"></span> kas
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="ca-popout-tabs" role="tablist">
+                                        <button
+                                            type="button"
+                                            role="tab"
+                                            class="ca-popout-tab"
+                                            :class="{ 'is-active': detailTab === 'orders' }"
+                                            x-on:click="detailTab = 'orders'"
+                                        >
+                                            Pesanan Bulan Ini (<span x-text="current.ordersCount"></span>)
+                                        </button>
+                                        <button
+                                            type="button"
+                                            role="tab"
+                                            class="ca-popout-tab"
+                                            :class="{ 'is-active': detailTab === 'cash' }"
+                                            x-on:click="detailTab = 'cash'"
+                                        >
+                                            Rincian Arus Kas (<span x-text="current.cashCount"></span>)
+                                        </button>
+                                    </div>
+
+                                    {{-- Tab 1: Monthly Orders --}}
+                                    <div x-show="detailTab === 'orders'" class="ca-popout-list">
+                                        <template x-if="!current.orders || current.orders.length === 0">
+                                            <div style="padding:18px; font-size:13px; color:var(--ca-muted); text-align:center;">
+                                                Belum ada pesanan yang tercatat pada bulan ini.
+                                            </div>
+                                        </template>
+                                        <template x-for="ord in current.orders" :key="ord.id">
+                                            <div class="ca-popout-item">
+                                                <div style="min-width:0; flex:1 1 240px;">
+                                                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                                                        <a :href="ord.edit_url" wire:navigate class="ca-link ca-mono" style="font-weight:600;" x-text="ord.code"></a>
+                                                        <span class="ca-mono" style="font-size:11px; color:var(--ca-muted);" x-text="ord.created_at"></span>
+                                                        <span class="ca-tag ca-tag-neutral" style="font-size:11px;" x-text="ord.status_label"></span>
+                                                    </div>
+                                                    <div style="margin-top:3px; font-weight:600; color:var(--ca-ink);" x-text="ord.customer"></div>
+                                                    <div style="font-size:11.5px; color:var(--ca-muted);" x-text="ord.items_summary"></div>
+                                                </div>
+                                                <div style="text-align:right; flex-shrink:0;">
+                                                    <div class="ca-mono" style="font-weight:600; color:var(--ca-ink);" x-text="formatRp(ord.total_price)"></div>
+                                                    <div style="font-size:11px; color:var(--ca-secondary); margin-top:2px;" x-text="ord.payment_label"></div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    {{-- Tab 2: Monthly Cash Flow Entries --}}
+                                    <div x-show="detailTab === 'cash'" class="ca-popout-list">
+                                        <template x-if="!current.cashFlows || current.cashFlows.length === 0">
+                                            <div style="padding:18px; font-size:13px; color:var(--ca-muted); text-align:center;">
+                                                Belum ada mutasi kas pada bulan ini.
+                                            </div>
+                                        </template>
+                                        <template x-for="(cf, idx) in current.cashFlows" :key="idx">
+                                            <div class="ca-popout-item">
+                                                <div style="min-width:0; flex:1 1 260px;">
+                                                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                                                        <span class="ca-mono" style="font-size:11px; color:var(--ca-muted);" x-text="cf.date"></span>
+                                                        <span
+                                                            class="ca-tag"
+                                                            :class="cf.type === 'INCOME' ? 'ca-tag-success' : 'ca-tag-warn'"
+                                                            style="font-size:11px;"
+                                                            x-text="cf.category"
+                                                        ></span>
+                                                        <template x-if="cf.order_code">
+                                                            <span class="ca-mono" style="font-size:11px; color:var(--ca-sky-dark);" x-text="cf.order_code"></span>
+                                                        </template>
+                                                    </div>
+                                                    <div style="margin-top:3px; color:var(--ca-ink);" x-text="cf.description"></div>
+                                                </div>
+                                                <div
+                                                    class="ca-mono"
+                                                    style="font-weight:600; flex-shrink:0;"
+                                                    :style="{ color: cf.type === 'INCOME' ? '#047857' : '#b45309' }"
+                                                    x-text="(cf.type === 'INCOME' ? '+' : '-') + formatRp(cf.amount)"
+                                                ></div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

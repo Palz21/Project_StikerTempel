@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Enums\OrderStatus;
+use App\Filament\Resources\OrderResource;
 use App\Models\Order;
 use App\Models\RawMaterial;
 use App\Models\User;
@@ -34,6 +35,15 @@ class Dashboard extends BaseDashboard
 
         $summary = $analytics->summary($monthStart, $monthEnd);
         $monthlyTrend = $isOwner ? $analytics->monthlyTrend(6) : null;
+        $monthlyHistory = $isOwner ? $analytics->monthlyHistoryDetails(6) : null;
+        if ($monthlyHistory !== null) {
+            foreach ($monthlyHistory as &$monthEntry) {
+                foreach ($monthEntry['orders'] as &$ord) {
+                    $ord['edit_url'] = OrderResource::getUrl('edit', ['record' => $ord['id']]);
+                }
+            }
+            unset($monthEntry, $ord);
+        }
         $cashSnapshots = $isOwner ? $analytics->cashPeriodSnapshots() : null;
         $orderSnapshots = $analytics->orderActivitySnapshots();
         $serviceProportion = $analytics->serviceProportion();
@@ -105,6 +115,7 @@ class Dashboard extends BaseDashboard
             'summary' => $summary,
             'activeOrdersCount' => $activeOrdersCount,
             'monthlyTrend' => $monthlyTrend,
+            'monthlyHistory' => $monthlyHistory,
             'cashSnapshots' => $cashSnapshots,
             'orderSnapshots' => $orderSnapshots,
             'maxTrendValue' => $maxTrendValue,

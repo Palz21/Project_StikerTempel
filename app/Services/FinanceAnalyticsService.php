@@ -130,6 +130,87 @@ class FinanceAnalyticsService
     }
 
     /**
+     * Detailed monthly order & cash-flow history for interactive popout modal across the past N months.
+     *
+     * @return array<int, array{
+     *     label: string,
+     *     full_label: string,
+     *     orders_count: int,
+     *     cash_count: int,
+     *     orders: array<int, array{id: int, code: string, customer: string, items_summary: string, total_price: int, status_label: string, payment_label: string, payment_color: string, created_at: string}>,
+     *     cash_flows: array<int, array{date: string, type: string, category: string, description: string, amount: int, order_code: ?string}>
+     * }>
+     */
+    public function monthlyHistoryDetails(int $months = 6): array
+    {
+        $startMonth = Carbon::now()->startOfMonth()->subMonths($months - 1);
+        $endRange = $startMonth->copy()->addMonths($months - 1)->endOfMonth();
+
+        $allOrders = Order::query()
+            ->with(['items', 'payments'])
+            ->whereBetween('created_at', [$startMonth, $endRange])
+            ->latest('created_at')
+            ->get();
+
+        $allCashFlows = CashFlow::query()
+            ->with('order')
+            ->whereBetween('date', [$startMonth, $endRange])
+            ->latest('date')
+            ->latest('id')
+            ->get();
+
+        $details = [];
+        for ($i = 0; $i < $months; $i++) {
+            $mStart = $startMonth->copy()->addMonths($i)->startOfMonth();
+            $mEnd = $mStart->copy()->endOfMonth();
+
+            $monthOrders = $allOrders->filter(
+                fn (Order $o): bool => $o->created_at !== null && $o->created_at->betweenIncluded($mStart, $mEnd)
+            )->values();
+
+            $monthCash = $allCashFlows->filter(
+                fn (CashFlow $cf): bool => $cf->date !== null && $cf->date->betweenIncluded($mStart, $mEnd)
+            )->values();
+
+            $details[] = [
+                'label' => $mStart->translatedFormat('M Y'),
+                'full_label' => $mStart->translatedFormat('F Y'),
+                'orders_count' => $monthOrders->count(),
+                'cash_count' => $monthCash->count(),
+                'orders' => $monthOrders->take(15)->map(static function (Order $o): array {
+                    $firstItem = $o->items->first()?->item_name;
+                    $extraItems = max(0, $o->items->count() - 1);
+                    $summary = $firstItem
+                        ? ($extraItems > 0 ? "{$firstItem} (+{$extraItems} item lain)" : $firstItem)
+                        : 'Tanpa item';
+
+                    return [
+                        'id' => $o->id,
+                        'code' => $o->order_code,
+                        'customer' => $o->customer_name,
+                        'items_summary' => $summary,
+                        'total_price' => (int) $o->total_price,
+                        'status_label' => $o->status->label(),
+                        'payment_label' => $o->payment_status_label,
+                        'payment_color' => $o->payment_status_color,
+                        'created_at' => $o->created_at?->format('d M, H:i') ?? '-',
+                    ];
+                })->all(),
+                'cash_flows' => $monthCash->take(20)->map(static fn (CashFlow $cf): array => [
+                    'date' => $cf->date?->format('d M Y') ?? '-',
+                    'type' => $cf->type->value,
+                    'category' => (string) ($cf->category ?? ($cf->type === CashFlowType::INCOME ? 'Pemasukan Order' : 'Pengeluaran')),
+                    'description' => (string) ($cf->description ?? '-'),
+                    'amount' => (int) $cf->amount,
+                    'order_code' => $cf->order?->order_code,
+                ])->all(),
+            ];
+        }
+
+        return $details;
+    }
+
+    /**
      * Multi-period cash flow snapshots (today, yesterday, this week, last week, this month, total balance).
      *
      * @return array<string, array{label: string, income: int, expense: int, net: int}>

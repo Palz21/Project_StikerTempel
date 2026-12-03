@@ -964,4 +964,126 @@
         opacity: 1;
         transform: scale(1.08) rotate(0deg);
     }
+
+    /* Monthly Chart Popout History Modal */
+    [x-cloak] { display: none !important; }
+    .ca-popout-backdrop {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        max-width: 100%;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        box-sizing: border-box;
+        overflow: hidden;
+        background: rgba(15, 23, 42, 0.48);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+    .ca-popout-dialog {
+        width: 100%;
+        max-width: min(780px, calc(100vw - 24px));
+        min-width: 0;
+        box-sizing: border-box;
+        max-height: min(86vh, 720px);
+        display: flex;
+        flex-direction: column;
+        border-radius: 18px;
+        background: var(--ca-surface);
+        border: 1.5px solid var(--ca-border-strong);
+        box-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.36);
+        overflow: hidden;
+        animation: caPopoutBounce 380ms var(--ca-ease-spring);
+    }
+    @keyframes caPopoutBounce {
+        0%   { opacity: 0; transform: translateY(14px) scale(0.95); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ca-popout-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+        background: linear-gradient(135deg, var(--ca-surface) 0%, var(--ca-sky-tint) 100%);
+        border-bottom: 1.5px solid var(--ca-hairline);
+    }
+    .ca-popout-body {
+        padding: 16px 20px 20px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .ca-popout-kpis {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    @media (min-width: 640px) {
+        .ca-popout-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .ca-popout-kpi {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--ca-surface-alt);
+        border: 1px solid var(--ca-hairline);
+    }
+    .ca-popout-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 4px;
+        border-radius: 11px;
+        background: var(--ca-surface-alt);
+        border: 1.5px solid var(--ca-hairline);
+        align-self: flex-start;
+    }
+    .ca-popout-tab {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ca-secondary);
+        cursor: pointer;
+        transition: background-color 160ms var(--ca-ease), color 160ms var(--ca-ease), transform 320ms var(--ca-ease-spring);
+    }
+    .ca-popout-tab.is-active {
+        background: var(--ca-sky-soft);
+        border-color: var(--ca-sky-border);
+        color: var(--ca-sky-dark);
+    }
+    .dark .ca-popout-tab.is-active { color: #7dd3fc; }
+    .ca-popout-list {
+        border: 1.5px solid var(--ca-hairline);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--ca-surface);
+        max-width: 100%;
+    }
+    .ca-popout-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+        padding: 11px 14px;
+        border-bottom: 1.5px solid var(--ca-hairline);
+        font-size: 12.5px;
+        min-width: 0;
+    }
+    @media (max-width: 639px) {
+        .ca-popout-head { padding: 14px 14px; }
+        .ca-popout-body { padding: 14px 14px 16px; }
+        .ca-popout-item { flex-direction: column; align-items: flex-start; }
+    }
+    .ca-popout-item:last-child { border-bottom: none; }
 </style>

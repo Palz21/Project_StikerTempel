@@ -51,6 +51,45 @@
     .ca-page-entering {
         animation: caPageEnter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+
+    /* In-page Anchor Slider Micro Sweep & Target Section Arrival Halo */
+    @keyframes caTargetMicroSweep {
+        0% {
+            box-shadow: 0 0 0 0 rgba(2, 132, 199, 0), 0 0 0 0 rgba(56, 189, 248, 0);
+        }
+        28% {
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.48), 0 22px 48px -14px rgba(2, 132, 199, 0.36);
+        }
+        100% {
+            box-shadow: 0 0 0 10px rgba(56, 189, 248, 0), 0 0 0 0 rgba(2, 132, 199, 0);
+        }
+    }
+    @keyframes caArrivalBeam {
+        0%   { opacity: 0; transform: translateX(-120%) skewX(-18deg); }
+        18%  { opacity: 1; }
+        100% { opacity: 0; transform: translateX(135%) skewX(-18deg); }
+    }
+    .ca-section-arrive {
+        position: relative;
+        animation: caTargetMicroSweep 1150ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+    }
+    .ca-arrival-beam {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 8;
+        border-radius: inherit;
+        background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.72) 48%, rgba(56, 189, 248, 0.26) 56%, transparent 78%);
+        animation: caArrivalBeam 880ms cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+    }
+    @keyframes caControlPulse {
+        0%   { transform: scale(0.95); }
+        55%  { transform: scale(1.04); }
+        100% { transform: scale(1); }
+    }
+    .ca-anchor-clicked {
+        animation: caControlPulse 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+    }
     @media (prefers-reduced-motion: reduce) {
         .ca-page-leaving {
             transform: none !important;
@@ -69,6 +108,71 @@
     (function () {
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        const triggerArrivalSweep = (target) => {
+            if (!target) {
+                return;
+            }
+            target.classList.remove('ca-section-arrive');
+            void target.offsetWidth;
+            target.classList.add('ca-section-arrive');
+
+            const hadPositionStatic = window.getComputedStyle(target).position === 'static';
+            if (hadPositionStatic) {
+                target.style.position = 'relative';
+            }
+
+            const existingBeam = target.querySelector('.ca-arrival-beam');
+            if (existingBeam) {
+                existingBeam.remove();
+            }
+            const beam = document.createElement('span');
+            beam.className = 'ca-arrival-beam';
+            beam.setAttribute('aria-hidden', 'true');
+            target.appendChild(beam);
+
+            window.setTimeout(() => {
+                beam.remove();
+                target.classList.remove('ca-section-arrive');
+                if (hadPositionStatic) {
+                    target.style.position = '';
+                }
+            }, 1200);
+        };
+
+        const smoothSlideToTarget = (target, triggerEl, hashText) => {
+            if (!target) {
+                return;
+            }
+            if (triggerEl) {
+                triggerEl.classList.remove('ca-anchor-clicked');
+                void triggerEl.offsetWidth;
+                triggerEl.classList.add('ca-anchor-clicked');
+                window.setTimeout(() => triggerEl.classList.remove('ca-anchor-clicked'), 450);
+            }
+
+            const topbar = document.querySelector('.topbar-wrap, .fi-topbar');
+            const headerOffset = -Math.max(82, (topbar ? topbar.offsetHeight : 64) + 18);
+
+            if (hashText && window.history && typeof window.history.replaceState === 'function') {
+                window.history.replaceState(null, '', hashText);
+            }
+
+            const lenis = window.__caLenis;
+            if (lenis && typeof lenis.scrollTo === 'function') {
+                lenis.scrollTo(target, {
+                    offset: headerOffset,
+                    duration: reducedMotion ? 0.45 : 1.15,
+                    easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+                    onComplete: () => triggerArrivalSweep(target),
+                });
+                return;
+            }
+
+            const top = target.getBoundingClientRect().top + window.scrollY + headerOffset;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            window.setTimeout(() => triggerArrivalSweep(target), 420);
+        };
+
         const initLenis = () => {
             if (typeof window.Lenis === 'undefined') {
                 return;
@@ -80,7 +184,7 @@
             }
 
             const lenis = new window.Lenis({
-                lerp: reducedMotion ? 0.13 : 0.085,
+                lerp: reducedMotion ? 0.14 : 0.082,
                 smoothWheel: true,
                 wheelMultiplier: 1.0,
                 prevent: (node) => Boolean(
@@ -123,17 +227,26 @@
             if (!window.__caLenisAnchorBound) {
                 window.__caLenisAnchorBound = true;
                 document.addEventListener('click', (event) => {
-                    const link = event.target.closest('a[href*="#"]');
+                    const link = event.target.closest('a[href*="#"], [data-scroll-target]');
                     if (!link) {
                         return;
                     }
                     try {
+                        const scrollSel = link.getAttribute('data-scroll-target');
+                        if (scrollSel) {
+                            const target = document.querySelector(scrollSel);
+                            if (target) {
+                                event.preventDefault();
+                                smoothSlideToTarget(target, link, scrollSel);
+                            }
+                            return;
+                        }
                         const url = new URL(link.href, window.location.origin);
                         if (url.pathname === window.location.pathname && url.hash && url.hash.length > 1) {
                             const target = document.querySelector(url.hash);
                             if (target) {
                                 event.preventDefault();
-                                lenis.scrollTo(target, { offset: -78 });
+                                smoothSlideToTarget(target, link, url.hash);
                             }
                         }
                     } catch (_) {
@@ -211,7 +324,7 @@
                     if (target) {
                         window.__caLenis.resize();
                         window.requestAnimationFrame(() => {
-                            window.__caLenis.scrollTo(target, { offset: -78 });
+                            smoothSlideToTarget(target, null, hash);
                         });
                         return;
                     }

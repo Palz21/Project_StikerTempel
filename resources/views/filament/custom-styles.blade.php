@@ -36,30 +36,17 @@
         --ca-border-strong: rgba(148, 163, 184, 0.42);
     }
 
-    /* === Filament Core Chrome Polish + Atmospheric Studio Vignette + Static PNG Grain/Halftone === */
+    /* === Filament Core Chrome Polish + Transparent Foreground Above Studio Backdrop === */
     .fi-body {
         background-color: var(--ca-bg);
-        background-image:
-            radial-gradient(ellipse 76% 74% at 50% 42%, rgba(255, 255, 255, 0.34) 36%, rgba(14, 116, 144, 0.11) 78%, rgba(15, 23, 42, 0.24) 100%),
-            url('/images/bg-grain.png'),
-            url('/images/bg-halftone.png'),
-            radial-gradient(42% 38% at 10% 10%, rgba(56, 189, 248, 0.20), transparent 68%),
-            radial-gradient(40% 38% at 90% 86%, rgba(14, 165, 233, 0.16), transparent 70%),
-            linear-gradient(to right, rgba(2, 132, 199, 0.045) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(2, 132, 199, 0.045) 1px, transparent 1px);
-        background-size: 100% 100%, 180px 180px, 60px 60px, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
-        background-attachment: fixed;
         color: var(--ca-ink);
     }
-    .dark .fi-body {
-        background-image:
-            radial-gradient(ellipse 78% 74% at 50% 42%, transparent 38%, rgba(2, 6, 23, 0.62) 100%),
-            url('/images/bg-grain.png'),
-            url('/images/bg-halftone.png'),
-            radial-gradient(42% 38% at 14% 12%, rgba(56, 189, 248, 0.14), transparent 70%),
-            radial-gradient(40% 38% at 88% 82%, rgba(37, 99, 235, 0.14), transparent 72%),
-            linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+    .fi-layout,
+    .fi-main-ctn,
+    .fi-main {
+        position: relative;
+        z-index: 1;
+        background: transparent !important;
     }
     .fi-sidebar {
         background-color: rgba(255, 255, 255, 0.90);
@@ -198,27 +185,9 @@
         font-weight: 500;
     }
     .fi-simple-layout {
-        background-color: #edf4fc;
-        background-image:
-            radial-gradient(ellipse 74% 70% at 50% 44%, rgba(255, 255, 255, 0.36) 32%, rgba(14, 116, 144, 0.14) 76%, rgba(15, 23, 42, 0.28) 100%),
-            url('/images/bg-grain.png'),
-            url('/images/bg-halftone.png'),
-            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.24), transparent 65%),
-            radial-gradient(45% 42% at 85% 85%, rgba(37, 99, 235, 0.18), transparent 65%),
-            linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
-        background-size: 100% 100%, 180px 180px, 60px 60px, 100% 100%, 100% 100%, 46px 46px, 46px 46px;
-    }
-    .dark .fi-simple-layout {
-        background-color: #0b1220;
-        background-image:
-            radial-gradient(ellipse 78% 72% at 50% 42%, transparent 34%, rgba(2, 6, 23, 0.72) 100%),
-            url('/images/bg-grain.png'),
-            url('/images/bg-halftone.png'),
-            radial-gradient(45% 42% at 15% 15%, rgba(56, 189, 248, 0.18), transparent 65%),
-            radial-gradient(45% 42% at 85% 85%, rgba(37, 99, 235, 0.18), transparent 65%),
-            linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+        position: relative;
+        z-index: 1;
+        background: transparent !important;
     }
 
     /* === Brand Wordmark (Tanpa Template Ikon Logo) === */

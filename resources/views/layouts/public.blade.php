@@ -19,19 +19,7 @@
     @livewireStyles
 </head>
 <body>
-    <div class="bg-canvas" aria-hidden="true">
-        <div class="bg-mesh"></div>
-        <div class="bg-grid"></div>
-        <div class="bg-texture"></div>
-        <div class="bg-halftone-flanks"></div>
-        <div class="bg-vignette"></div>
-        <div class="bg-reg-marks">
-            <span class="reg-mark tl"></span>
-            <span class="reg-mark tr"></span>
-            <span class="reg-mark bl"></span>
-            <span class="reg-mark br"></span>
-        </div>
-    </div>
+    <x-studio-backdrop variant="public" />
 
     @php($shopHeader = \App\Models\ShopSetting::current())
     <div

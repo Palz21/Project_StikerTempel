@@ -80,12 +80,13 @@ Muat Google Fonts pada `<head>` di [public.blade.php](file:///d:/File%20Kuliah/S
 
 ## 5. Latar Belakang Grafis & Vignette Halaman
 
-Semua halaman publik mewarisi 5 lapisan `.bg-canvas` (`position: fixed; inset: 0; z-index: -1`) dari [public.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/layouts/public.blade.php#L22-L35) agar kanvas luar tidak terlihat putih polos dan konten utama tetap menonjol:
-1. `.bg-mesh`: gradasi radial multi-titik warna langit dan biru lembut dengan animasi halus `caAuraDrift`.
-2. `.bg-grid`: pola kotak arsitektural `46px × 46px` dengan `mask-image` radial agar memudar ke tepi.
-3. `.bg-texture`: overlay static PNG (`public/images/bg-grain.png`) untuk tekstur studio cetak yang halus.
-4. `.bg-halftone-flanks`: overlay static PNG (`public/images/bg-halftone.png`) bermasker horizontal sehingga titik halftone halus membingkai margin kiri-kanan layar lebar.
-5. `.bg-vignette` & `.bg-reg-marks`: spotlight vignette tengah-ke-tepi plus tanda registrasi cetak sudut pada layar lebar.
+Seluruh halaman publik maupun panel Filament admin (`/`, `/order`, `/track/{uuid}`, `/admin/login`, `/admin/*`) mewarisi kanvas studio bersama dari komponen [studio-backdrop.blade.php](file:///d:/File%20Kuliah/Semester%205/Praktikum%20Pemrograman%20Web%20dan%20Aplikasi/projek/resources/views/components/studio-backdrop.blade.php) (`position: fixed; inset: 0; z-index: 0; pointer-events: none;`) agar tepi kiri, kanan, dan sudut atas tidak terlihat polos sekaligus menjaga konten utama tetap menonjol:
+1. `.ca-bg-mesh`: gradasi radial multi-titik warna sky-cobalt dengan animasi halus `caBgAuraDrift`.
+2. `.ca-bg-grid`: pola kotak arsitektural `46px × 46px` pudar radial dari tengah ke tepi.
+3. `.ca-bg-grain`: overlay static PNG (`public/images/bg-grain.png`) untuk tekstur kertas studio cetak.
+4. `.ca-bg-halftone`: overlay static PNG (`public/images/bg-halftone.png`) bermasker horizontal pada sisi luar kiri-kanan.
+5. `.ca-bg-flank` & `.ca-bg-rail`: ornamen vektor orbital cetak, kurva kontur, mistar registrasi, dan swatch palet warna Cindy Advertising di sudut atas dan margin luar layar lebar (`>= 1240px`).
+6. `.ca-bg-vignette` & `.bg-reg-marks`: spotlight terang di tengah kanvas dengan vignette gelap lembut ke tepi luar serta tanda potong registrasi di keempat sudut.
 
 Di luar kanvas utama:
 - **Favicon 2D/3D Minimalis:** Menggunakan aset terpadu `public/favicon-32x32.png`, `public/favicon-16x16.png`, `public/apple-touch-icon.png`, `public/favicon.ico`, dan vektor `public/favicon.svg` di seluruh halaman publik serta panel Filament admin (`->favicon()`).

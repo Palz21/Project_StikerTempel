@@ -19,7 +19,7 @@ class CashFlowResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-banknotes';
 
-    protected static ?string $navigationLabel = 'Arus Kas & Keuangan';
+    protected static ?string $navigationLabel = 'Arus Kas';
 
     protected static ?string $modelLabel = 'Transaksi Kas';
 
@@ -32,7 +32,7 @@ class CashFlowResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Pencatatan Transaksi Kas Manual')
-                    ->description('Catat pengeluaran operasional workshop (tinta, film DTF, screen, listrik, bahan, dll.). Pemasukan dari pembayaran pesanan tercatat otomatis.')
+                    ->description('Catat pengeluaran operasional toko (tinta, film DTF, screen, listrik, bahan, dll.). Pemasukan dari pembayaran pesanan tercatat otomatis.')
                     ->columns(['default' => 1, 'sm' => 2])
                     ->schema([
                         Forms\Components\Select::make('type')

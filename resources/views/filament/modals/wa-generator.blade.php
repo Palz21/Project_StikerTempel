@@ -18,9 +18,12 @@
                 type="button"
                 size="xs"
                 color="gray"
-                icon="heroicon-o-clipboard-document"
                 x-on:click="navigator.clipboard.writeText(trackLink); copiedLink = true; setTimeout(() => copiedLink = false, 2000)"
             >
+                <span class="ca-morph-icon" :class="{ 'is-active': copiedLink }" style="margin-right:4px;" aria-hidden="true">
+                    <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                    <svg class="ca-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
                 <span x-text="copiedLink ? 'Link tersalin' : 'Salin link'"></span>
             </x-filament::button>
         </div>
@@ -37,9 +40,12 @@
         <x-filament::button
             type="button"
             color="gray"
-            icon="heroicon-o-clipboard-document-check"
             x-on:click="navigator.clipboard.writeText(waText); copiedText = true; setTimeout(() => copiedText = false, 2000)"
         >
+            <span class="ca-morph-icon" :class="{ 'is-active': copiedText }" style="margin-right:4px;" aria-hidden="true">
+                <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                <svg class="ca-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+            </span>
             <span x-text="copiedText ? 'Teks tersalin' : 'Salin teks'"></span>
         </x-filament::button>
 

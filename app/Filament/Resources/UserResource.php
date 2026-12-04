@@ -18,7 +18,7 @@ class UserResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-users';
 
-    protected static ?string $navigationLabel = 'Manajemen Akun';
+    protected static ?string $navigationLabel = 'Akun Staf';
 
     protected static ?string $modelLabel = 'Akun Pengguna';
 

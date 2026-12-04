@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Enums\OrderStatus;
+use App\Filament\Resources\OrderResource;
 use App\Models\Order;
 use App\Models\RawMaterial;
 use App\Models\User;
@@ -34,6 +35,17 @@ class Dashboard extends BaseDashboard
 
         $summary = $analytics->summary($monthStart, $monthEnd);
         $monthlyTrend = $isOwner ? $analytics->monthlyTrend(6) : null;
+        $monthlyHistory = $isOwner ? $analytics->monthlyHistoryDetails(6) : null;
+        if ($monthlyHistory !== null) {
+            foreach ($monthlyHistory as &$monthEntry) {
+                foreach ($monthEntry['orders'] as &$ord) {
+                    $ord['edit_url'] = OrderResource::getUrl('edit', ['record' => $ord['id']]);
+                }
+            }
+            unset($monthEntry, $ord);
+        }
+        $cashSnapshots = $isOwner ? $analytics->cashPeriodSnapshots() : null;
+        $orderSnapshots = $analytics->orderActivitySnapshots();
         $serviceProportion = $analytics->serviceProportion();
 
         $activeOrdersCount = Order::query()
@@ -61,9 +73,36 @@ class Dashboard extends BaseDashboard
         ];
 
         $maxTrendValue = 1;
+        $chartMaxScale = 300000;
+        $periodTotals = [
+            'income' => 0,
+            'expense' => 0,
+            'net_profit' => 0,
+        ];
+
         if ($monthlyTrend !== null) {
             $allVals = array_merge($monthlyTrend['income'], $monthlyTrend['expense'], [1]);
             $maxTrendValue = max($allVals);
+            $periodTotals = [
+                'income' => array_sum($monthlyTrend['income']),
+                'expense' => array_sum($monthlyTrend['expense']),
+                'net_profit' => array_sum($monthlyTrend['net_profit']),
+            ];
+
+            if ($maxTrendValue > 0) {
+                $step = match (true) {
+                    $maxTrendValue >= 30_000_000 => 10_000_000,
+                    $maxTrendValue >= 15_000_000 => 5_000_000,
+                    $maxTrendValue >= 3_000_000 => 1_000_000,
+                    $maxTrendValue >= 1_500_000 => 500_000,
+                    $maxTrendValue >= 300_000 => 100_000,
+                    default => 50_000,
+                };
+                $chartMaxScale = (int) (ceil($maxTrendValue / $step) * $step);
+                if ($chartMaxScale % 3 !== 0) {
+                    $chartMaxScale += (3 - ($chartMaxScale % 3)) * $step;
+                }
+            }
         }
 
         $totalServiceRevenue = max(1, array_sum(array_column($serviceProportion, 'total_revenue')));
@@ -76,7 +115,12 @@ class Dashboard extends BaseDashboard
             'summary' => $summary,
             'activeOrdersCount' => $activeOrdersCount,
             'monthlyTrend' => $monthlyTrend,
+            'monthlyHistory' => $monthlyHistory,
+            'cashSnapshots' => $cashSnapshots,
+            'orderSnapshots' => $orderSnapshots,
             'maxTrendValue' => $maxTrendValue,
+            'chartMaxScale' => max(1, $chartMaxScale),
+            'periodTotals' => $periodTotals,
             'serviceProportion' => $serviceProportion,
             'totalServiceRevenue' => $totalServiceRevenue,
             'lowStockMaterials' => $lowStockMaterials,

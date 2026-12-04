@@ -1,13 +1,13 @@
 <?php
 
 use App\Http\Controllers\FileController;
+use App\Livewire\Public\LandingPage;
 use App\Livewire\Public\OrderTracker;
 use App\Livewire\Public\PublicOrderForm;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect('/admin');
-});
+// Centralized landing page (Entry point for clients, lookup, and admin access)
+Route::get('/', LandingPage::class)->name('public.home');
 
 // Secure local file serving & upload endpoint (Anggota 1 - Fauzan)
 Route::post('/files/upload', [FileController::class, 'store'])->name('files.upload');

@@ -128,7 +128,10 @@
         background-image: url('/images/bg-grain.png');
         background-size: 180px 180px;
         background-repeat: repeat;
-        opacity: 0.88;
+        opacity: 0.24;
+    }
+    .dark .ca-bg-admin .ca-bg-grain {
+        opacity: 0.16;
     }
     .ca-bg-halftone {
         position: absolute;
@@ -136,15 +139,16 @@
         background-image: url('/images/bg-halftone.png');
         background-size: 44px 44px;
         background-repeat: repeat;
-        opacity: 0.92;
-        mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 18%, rgba(0, 0, 0, 0.04) 50%, rgba(0, 0, 0, 0.35) 82%, rgba(0, 0, 0, 0.95) 100%);
-        -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 18%, rgba(0, 0, 0, 0.04) 50%, rgba(0, 0, 0, 0.35) 82%, rgba(0, 0, 0, 0.95) 100%);
+        opacity: 0.42;
+        mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.22) 10%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0.85) 100%);
+        -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.22) 10%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0.85) 100%);
     }
 
     /* Corner & Side Flank Vector Atelier Ornaments */
     .ca-bg-flank {
         position: absolute;
         pointer-events: none;
+        opacity: 0.62;
     }
     .ca-bg-flank-tl {
         top: -20px;
@@ -259,8 +263,8 @@
         position: absolute;
         inset: 0;
         background:
-            radial-gradient(ellipse 64% 64% at 50% 44%, rgba(255, 255, 255, 0.56) 22%, rgba(186, 230, 253, 0.16) 62%, rgba(15, 23, 42, 0.30) 100%),
-            linear-gradient(90deg, rgba(15, 23, 42, 0.16) 0%, transparent 16%, transparent 84%, rgba(15, 23, 42, 0.16) 100%);
+            radial-gradient(ellipse 68% 66% at 50% 42%, rgba(255, 255, 255, 0.72) 28%, rgba(224, 242, 254, 0.22) 64%, rgba(15, 23, 42, 0.14) 100%),
+            linear-gradient(90deg, rgba(15, 23, 42, 0.10) 0%, transparent 14%, transparent 86%, rgba(15, 23, 42, 0.10) 100%);
     }
     .dark .ca-bg-admin .ca-bg-vignette {
         background:

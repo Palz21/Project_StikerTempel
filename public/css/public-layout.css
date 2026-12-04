@@ -8,8 +8,8 @@
     --hairline: rgba(15, 23, 42, 0.16);
     --border-control: rgba(15, 23, 42, 0.24);
     --text: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
+    --text-secondary: #334155;
+    --text-muted: #475569;
     --accent: #0284c7;
     --accent-hover: #0369a1;
     --accent-ink: #0369a1;
@@ -740,10 +740,14 @@ a { color: inherit; text-decoration: none; }
     max-width: 1760px;
     margin: 0 auto;
     text-align: center;
-    font-size: 12.5px;
-    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     padding: 24px clamp(12px, 2.5vw, 40px) 84px;
-    border-top: 1px solid var(--hairline);
+    border-top: 1.5px solid var(--hairline);
 }
 @media (min-width: 641px) {
     .footer { padding-bottom: 40px; }

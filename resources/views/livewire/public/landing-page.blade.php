@@ -142,7 +142,7 @@
             {{-- Center Tall Preview Card --}}
             <div class="ca-glass-light ca-reveal ca-delay-2" style="display:flex; flex-direction:column; justify-content:space-between;">
                 <div>
-                    <div style="font-size:11.5px; color:#64748b; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Jaminan Kesesuaian Desain</div>
+                    <div style="font-size:11.5px; font-weight:600; color:#334155; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Jaminan Kesesuaian Desain</div>
                     <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:10px;">Setujui Mockup Sebelum Masuk Mesin Cetak</div>
                 </div>
                 <img
@@ -169,7 +169,7 @@
 
                 <form wire:submit="trackOrder" style="display:flex; flex-direction:column; gap:10px;">
                     <div>
-                        <label for="lookup-code" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:4px;">Kode Pesanan / Link Nota</label>
+                        <label for="lookup-code" style="display:block; font-size:12px; font-weight:500; color:#f1f5f9; margin-bottom:4px;">Kode Pesanan / Link Nota</label>
                         <input
                             id="lookup-code"
                             type="text"
@@ -182,7 +182,7 @@
                     </div>
 
                     <div>
-                        <label for="lookup-last4" style="display:block; font-size:12px; color:#cbd5e1; margin-bottom:4px;">4 Digit Terakhir No. WhatsApp</label>
+                        <label for="lookup-last4" style="display:block; font-size:12px; font-weight:500; color:#f1f5f9; margin-bottom:4px;">4 Digit Terakhir No. WhatsApp</label>
                         <input
                             id="lookup-last4"
                             type="text"
@@ -193,7 +193,7 @@
                             placeholder="Contoh: 7890"
                             autocomplete="off"
                         >
-                        <span style="display:block; margin-top:4px; font-size:11px; color:#94a3b8;">Wajib saat memakai kode pesanan; boleh kosong jika langsung menempel tautan nota.</span>
+                        <span style="display:block; margin-top:4px; font-size:11.5px; color:#e2e8f0; line-height:1.45;">Wajib saat memakai kode pesanan; boleh kosong jika langsung menempel tautan nota.</span>
                         @error('phone_last4') <span style="display:block; margin-top:4px; font-size:11.5px; color:#fca5a5;">{{ $message }}</span> @enderror
                     </div>
 

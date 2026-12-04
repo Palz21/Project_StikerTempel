@@ -119,11 +119,12 @@
             align-items: center;
             gap: 5px;
             font-size: 11px;
-            color: #475569;
+            font-weight: 500;
+            color: #334155;
             white-space: nowrap;
         }
         .dark .ca-weather-admin .ca-weather-meta {
-            color: #cbd5e1;
+            color: #e2e8f0;
         }
     </style>
 

@@ -97,7 +97,7 @@
         <div style="margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;">
             <span style="white-space: nowrap;">Buka Senin–Sabtu, 08.00–17.00 WIB</span>
             <span style="opacity: 0.45;" aria-hidden="true">|</span>
-            <a href="{{ url('/admin') }}" style="color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">Portal Staf / Admin</a>
+            <a href="{{ url('/admin') }}" style="color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">Portal Staf / Admin</a>
         </div>
     </footer>
 

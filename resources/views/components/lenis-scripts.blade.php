@@ -1,16 +1,4 @@
 <style>
-    @view-transition { navigation: auto; }
-    ::view-transition-old(root) { animation: caVtFadeOut 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-    ::view-transition-new(root) { animation: caVtFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-    @keyframes caVtFadeOut {
-        from { opacity: 1; }
-        to   { opacity: 0.35; }
-    }
-    @keyframes caVtFadeIn {
-        from { opacity: 0.35; transform: translateY(6px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
     .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -33,19 +21,16 @@
     .ca-page-leaving {
         opacity: 0.45 !important;
         transform: translateY(6px) !important;
-        filter: blur(1.5px) !important;
-        transition: opacity 150ms ease-out, transform 150ms ease-out, filter 150ms ease-out !important;
+        transition: opacity 150ms ease-out, transform 150ms ease-out !important;
     }
     @keyframes caPageEnter {
         0% {
             opacity: 0.15;
             transform: translateY(10px);
-            filter: blur(1.5px);
         }
         100% {
             opacity: 1;
             transform: translateY(0);
-            filter: blur(0);
         }
     }
     .ca-page-entering {
@@ -93,7 +78,6 @@
     @media (prefers-reduced-motion: reduce) {
         .ca-page-leaving {
             transform: none !important;
-            filter: none !important;
         }
         @keyframes caPageEnter {
             0%   { opacity: 0.5; }

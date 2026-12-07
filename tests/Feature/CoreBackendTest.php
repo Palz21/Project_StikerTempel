@@ -28,9 +28,13 @@ class CoreBackendTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_root_route_redirects_to_admin_panel(): void
+    public function test_root_route_renders_centralized_landing_page(): void
     {
-        $this->get('/')->assertRedirect('/admin');
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Cindy Advertising')
+            ->assertSee('/order')
+            ->assertSee('/admin');
     }
 
     public function test_baseline_seeder_is_idempotent(): void

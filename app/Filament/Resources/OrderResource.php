@@ -30,7 +30,7 @@ class OrderResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
 
-    protected static ?string $navigationLabel = 'Manajemen Pesanan';
+    protected static ?string $navigationLabel = 'Pesanan';
 
     protected static ?string $modelLabel = 'Pesanan';
 
@@ -107,7 +107,7 @@ class OrderResource extends Resource
                             ->label('Tahap Awal Pesanan')
                             ->options([
                                 OrderStatus::WAITING_ACC_PAYMENT->value => 'Menunggu ACC & Bayar (Default)',
-                                OrderStatus::PRODUCTION_QUEUE->value => 'Langsung Antre Produksi (Desain Sudah ACC — Otomatis Potong Stok)',
+                                OrderStatus::PRODUCTION_QUEUE->value => 'Langsung Antre Produksi (Desain Sudah ACC – Otomatis Potong Stok)',
                             ])
                             ->default(OrderStatus::WAITING_ACC_PAYMENT->value)
                             ->required()
@@ -185,7 +185,7 @@ class OrderResource extends Resource
                         Forms\Components\Placeholder::make('workflow_status_info')
                             ->label('Tahap Pengerjaan')
                             ->content(fn (?Order $record): string => $record
-                                ? $record->status->label().($record->stock_deducted ? ' • Stok Terpotong' : '')
+                                ? $record->status->label().($record->stock_deducted ? ' | Stok Terpotong' : '')
                                 : '-'),
 
                         Forms\Components\Placeholder::make('design_status_info')
@@ -197,7 +197,7 @@ class OrderResource extends Resource
                         Forms\Components\Placeholder::make('payment_summary_info')
                             ->label('Status Pembayaran')
                             ->content(fn (?Order $record): string => $record
-                                ? 'Total Rp'.number_format($record->total_price, 0, ',', '.').' • '.$record->payment_status_label
+                                ? 'Total Rp'.number_format($record->total_price, 0, ',', '.').' | '.$record->payment_status_label
                                 : '-'),
                     ]),
             ]);
@@ -330,8 +330,8 @@ class OrderResource extends Resource
             ->visible(fn (Order $record): bool => $record->status !== OrderStatus::CANCELLED
                 && $record->total_price > 0
                 && ! $record->is_fully_paid)
-            ->modalHeading(fn (Order $record): string => "Catat Pembayaran — {$record->order_code}")
-            ->modalDescription(fn (Order $record): string => "Pelanggan: {$record->customer_name} • Sisa Tagihan: Rp"
+            ->modalHeading(fn (Order $record): string => "Catat Pembayaran – {$record->order_code}")
+            ->modalDescription(fn (Order $record): string => "Pelanggan: {$record->customer_name} | Sisa Tagihan: Rp"
                 .number_format($record->remaining_balance, 0, ',', '.'))
             ->modalSubmitActionLabel('Simpan Pembayaran')
             ->form([
@@ -360,7 +360,7 @@ class OrderResource extends Resource
                     ->native(false),
 
                 Forms\Components\FileUpload::make('proof_file')
-                    ->label('Bukti Pembayaran (Opsional — JPG/PNG/WEBP maks 2 MB)')
+                    ->label('Bukti Pembayaran (Opsional – JPG/PNG/WEBP maks 2 MB)')
                     ->disk('local_uploads')
                     ->visibility('private')
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
@@ -407,11 +407,11 @@ class OrderResource extends Resource
                 OrderStatus::COMPLETED,
                 OrderStatus::CANCELLED,
             ], true))
-            ->modalHeading(fn (Order $record): string => "Perbarui Status — {$record->order_code}")
+            ->modalHeading(fn (Order $record): string => "Perbarui Status – {$record->order_code}")
             ->modalDescription(function (Order $record): string {
                 $desc = "Status saat ini: {$record->status->label()}";
                 if ($record->remaining_balance > 0) {
-                    $desc .= ' • Sisa Tagihan: Rp'.number_format($record->remaining_balance, 0, ',', '.');
+                    $desc .= ' | Sisa Tagihan: Rp'.number_format($record->remaining_balance, 0, ',', '.');
                 }
 
                 return $desc;
@@ -420,59 +420,9 @@ class OrderResource extends Resource
                 'target_status' => (OrderUiHelper::nextSuggestedStatus($record->status) ?? $record->status)->value,
                 'tracking_number' => $record->tracking_number,
             ])
-            ->form([
-                Forms\Components\Select::make('target_status')
-                    ->label('Pindahkan ke Tahap')
-                    ->options([
-                        OrderStatus::WAITING_ACC_PAYMENT->value => OrderStatus::WAITING_ACC_PAYMENT->label(),
-                        OrderStatus::PRODUCTION_QUEUE->value => OrderStatus::PRODUCTION_QUEUE->label().' (Potong Stok Otomatis 1x)',
-                        OrderStatus::IN_PROGRESS->value => OrderStatus::IN_PROGRESS->label(),
-                        OrderStatus::READY_FOR_PICKUP->value => OrderStatus::READY_FOR_PICKUP->label(),
-                        OrderStatus::COMPLETED->value => OrderStatus::COMPLETED->label(),
-                    ])
-                    ->required()
-                    ->native(false)
-                    ->live(),
-
-                Forms\Components\TextInput::make('tracking_number')
-                    ->label('Nomor Resi Ekspedisi (Opsional)')
-                    ->maxLength(100)
-                    ->visible(fn (Forms\Get $get, ?Order $record): bool => $record?->pickup_method === PickupMethod::EXPEDITION
-                        || (string) $get('target_status') === OrderStatus::READY_FOR_PICKUP->value),
-            ])
+            ->form(OrderUiHelper::statusTransitionFormSchema())
             ->action(function (Order $record, array $data, OrderService $orderService): void {
-                try {
-                    if ($record->status === OrderStatus::PENDING_REVIEW && $record->total_price <= 0) {
-                        Notification::make()
-                            ->warning()
-                            ->title('Harga pesanan masih Rp0')
-                            ->body('Buka "Kelola Detail & Item" untuk mengisi harga satuan item terlebih dahulu sebelum mengonfirmasi pesanan.')
-                            ->send();
-
-                        return;
-                    }
-
-                    if (array_key_exists('tracking_number', $data) && filled($data['tracking_number'])) {
-                        $record->update(['tracking_number' => $data['tracking_number']]);
-                    }
-
-                    $target = OrderStatus::from((string) $data['target_status']);
-                    $updated = $orderService->transitionStatus($record, $target);
-
-                    Notification::make()
-                        ->success()
-                        ->title("Status naik ke {$updated->status->label()}")
-                        ->body($updated->remaining_balance > 0 && $target === OrderStatus::READY_FOR_PICKUP
-                            ? 'Perhatian: Pesanan masih memiliki sisa tagihan Rp'.number_format($updated->remaining_balance, 0, ',', '.').'.'
-                            : null)
-                        ->send();
-                } catch (DomainException $e) {
-                    Notification::make()
-                        ->danger()
-                        ->title('Gagal mengubah status')
-                        ->body($e->getMessage())
-                        ->send();
-                }
+                OrderUiHelper::executeStatusTransition($record, $data, $orderService);
             });
     }
 
@@ -482,7 +432,7 @@ class OrderResource extends Resource
             ->label('Generator Teks WhatsApp')
             ->icon('heroicon-o-chat-bubble-left-ellipsis')
             ->color('success')
-            ->modalHeading(fn (Order $record): string => "Pesan WhatsApp — {$record->order_code}")
+            ->modalHeading(fn (Order $record): string => "Pesan WhatsApp – {$record->order_code}")
             ->modalDescription('Salin teks pesan atau klik "Buka WhatsApp" untuk mengirim langsung ke nomor pelanggan.')
             ->modalContent(fn (Order $record) => view(
                 'filament.modals.wa-generator',

@@ -21,9 +21,9 @@ class ManageShopSettings extends Page implements HasForms
 
     protected static ?string $navigationIcon = 'heroicon-o-cog-6-tooth';
 
-    protected static ?string $navigationLabel = 'Pengaturan Workshop';
+    protected static ?string $navigationLabel = 'Pengaturan Toko';
 
-    protected static ?string $title = 'Pengaturan Workshop Cindy Advertising';
+    protected static ?string $title = 'Pengaturan Toko Cindy Advertising';
 
     protected static ?int $navigationSort = 4;
 
@@ -58,12 +58,12 @@ class ManageShopSettings extends Page implements HasForms
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Profil & Kontak Workshop')
+                Forms\Components\Section::make('Profil & Kontak Toko')
                     ->description('Informasi ini ditampilkan pada halaman pelacakan pelanggan (/track/{uuid}) dan template pesan WhatsApp.')
                     ->columns(['default' => 1, 'sm' => 2])
                     ->schema([
                         Forms\Components\TextInput::make('shop_name')
-                            ->label('Nama Usaha / Workshop')
+                            ->label('Nama Usaha / Toko')
                             ->required()
                             ->maxLength(120),
 
@@ -76,7 +76,7 @@ class ManageShopSettings extends Page implements HasForms
                             ->helperText('Otomatis dinormalisasi ke awalan 628... saat disimpan.'),
 
                         Forms\Components\Textarea::make('address')
-                            ->label('Alamat Lengkap Workshop')
+                            ->label('Alamat Lengkap Toko')
                             ->rows(2)
                             ->required()
                             ->maxLength(500)
@@ -88,7 +88,7 @@ class ManageShopSettings extends Page implements HasForms
                             ->url()
                             ->maxLength(500)
                             ->columnSpanFull()
-                            ->helperText('Ditampilkan kepada pelanggan yang memilih metode Ambil Sendiri di Workshop.'),
+                            ->helperText('Ditampilkan kepada pelanggan yang memilih metode Ambil Sendiri di Toko.'),
 
                         Forms\Components\Textarea::make('bank_info')
                             ->label('Informasi Rekening Pembayaran')
@@ -131,7 +131,7 @@ class ManageShopSettings extends Page implements HasForms
         Notification::make()
             ->success()
             ->title('Pengaturan berhasil disimpan')
-            ->body('Profil workshop dan info rekening Cindy Advertising telah diperbarui.')
+            ->body('Profil toko dan info rekening Cindy Advertising telah diperbarui.')
             ->send();
     }
 

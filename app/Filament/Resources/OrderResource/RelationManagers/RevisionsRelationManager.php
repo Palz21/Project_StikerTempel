@@ -65,7 +65,7 @@ class RevisionsRelationManager extends RelationManager
                     ->modalDescription('Setelah diunggah, status desain otomatis menjadi "Menunggu ACC Pelanggan" di halaman /track/{uuid}.')
                     ->form([
                         Forms\Components\FileUpload::make('mockup_file')
-                            ->label('Gambar Mockup (JPG, PNG, WEBP — maks 2 MB)')
+                            ->label('Gambar Mockup (JPG, PNG, WEBP – maks 2 MB)')
                             ->disk('local_uploads')
                             ->visibility('private')
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

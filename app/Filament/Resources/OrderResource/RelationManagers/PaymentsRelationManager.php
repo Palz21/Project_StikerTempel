@@ -95,7 +95,7 @@ class PaymentsRelationManager extends RelationManager
                             ->native(false),
 
                         Forms\Components\FileUpload::make('proof_file')
-                            ->label('Unggah Bukti Transfer (Opsional — JPG/PNG/WEBP maks 2 MB)')
+                            ->label('Unggah Bukti Transfer (Opsional – JPG/PNG/WEBP maks 2 MB)')
                             ->disk('local_uploads')
                             ->visibility('private')
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])

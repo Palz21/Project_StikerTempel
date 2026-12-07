@@ -39,18 +39,43 @@
             <div>
                 <div class="page-meta" style="margin-bottom:4px;">
                     <span>Nota pelacakan</span>
-                    <span>·</span>
+                    <span style="opacity:0.45;" aria-hidden="true">|</span>
                     <span class="mono">{{ $order->created_at?->format('d M Y, H:i') }}</span>
                 </div>
                 <h1 class="page-title mono" style="font-size:26px;">{{ $order->order_code }}</h1>
                 <p class="card-sub" style="margin-top:4px;">
                     Pemesan: <strong style="font-weight:500; color:var(--text);">{{ $order->customer_name }}</strong>
                 </p>
+                <div
+                    x-data="{ copiedLink: false }"
+                    class="hero-band-actions"
+                >
+                    <a href="{{ route('public.home') }}" wire:navigate class="btn btn-outline btn-sm">
+                        &larr; Beranda
+                    </a>
+                    <a href="{{ route('public.order') }}" wire:navigate class="btn btn-outline btn-sm">
+                        Buat Pesanan Baru
+                    </a>
+                    <button
+                        type="button"
+                        class="btn btn-outline btn-sm"
+                        x-on:click="navigator.clipboard?.writeText(window.location.href); copiedLink = true; setTimeout(() => copiedLink = false, 2000)"
+                    >
+                        <span class="ca-morph-icon" :class="{ 'is-active': copiedLink }" aria-hidden="true">
+                            <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                            <svg class="ca-icon-active" style="color: var(--positive-ink);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                        </span>
+                        <span x-text="copiedLink ? 'Tautan Tersalin' : 'Salin Tautan Nota'"></span>
+                    </button>
+                </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <span class="tag {{ $statusTagClass }}">{{ $order->status->label() }}</span>
-                <span class="tag {{ $paymentTagClass }}">{{ $order->payment_status_label }}</span>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <span class="tag {{ $statusTagClass }}">{{ $order->status->label() }}</span>
+                    <span class="tag {{ $paymentTagClass }}">{{ $order->payment_status_label }}</span>
+                </div>
+                <x-weather-widget variant="public" />
             </div>
         </div>
 
@@ -88,6 +113,24 @@
                     </div>
                 @endforeach
             </div>
+
+            @php
+                $stageGuideText = match ($order->status) {
+                    OrderStatus::PENDING_REVIEW => 'Pesanan masuk. Tim toko sedang memeriksa detail item untuk menyiapkan total biaya dan mockup.',
+                    OrderStatus::WAITING_ACC_PAYMENT => 'Silakan periksa lembar mockup di bawah, klik Setujui desain (ACC) bila sudah pas, lalu lakukan pembayaran DP.',
+                    OrderStatus::PRODUCTION_QUEUE => 'Desain disetujui. Pesanan Anda sudah masuk antrean mesin cetak.',
+                    OrderStatus::IN_PROGRESS => 'Pesanan Anda sedang diproses di lini produksi toko kami.',
+                    OrderStatus::READY_FOR_PICKUP => 'Pesanan telah selesai diproduksi dan siap diambil di toko atau segera dikirim.',
+                    OrderStatus::COMPLETED => 'Pesanan telah selesai diterima. Terima kasih telah mempercayakan cetak brand Anda bersama kami.',
+                    default => '',
+                };
+            @endphp
+            @if ($stageGuideText !== '')
+                <div class="stage-guide">
+                    <span class="tag tag-info mono">Tahap {{ $currentStageNum }}/6</span>
+                    <span>{{ $stageGuideText }}</span>
+                </div>
+            @endif
         @endif
     </section>
 
@@ -118,7 +161,7 @@
                             </a>
                         </div>
                         <div class="proof-meta">
-                            <span class="mono">Proof {{ $order->order_code }} · Versi v{{ $order->revisions->first()?->version ?? 1 }}</span>
+                            <span class="mono">Proof {{ $order->order_code }} &ndash; Versi v{{ $order->revisions->first()?->version ?? 1 }}</span>
                             <a href="{{ $mockupUrl }}" target="_blank" rel="noopener" style="color:var(--accent-ink); font-weight:500;">
                                 Buka ukuran penuh
                             </a>
@@ -148,12 +191,16 @@
                                     class="btn btn-outline"
                                     wire:click="$toggle('showRevisionBox')"
                                 >
-                                    Ajukan revisi
+                                    <span class="ca-morph-icon {{ $showRevisionBox ? 'is-active' : '' }}" aria-hidden="true">
+                                        <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                                        <svg class="ca-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                                    </span>
+                                    <span>{{ $showRevisionBox ? 'Tutup form revisi' : 'Ajukan revisi' }}</span>
                                 </button>
                             </div>
 
                             @if ($showRevisionBox)
-                                <form wire:submit="submitRevisionRequest" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+                                <form wire:submit="submitRevisionRequest" class="ca-spring-sheet" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
                                     <div class="field">
                                         <label class="label" for="clientNote">Catatan bagian yang perlu direvisi <span class="req">*</span></label>
                                         <textarea
@@ -212,7 +259,7 @@
                 @endif
             </section>
 
-            <section class="card" style="margin-bottom:0;">
+            <section class="card ca-sweep-card" style="margin-bottom:0;">
                 <div class="card-header">
                     <h2 class="card-title">Rincian item pesanan</h2>
                 </div>
@@ -222,10 +269,10 @@
                             <div>
                                 <div style="font-weight:500; color:var(--text);">{{ $item->item_name }}</div>
                                 <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">
-                                    {{ $item->category->label() }} · {{ OrderUiHelper::formatSpecs($item->category, $item->specs) }}
+                                    {{ $item->category->label() }} &ndash; {{ OrderUiHelper::formatSpecs($item->category, $item->specs) }}
                                 </div>
                             </div>
-                            <div style="text-align:right;">
+                            <div class="item-price-col">
                                 <div class="mono" style="font-size:13px; color:var(--text-secondary);">{{ number_format($item->qty, 0, ',', '.') }} pcs</div>
                                 @if ($item->subtotal > 0)
                                     <div class="mono" style="font-size:15px; font-weight:500; color:var(--text); margin-top:2px;">
@@ -243,7 +290,7 @@
 
         {{-- Right Sticky Rail: Payment Ledger & Pickup / WA --}}
         <aside class="sticky-rail">
-            <section class="card">
+            <section class="card ca-sweep-card">
                 <div class="card-header" style="margin-bottom:8px;">
                     <h2 class="card-title">Ringkasan tagihan</h2>
                     @if ($order->total_price > 0)
@@ -277,8 +324,26 @@
                 </div>
 
                 @if ($order->remaining_balance > 0 && $order->status !== OrderStatus::CANCELLED)
-                    <div class="subpanel" style="margin-bottom:16px;">
-                        <div class="label" style="margin-bottom:4px;">Rekening {{ $shop->shop_name }}</div>
+                    <div
+                        x-data="{ copiedBank: false, bankText: @js($shop->bank_info) }"
+                        class="subpanel"
+                        style="margin-bottom:16px;"
+                    >
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                            <div class="label">Rekening {{ $shop->shop_name }}</div>
+                            <button
+                                type="button"
+                                class="btn btn-outline btn-sm"
+                                style="min-height:26px; padding:0 10px; font-size:11.5px;"
+                                x-on:click="navigator.clipboard?.writeText(bankText); copiedBank = true; setTimeout(() => copiedBank = false, 2000)"
+                            >
+                                <span class="ca-morph-icon" :class="{ 'is-active': copiedBank }" aria-hidden="true">
+                                    <svg class="ca-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                                    <svg class="ca-icon-active" style="color: var(--positive-ink);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                                </span>
+                                <span x-text="copiedBank ? 'Tersalin' : 'Salin info'"></span>
+                            </button>
+                        </div>
                         <div style="white-space:pre-line; font-size:13px; color:var(--text);">{{ $shop->bank_info }}</div>
                     </div>
                 @endif
@@ -299,12 +364,13 @@
                 @endif
             </section>
 
-            <section class="card" style="margin-bottom:0;">
+            <section class="card ca-sweep-card" style="margin-bottom:0;">
                 <h2 class="card-title" style="margin-bottom:12px;">Pengambilan & bantuan</h2>
                 <div style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">
                     <div>Metode: <strong style="font-weight:500; color:var(--text);">{{ $order->pickup_method->label() }}</strong></div>
                     @if ($order->pickup_method === PickupMethod::SELF_PICKUP)
-                        <div style="margin-top:4px;">Workshop: {{ $shop->address }}</div>
+                        <div style="margin-top:4px;">Toko: {{ $shop->address }}</div>
+                        <div style="margin-top:4px; color:var(--text-muted);" class="mono">Buka Senin–Sabtu, 08.00–17.00 WIB</div>
                         @if ($shop->maps_url)
                             <div style="margin-top:10px;">
                                 <a href="{{ $shop->maps_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">

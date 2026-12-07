@@ -114,6 +114,6 @@ class OrderTracker extends Component
             'canReviewDesign' => $canReviewDesign,
             'mockupUrl' => OrderUiHelper::resolveFileUrl($this->order->current_mockup_url),
             'chatAdminUrl' => $chatAdminUrl,
-        ])->title("Pelacakan {$this->order->order_code} — {$shop->shop_name}");
+        ])->title("Pelacakan {$this->order->order_code} – {$shop->shop_name}");
     }
 }

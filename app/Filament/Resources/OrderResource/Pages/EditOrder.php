@@ -34,49 +34,16 @@ class EditOrder extends EditRecord
 
                     return [
                         'target_status' => (OrderUiHelper::nextSuggestedStatus($record->status) ?? $record->status)->value,
+                        'tracking_number' => $record->tracking_number,
                     ];
                 })
-                ->form([
-                    Forms\Components\Select::make('target_status')
-                        ->label('Pindahkan ke Tahap')
-                        ->options([
-                            OrderStatus::WAITING_ACC_PAYMENT->value => OrderStatus::WAITING_ACC_PAYMENT->label(),
-                            OrderStatus::PRODUCTION_QUEUE->value => OrderStatus::PRODUCTION_QUEUE->label().' (Potong Stok Otomatis 1x)',
-                            OrderStatus::IN_PROGRESS->value => OrderStatus::IN_PROGRESS->label(),
-                            OrderStatus::READY_FOR_PICKUP->value => OrderStatus::READY_FOR_PICKUP->label(),
-                            OrderStatus::COMPLETED->value => OrderStatus::COMPLETED->label(),
-                        ])
-                        ->required()
-                        ->native(false),
-                ])
+                ->form(OrderUiHelper::statusTransitionFormSchema())
                 ->action(function (array $data, OrderService $orderService): void {
                     /** @var Order $record */
                     $record = $this->getRecord();
 
-                    if ($record->status === OrderStatus::PENDING_REVIEW && $record->fresh()->total_price <= 0) {
-                        Notification::make()
-                            ->warning()
-                            ->title('Harga pesanan masih Rp0')
-                            ->body('Silakan isi harga satuan pada tab "Item Layanan" di bawah sebelum mengonfirmasi pesanan.')
-                            ->send();
-
-                        return;
-                    }
-
-                    try {
-                        $updated = $orderService->transitionStatus($record, OrderStatus::from((string) $data['target_status']));
-                        $this->refreshFormData(['status', 'stock_deducted']);
-
-                        Notification::make()
-                            ->success()
-                            ->title("Status pesanan kini: {$updated->status->label()}")
-                            ->send();
-                    } catch (DomainException $e) {
-                        Notification::make()
-                            ->danger()
-                            ->title('Gagal memperbarui status')
-                            ->body($e->getMessage())
-                            ->send();
+                    if (OrderUiHelper::executeStatusTransition($record, $data, $orderService) !== null) {
+                        $this->refreshFormData(['status', 'stock_deducted', 'tracking_number']);
                     }
                 }),
 
@@ -84,7 +51,7 @@ class EditOrder extends EditRecord
                 ->label('Generator WA')
                 ->icon('heroicon-o-chat-bubble-left-ellipsis')
                 ->color('success')
-                ->modalHeading(fn (): string => "Pesan WhatsApp — {$this->getRecord()->order_code}")
+                ->modalHeading(fn (): string => "Pesan WhatsApp – {$this->getRecord()->order_code}")
                 ->modalDescription('Salin teks pesan atau klik "Buka WhatsApp" untuk mengirim langsung ke nomor pelanggan.')
                 ->modalContent(function () {
                     /** @var Order $record */

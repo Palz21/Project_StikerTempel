@@ -27,12 +27,14 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->spa()
             ->defaultThemeMode(ThemeMode::Light)
             ->brandName('Cindy Advertising')
             ->brandLogo(fn () => view('filament.brand-logo'))
             ->brandLogoHeight('2rem')
-            ->font('DM Sans')
-            ->sidebarWidth('16.5rem')
+            ->favicon(asset('favicon-32x32.png'))
+            ->font('Plus Jakarta Sans')
+            ->topNavigation()
             ->maxContentWidth('full')
             ->colors([
                 'primary' => Color::Sky,
@@ -40,6 +42,8 @@ class AdminPanelProvider extends PanelProvider
                 'info' => Color::Sky,
             ])
             ->renderHook('panels::styles.after', fn () => view('filament.custom-styles'))
+            ->renderHook('panels::body.start', fn () => view('components.studio-backdrop', ['variant' => 'admin']))
+            ->renderHook('panels::body.end', fn () => view('components.lenis-scripts'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

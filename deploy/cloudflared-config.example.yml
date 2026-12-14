@@ -1,0 +1,11 @@
+# Contoh konfigurasi Cloudflare Tunnel (cloudflared)
+# Memetakan subdomain Staging dan Production ke layanan Laravel lokal/VPS dengan HTTPS otomatis
+tunnel: <CLOUDFLARE_TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<CLOUDFLARE_TUNNEL_UUID>.json
+
+ingress:
+  - hostname: staging.cindyadvertising.my.id
+    service: http://127.0.0.1:8001
+  - hostname: app.cindyadvertising.my.id
+    service: http://127.0.0.1:8000
+  - service: http_status:404

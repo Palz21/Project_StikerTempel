@@ -11,9 +11,18 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 class FinanceAnalyticsService
 {
+    public const CACHE_TTL_SECONDS = 600;
+
+    public static function forgetAnalyticsCache(): void
+    {
+        Cache::forget('analytics:monthly_trend:6');
+        Cache::forget('analytics:service_proportion');
+    }
+
     /**
      * Summary KPIs for Dashboard Overview & Finance page.
      *
@@ -67,39 +76,41 @@ class FinanceAnalyticsService
      */
     public function monthlyTrend(int $months = 6): array
     {
-        $labels = [];
-        $incomes = [];
-        $expenses = [];
-        $netProfits = [];
+        return Cache::remember("analytics:monthly_trend:{$months}", self::CACHE_TTL_SECONDS, function () use ($months): array {
+            $labels = [];
+            $incomes = [];
+            $expenses = [];
+            $netProfits = [];
 
-        $startMonth = Carbon::now()->startOfMonth()->subMonths($months - 1);
+            $startMonth = Carbon::now()->startOfMonth()->subMonths($months - 1);
 
-        for ($i = 0; $i < $months; $i++) {
-            $monthStart = $startMonth->copy()->addMonths($i)->startOfMonth();
-            $monthEnd = $monthStart->copy()->endOfMonth();
+            for ($i = 0; $i < $months; $i++) {
+                $monthStart = $startMonth->copy()->addMonths($i)->startOfMonth();
+                $monthEnd = $monthStart->copy()->endOfMonth();
 
-            $income = (int) CashFlow::query()
-                ->where('type', CashFlowType::INCOME)
-                ->whereBetween('date', [$monthStart, $monthEnd])
-                ->sum('amount');
+                $income = (int) CashFlow::query()
+                    ->where('type', CashFlowType::INCOME)
+                    ->whereBetween('date', [$monthStart, $monthEnd])
+                    ->sum('amount');
 
-            $expense = (int) CashFlow::query()
-                ->where('type', CashFlowType::EXPENSE)
-                ->whereBetween('date', [$monthStart, $monthEnd])
-                ->sum('amount');
+                $expense = (int) CashFlow::query()
+                    ->where('type', CashFlowType::EXPENSE)
+                    ->whereBetween('date', [$monthStart, $monthEnd])
+                    ->sum('amount');
 
-            $labels[] = $monthStart->translatedFormat('M Y');
-            $incomes[] = $income;
-            $expenses[] = $expense;
-            $netProfits[] = $income - $expense;
-        }
+                $labels[] = $monthStart->translatedFormat('M Y');
+                $incomes[] = $income;
+                $expenses[] = $expense;
+                $netProfits[] = $income - $expense;
+            }
 
-        return [
-            'labels' => $labels,
-            'income' => $incomes,
-            'expense' => $expenses,
-            'net_profit' => $netProfits,
-        ];
+            return [
+                'labels' => $labels,
+                'income' => $incomes,
+                'expense' => $expenses,
+                'net_profit' => $netProfits,
+            ];
+        });
     }
 
     /**
@@ -109,24 +120,26 @@ class FinanceAnalyticsService
      */
     public function serviceProportion(): array
     {
-        $rows = OrderItem::query()
-            ->whereHas('order', fn ($q) => $q->whereNotIn('status', [OrderStatus::PENDING_REVIEW, OrderStatus::CANCELLED]))
-            ->selectRaw('category, COUNT(*) as item_count, COALESCE(SUM(subtotal), 0) as total_revenue')
-            ->groupBy('category')
-            ->get()
-            ->keyBy(fn ($row) => $row->category instanceof ServiceCategory ? $row->category->value : (string) $row->category);
+        return Cache::remember('analytics:service_proportion', self::CACHE_TTL_SECONDS, function (): array {
+            $rows = OrderItem::query()
+                ->whereHas('order', fn ($q) => $q->whereNotIn('status', [OrderStatus::PENDING_REVIEW, OrderStatus::CANCELLED]))
+                ->selectRaw('category, COUNT(*) as item_count, COALESCE(SUM(subtotal), 0) as total_revenue')
+                ->groupBy('category')
+                ->get()
+                ->keyBy(fn ($row) => $row->category instanceof ServiceCategory ? $row->category->value : (string) $row->category);
 
-        $result = [];
-        foreach (ServiceCategory::cases() as $category) {
-            $row = $rows->get($category->value);
-            $result[$category->value] = [
-                'label' => $category->label(),
-                'item_count' => $row ? (int) $row->item_count : 0,
-                'total_revenue' => $row ? (int) $row->total_revenue : 0,
-            ];
-        }
+            $result = [];
+            foreach (ServiceCategory::cases() as $category) {
+                $row = $rows->get($category->value);
+                $result[$category->value] = [
+                    'label' => $category->label(),
+                    'item_count' => $row ? (int) $row->item_count : 0,
+                    'total_revenue' => $row ? (int) $row->total_revenue : 0,
+                ];
+            }
 
-        return $result;
+            return $result;
+        });
     }
 
     /**

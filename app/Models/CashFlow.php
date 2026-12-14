@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\CashFlowType;
+use App\Services\FinanceAnalyticsService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,6 +29,12 @@ class CashFlow extends Model
             'amount' => 'integer',
             'date' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => FinanceAnalyticsService::forgetAnalyticsCache());
+        static::deleted(fn () => FinanceAnalyticsService::forgetAnalyticsCache());
     }
 
     public function orderPayment(): BelongsTo

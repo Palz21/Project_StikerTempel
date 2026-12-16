@@ -737,8 +737,8 @@ a { color: inherit; text-decoration: none; }
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1760px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     text-align: center;
     font-size: 13px;
     font-weight: 500;

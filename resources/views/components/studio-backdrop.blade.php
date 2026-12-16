@@ -87,14 +87,12 @@
     }
     .ca-bg-mesh {
         position: absolute;
-        inset: -8%;
+        inset: 0;
         background:
-            radial-gradient(50% 44% at 8% 12%, rgba(14, 165, 233, 0.34), transparent 64%),
-            radial-gradient(46% 42% at 92% 10%, rgba(37, 99, 235, 0.28), transparent 64%),
-            radial-gradient(52% 46% at 88% 88%, rgba(2, 132, 199, 0.30), transparent 66%),
-            radial-gradient(48% 44% at 10% 88%, rgba(99, 102, 241, 0.22), transparent 64%);
-        filter: blur(34px);
-        animation: caBgAuraDrift 18s ease-in-out infinite alternate;
+            radial-gradient(50% 44% at 8% 12%, rgba(14, 165, 233, 0.24), transparent 68%),
+            radial-gradient(46% 42% at 92% 10%, rgba(37, 99, 235, 0.20), transparent 68%),
+            radial-gradient(52% 46% at 88% 88%, rgba(2, 132, 199, 0.22), transparent 70%),
+            radial-gradient(48% 44% at 10% 88%, rgba(99, 102, 241, 0.16), transparent 68%);
     }
     .dark .ca-bg-admin .ca-bg-mesh {
         background:

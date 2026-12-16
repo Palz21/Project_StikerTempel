@@ -23,9 +23,8 @@
     width: clamp(340px, 38vw, 580px);
     height: clamp(340px, 38vw, 580px);
     z-index: 1;
-    opacity: 0.42;
+    opacity: 0.38;
     pointer-events: none;
-    animation: caSlowSpin 48s linear infinite;
 }
 .ca-hero-wave-svg {
     position: absolute;
@@ -324,12 +323,10 @@
     position: relative;
     border-radius: 24px;
     padding: 12px;
-    background: rgba(255, 255, 255, 0.68);
-    border: 1px solid rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 26px 52px -18px rgba(15, 23, 42, 0.24);
-    animation: caFloat3D 6.5s ease-in-out infinite;
-    transition: transform 420ms var(--ease-expo), box-shadow 420ms var(--ease-expo);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 22px 44px -18px rgba(15, 23, 42, 0.2);
+    transition: transform 240ms var(--ease-expo), box-shadow 240ms var(--ease-expo);
 }
 .ca-3d-stage:hover {
     animation-play-state: paused;
@@ -908,4 +905,74 @@
 }
 @media (min-width: 641px) {
     .ca-mobile-sticky { display: none; }
+}
+
+/* =========================================================
+   RESPONSIVE POLISH (HP 360-639px & TABLET 640-1023px)
+   ========================================================= */
+@media (max-width: 639px) {
+    .ca-hero {
+        padding: 20px 16px 24px;
+        border-radius: 18px;
+    }
+    .ca-hero-cta {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        width: 100%;
+    }
+    .ca-hero-cta > a:nth-child(3) {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+    .ca-hero-notch {
+        min-width: 0;
+        width: 100%;
+        padding: 12px 14px;
+    }
+    .ca-trust-strip {
+        padding: 14px;
+    }
+    .ca-trust-chip {
+        white-space: normal;
+        font-size: 11.5px;
+    }
+    .ca-cobalt-band {
+        padding: 20px 14px;
+        border-radius: 18px;
+    }
+    .ca-glass-light,
+    .ca-glass-dark {
+        padding: 16px;
+    }
+    .ca-editorial {
+        padding: 16px;
+        border-radius: 18px;
+    }
+    .ca-promo-bar {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+}
+
+/* Tablet breakpoint (640px - 1023px) — balanced 2-col grids & clean spacing */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .ca-showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ca-showcase-grid > .ca-glass-dark {
+        grid-column: 1 / -1;
+    }
+    .ca-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ca-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ca-journey-grid {
+        grid-template-columns: 1fr;
+    }
+    .ca-editorial {
+        grid-template-columns: 1fr;
+    }
 }

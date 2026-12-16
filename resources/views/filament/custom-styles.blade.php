@@ -49,23 +49,32 @@
         background: transparent !important;
     }
     .fi-sidebar {
-        background-color: rgba(255, 255, 255, 0.90);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background-color: var(--ca-surface);
         border-right: 1px solid var(--ca-hairline);
     }
     .dark .fi-sidebar {
-        background-color: rgba(17, 28, 48, 0.90);
+        background-color: var(--ca-surface);
     }
     .fi-topbar > nav {
-        background-color: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background-color: rgba(255, 255, 255, 0.94);
         border-bottom: 1.5px solid var(--ca-border-strong);
         box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.14);
     }
     .dark .fi-topbar > nav {
-        background-color: rgba(17, 28, 48, 0.88);
+        background-color: rgba(17, 28, 48, 0.96);
+    }
+    @media (min-width: 1024px) {
+        .fi-topbar > nav {
+            justify-content: space-between;
+        }
+        .fi-topbar > nav > ul.fi-topbar-nav-groups,
+        .fi-topbar ul.fi-topbar-nav-groups {
+            margin-inline: auto !important;
+            justify-content: center;
+        }
+        .fi-topbar > nav > .ms-auto {
+            margin-inline-start: 0 !important;
+        }
     }
     .fi-topbar-item-button {
         border-radius: 10px;
@@ -167,9 +176,7 @@
         font-weight: 500;
     }
     .fi-header:has(.fi-header-heading:not(:empty)) {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.92) 100%);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(240, 249, 255, 0.96) 100%);
         border: 1.5px solid var(--ca-border-strong);
         border-radius: 16px;
         padding: 16px 20px;
@@ -433,16 +440,12 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: 20px;
-        align-items: stretch;
+        align-items: start;
     }
     @media (min-width: 1024px) {
         .ca-main-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
     }
-    .ca-main-grid > .ca-stack {
-        height: 100%;
-    }
     .ca-card-fill {
-        flex: 1 1 auto;
         display: flex;
         flex-direction: column;
     }
@@ -863,55 +866,7 @@
         font-family: inherit;
     }
 
-    /* === Global Light Sweep Effect (Filament Admin Controls, Custom Hero & Cards) === */
-    .fi-btn,
-    .fi-wi-stats-overview-stat,
-    .fi-sidebar-item-button,
-    .ca-hero,
-    .ca-card,
-    .ca-stage-card,
-    .ca-stage-pill,
-    .ca-btn {
-        position: relative;
-        overflow: hidden;
-    }
-    .fi-btn::after,
-    .ca-btn::after,
-    .fi-wi-stats-overview-stat::after,
-    .ca-hero::after,
-    .ca-card::after,
-    .ca-stage-card::after,
-    .ca-stage-pill::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        transform: translateX(-140%) skewX(-18deg);
-        background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.62) 49%, rgba(224, 242, 254, 0.25) 58%, transparent 78%);
-        pointer-events: none;
-        transition: transform 620ms var(--ca-ease);
-        z-index: 1;
-    }
-    .fi-wi-stats-overview-stat::after,
-    .ca-hero::after,
-    .ca-card::after,
-    .ca-stage-card::after {
-        background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.85) 46%, rgba(56, 189, 248, 0.22) 56%, transparent 78%);
-    }
-    .dark .fi-wi-stats-overview-stat::after,
-    .dark .ca-hero::after,
-    .dark .ca-card::after,
-    .dark .ca-stage-card::after {
-        background: linear-gradient(110deg, transparent 20%, rgba(125, 211, 252, 0.22) 48%, rgba(255, 255, 255, 0.14) 56%, transparent 78%);
-    }
-    .fi-btn:hover::after,
-    .ca-btn:hover::after,
-    .fi-wi-stats-overview-stat:hover::after,
-    .ca-hero:hover::after,
-    .ca-card:hover::after,
-    .ca-stage-card:hover::after,
-    .ca-stage-pill:hover::after {
-        transform: translateX(145%) skewX(-18deg);
-    }
+    /* === Clean Admin Controls (Glass Light Sweep Removed) === */
 
     /* === Spring Physics (Elastic Bounce) & Morphing State Transitions === */
     .ca-btn,
@@ -1108,4 +1063,64 @@
         .ca-popout-item { flex-direction: column; align-items: flex-start; }
     }
     .ca-popout-item:last-child { border-bottom: none; }
+
+    /* === Responsive Polish for Filament Admin (HP & Tablet) === */
+    .fi-body {
+        overflow-x: clip;
+    }
+    .fi-main-ctn,
+    .fi-main {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .fi-ta-content {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .fi-tabs {
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 639px) {
+        .fi-header:has(.fi-header-heading:not(:empty)) {
+            padding: 14px 16px;
+        }
+        .ca-hero {
+            padding: 16px;
+        }
+        .ca-actions {
+            width: 100%;
+        }
+        .ca-actions > a {
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+        .ca-kpi-grid {
+            grid-template-columns: 1fr;
+        }
+        .ca-period-grid {
+            grid-template-columns: 1fr;
+        }
+        .ca-stage-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ca-card {
+            padding: 16px;
+        }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+        .ca-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ca-period-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ca-stage-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .ca-main-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>

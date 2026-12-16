@@ -71,15 +71,13 @@ a { color: inherit; text-decoration: none; }
 .topbar {
     width: 100%;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.84);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.96);
     border: 1.5px solid rgba(2, 132, 199, 0.24);
     box-shadow:
         0 10px 30px -14px rgba(15, 23, 42, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     border-radius: 999px;
-    transition: box-shadow 260ms var(--ease-expo), border-color 260ms var(--ease-expo);
+    transition: box-shadow 200ms var(--ease-expo), border-color 200ms var(--ease-expo);
 }
 .topbar:hover {
     border-color: rgba(2, 132, 199, 0.42);
@@ -737,8 +735,8 @@ a { color: inherit; text-decoration: none; }
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1760px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     text-align: center;
     font-size: 13px;
     font-weight: 500;
@@ -922,4 +920,75 @@ a { color: inherit; text-decoration: none; }
     background: var(--sky-soft);
     color: var(--accent-ink);
     transform: translateX(3px);
+}
+
+/* =========================================================
+   RESPONSIVE POLISH (HP 360-639px, TABLET 640-1023px, DESKTOP)
+   ========================================================= */
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+img { max-width: 100%; }
+
+/* Smooth Category Tile progression: 2 cols HP -> 3 cols Tablet -> 5 cols Desktop */
+@media (min-width: 640px) and (max-width: 899px) {
+    .cat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Prevent topbar & buttons from cramping on narrow phones */
+@media (max-width: 479px) {
+    .topbar-inner {
+        padding: 6px 10px 6px 14px;
+        gap: 6px;
+    }
+    .brand-sub {
+        display: none;
+    }
+    .nav-link {
+        padding: 0 11px;
+        font-size: 11.5px;
+    }
+    .card {
+        padding: 16px;
+    }
+    .hero-band {
+        padding: 16px;
+    }
+    .hero-band-actions > a,
+    .hero-band-actions > button {
+        flex: 1 1 auto;
+    }
+    .subpanel {
+        padding: 14px;
+    }
+    .item-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .item-price-col {
+        text-align: left;
+    }
+}
+
+/* Comfortable touch targets & safe spacing on mobile/tablet */
+@media (max-width: 640px) {
+    .footer {
+        padding-bottom: 84px;
+    }
+    .stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+    .stepper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .split-order,
+    .split-track {
+        gap: 20px;
+    }
 }

@@ -11,7 +11,7 @@
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/public-layout.css') }}?v={{ filemtime(public_path('css/public-layout.css')) }}">
     @if (request()->routeIs('public.home'))
         <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ filemtime(public_path('css/landing.css')) }}">
@@ -30,8 +30,8 @@
         <header class="topbar">
             <div class="topbar-inner">
                 <a href="{{ route('public.home') }}" wire:navigate class="brand">
-                    <span class="brand-wordmark">{{ $shopHeader->shop_name }}</span>
-                    <span class="brand-sub">Sidoarjo | Kemasan Custom &amp; Sablon DTF</span>
+                    <span class="brand-wordmark">Cindy <em>Advertising</em></span>
+                    <span class="brand-sub">Kemasan Custom &amp; Sablon DTF</span>
                 </a>
 
                 <nav class="nav-center" aria-label="Navigasi Utama">
@@ -42,7 +42,6 @@
                 </nav>
 
                 <div class="nav-actions">
-                    <a href="{{ url('/admin') }}" class="nav-admin-link">Portal Admin</a>
                     <a href="{{ route('public.order') }}" wire:navigate class="nav-link">
                         <span>Pesan Sekarang</span>
                     </a>
@@ -54,7 +53,7 @@
                         aria-label="Buka atau tutup menu navigasi"
                         x-on:click="mobileMenuOpen = ! mobileMenuOpen"
                     >
-                        <svg class="ca-morph-burger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                        <svg class="ca-morph-burger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                             <line class="line-top" x1="4" y1="7" x2="20" y2="7" />
                             <line class="line-mid" x1="4" y1="12" x2="20" y2="12" />
                             <line class="line-bot" x1="4" y1="17" x2="20" y2="17" />
@@ -72,23 +71,19 @@
         >
             <a href="{{ route('public.home') }}#sec-layanan" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
                 <span>Layanan Cetak</span>
-                <span aria-hidden="true">&rarr;</span>
+                <span>&rarr;</span>
             </a>
             <a href="{{ route('public.home') }}#sec-galeri" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
                 <span>Hasil Cetak Nyata</span>
-                <span aria-hidden="true">&rarr;</span>
+                <span>&rarr;</span>
             </a>
             <a href="{{ route('public.home') }}#sec-alur" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
                 <span>Cara Pesan</span>
-                <span aria-hidden="true">&rarr;</span>
+                <span>&rarr;</span>
             </a>
             <a href="{{ route('public.home') }}#lacak-pesanan" @if (! request()->routeIs('public.home')) wire:navigate @endif x-on:click="mobileMenuOpen = false">
                 <span>Lacak Status Pesanan</span>
-                <span aria-hidden="true">&rarr;</span>
-            </a>
-            <a href="{{ url('/admin') }}" class="ca-drawer-admin" x-on:click="mobileMenuOpen = false">
-                <span>Portal Staf / Admin</span>
-                <span aria-hidden="true">&rarr;</span>
+                <span>&rarr;</span>
             </a>
         </nav>
     </div>
@@ -98,16 +93,11 @@
     </main>
 
     <footer class="footer">
-        <div class="footer-inner">
-            <div>
-                <div class="footer-brand">{{ $shopHeader->shop_name }}</div>
-                <div class="footer-addr">{{ $shopHeader->address }}</div>
-            </div>
-            <div class="footer-meta">
-                <span>Buka Senin–Sabtu, 08.00–17.00 WIB</span>
-                <span class="footer-sep" aria-hidden="true">|</span>
-                <a href="{{ url('/admin') }}" class="footer-admin">Portal Staf / Admin</a>
-            </div>
+        <div>{{ $shopHeader->shop_name }} &ndash; {{ $shopHeader->address }}</div>
+        <div style="margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;">
+            <span style="white-space: nowrap;">Buka Senin–Sabtu, 08.00–17.00 WIB</span>
+            <span style="opacity: 0.45;" aria-hidden="true">|</span>
+            <a href="{{ url('/admin') }}" style="color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">Portal Staf / Admin</a>
         </div>
     </footer>
 

@@ -1,44 +1,45 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
     :root {
         --ca-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --ca-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         --ca-sky: #0284c7;
         --ca-sky-dark: #0369a1;
         --ca-sky-soft: #e0f2fe;
         --ca-sky-tint: #f0f9ff;
-        --ca-sky-border: rgba(2, 132, 199, 0.28);
-        --ca-bg: #f6f8fb;
+        --ca-sky-border: rgba(2, 132, 199, 0.36);
+        --ca-bg: #f4f8fc;
         --ca-surface: #ffffff;
-        --ca-surface-alt: #f8fafc;
+        --ca-surface-alt: #f8fbff;
         --ca-ink: #0f172a;
-        --ca-secondary: #475569;
-        --ca-muted: #64748b;
-        --ca-hairline: rgba(15, 23, 42, 0.09);
-        --ca-border-strong: rgba(15, 23, 42, 0.14);
+        --ca-secondary: #334155;
+        --ca-muted: #475569;
+        --ca-hairline: rgba(15, 23, 42, 0.18);
+        --ca-border-strong: rgba(15, 23, 42, 0.28);
+        --ca-font-serif: 'Playfair Display', Georgia, serif;
         --ca-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     .dark {
         --ca-bg: #0b1220;
         --ca-surface: #111c30;
-        --ca-surface-alt: #0f172a;
-        --ca-ink: #f1f5f9;
-        --ca-secondary: #cbd5e1;
-        --ca-muted: #94a3b8;
-        --ca-sky-soft: rgba(14, 165, 233, 0.16);
-        --ca-sky-tint: rgba(14, 165, 233, 0.08);
-        --ca-sky-border: rgba(56, 189, 248, 0.34);
-        --ca-hairline: rgba(148, 163, 184, 0.16);
-        --ca-border-strong: rgba(148, 163, 184, 0.24);
+        --ca-surface-alt: #0f1a2d;
+        --ca-ink: #f8fafc;
+        --ca-secondary: #e2e8f0;
+        --ca-muted: #cbd5e1;
+        --ca-sky-soft: rgba(14, 165, 233, 0.18);
+        --ca-sky-tint: rgba(14, 165, 233, 0.09);
+        --ca-sky-border: rgba(56, 189, 248, 0.44);
+        --ca-hairline: rgba(148, 163, 184, 0.28);
+        --ca-border-strong: rgba(148, 163, 184, 0.42);
     }
 
-    /* === Quiet, High-Craft Filament Chrome (No blur, no colored glows, no spring jumps) === */
+    /* === Filament Core Chrome Polish + Transparent Foreground Above Studio Backdrop === */
     .fi-body {
         background-color: var(--ca-bg);
         color: var(--ca-ink);
-        overflow-x: hidden;
     }
     .fi-layout,
     .fi-main-ctn,
@@ -46,44 +47,58 @@
         position: relative;
         z-index: 1;
         background: transparent !important;
-        min-width: 0;
     }
     .fi-sidebar {
-        background-color: var(--ca-surface);
+        background-color: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-right: 1px solid var(--ca-hairline);
     }
+    .dark .fi-sidebar {
+        background-color: rgba(17, 28, 48, 0.90);
+    }
     .fi-topbar > nav {
-        background-color: var(--ca-surface);
-        border-bottom: 1px solid var(--ca-hairline);
-        box-shadow: none;
+        background-color: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1.5px solid var(--ca-border-strong);
+        box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.14);
+    }
+    .dark .fi-topbar > nav {
+        background-color: rgba(17, 28, 48, 0.88);
     }
     .fi-topbar-item-button {
-        border-radius: 8px;
-        transition: background-color 150ms var(--ca-ease), color 150ms var(--ca-ease);
+        border-radius: 10px;
+        transition:
+            transform 420ms var(--ca-ease-spring),
+            background-color 160ms var(--ca-ease),
+            color 160ms var(--ca-ease);
     }
     .fi-topbar-item-button:hover {
-        background-color: var(--ca-surface-alt);
+        background-color: var(--ca-sky-tint);
+        transform: translateY(-1px);
     }
     .fi-topbar-item-active .fi-topbar-item-button {
         background-color: var(--ca-sky-soft);
+        box-shadow: inset 0 0 0 1px var(--ca-sky-border);
     }
     .fi-topbar-item-active .fi-topbar-item-label,
     .fi-topbar-item-active .fi-topbar-item-icon {
         color: var(--ca-sky-dark) !important;
-        font-weight: 500;
+        font-weight: 600;
     }
     .dark .fi-topbar-item-active .fi-topbar-item-label,
     .dark .fi-topbar-item-active .fi-topbar-item-icon {
         color: #7dd3fc !important;
     }
     .fi-sidebar-item-button {
-        min-height: 36px;
-        border-radius: 8px;
+        min-height: 38px;
+        border-radius: 10px;
         transition: background-color 140ms var(--ca-ease), color 140ms var(--ca-ease);
     }
     .fi-sidebar-item-active .fi-sidebar-item-button {
         background-color: var(--ca-sky-soft);
-        box-shadow: inset 2px 0 0 var(--ca-sky);
+        box-shadow: inset 3px 0 0 var(--ca-sky);
     }
     .fi-sidebar-item-active .fi-sidebar-item-label,
     .fi-sidebar-item-active .fi-sidebar-item-icon {
@@ -97,39 +112,49 @@
     .fi-ta-ctn,
     .fi-wi-stats-overview-stat,
     .fi-simple-main {
-        background-color: var(--ca-surface);
-        border-radius: 12px;
-        border: 1px solid var(--ca-hairline);
-        box-shadow: none;
+        background-color: rgba(255, 255, 255, 0.96);
+        border-radius: 14px;
+        border: 1.5px solid var(--ca-border-strong);
+        box-shadow: 0 4px 14px -6px rgba(2, 132, 199, 0.08);
     }
-    .fi-ta-content {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+    .dark .fi-section,
+    .dark .fi-ta-ctn,
+    .dark .fi-wi-stats-overview-stat,
+    .dark .fi-simple-main {
+        background-color: rgba(17, 28, 48, 0.96);
+        box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
     }
     .fi-ta-header-ctn {
-        border-bottom: 1px solid var(--ca-hairline);
+        border-bottom: 1.5px solid var(--ca-hairline);
     }
     .fi-ta-header-cell {
         background-color: var(--ca-surface-alt);
-        border-bottom: 1px solid var(--ca-hairline);
+        border-bottom: 1.5px solid var(--ca-border-strong);
+        border-right: 1px solid var(--ca-hairline);
     }
+    .fi-ta-header-cell:last-child { border-right: none; }
     .fi-ta-row {
-        border-bottom: 1px solid var(--ca-hairline);
+        border-bottom: 1.5px solid var(--ca-hairline);
     }
+    .fi-ta-cell {
+        border-right: 1px solid rgba(15, 23, 42, 0.09);
+    }
+    .dark .fi-ta-cell {
+        border-right-color: rgba(148, 163, 184, 0.14);
+    }
+    .fi-ta-cell:last-child { border-right: none; }
     .fi-ta-row:hover {
-        background-color: var(--ca-surface-alt);
+        background-color: var(--ca-sky-tint);
     }
     .fi-tabs {
         background-color: var(--ca-surface);
-        border: 1px solid var(--ca-hairline);
-        border-radius: 10px;
+        border: 1.5px solid var(--ca-hairline);
+        border-radius: 12px;
         padding: 4px;
-        overflow-x: auto;
-        max-width: 100%;
     }
     .fi-tabs-item-active {
         background-color: var(--ca-sky-soft) !important;
-        border-radius: 6px;
+        border-radius: 8px;
     }
     .fi-tabs-item-active .fi-tabs-item-label {
         color: var(--ca-sky-dark) !important;
@@ -142,19 +167,51 @@
         font-weight: 500;
     }
     .fi-header:has(.fi-header-heading:not(:empty)) {
-        background: var(--ca-surface);
-        border: 1px solid var(--ca-hairline);
-        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.92) 100%);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1.5px solid var(--ca-border-strong);
+        border-radius: 16px;
         padding: 16px 20px;
-        box-shadow: none;
+        box-shadow: 0 8px 24px -12px rgba(2, 132, 199, 0.14);
         margin-bottom: 4px;
+    }
+    .dark .fi-header:has(.fi-header-heading:not(:empty)) {
+        background: linear-gradient(135deg, rgba(17, 28, 48, 0.96) 0%, rgba(15, 26, 45, 0.92) 100%);
+        box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+    }
+    .fi-breadcrumbs-list {
+        gap: 0.4rem;
+    }
+    .fi-breadcrumbs-item-label {
+        color: #334155 !important;
+        font-weight: 500;
+        font-size: 0.8125rem;
+        letter-spacing: 0.005em;
+    }
+    .fi-breadcrumbs-item:last-child .fi-breadcrumbs-item-label {
+        color: var(--ca-sky-dark) !important;
+        font-weight: 600;
+    }
+    .fi-breadcrumbs-item-separator {
+        color: #64748b !important;
+    }
+    .dark .fi-breadcrumbs-item-label {
+        color: #cbd5e1 !important;
+    }
+    .dark .fi-breadcrumbs-item:last-child .fi-breadcrumbs-item-label {
+        color: #7dd3fc !important;
+    }
+    .dark .fi-breadcrumbs-item-separator {
+        color: #94a3b8 !important;
     }
     .fi-header-heading,
     .fi-simple-header-heading,
     .fi-section-header-heading {
         color: var(--ca-ink) !important;
-        font-weight: 600;
-        letter-spacing: -0.015em;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-rendering: optimizeLegibility;
     }
     .fi-header-subheading,
     .fi-simple-header-subheading,
@@ -186,7 +243,7 @@
         background: transparent !important;
     }
 
-    /* === Brand Wordmark (Clean, No Italic Slop) === */
+    /* === Brand Wordmark (Tanpa Template Ikon Logo) === */
     .ca-brand {
         display: inline-flex;
         align-items: center;
@@ -194,24 +251,33 @@
     .ca-brand-text {
         display: flex;
         flex-direction: column;
-        line-height: 1.15;
+        line-height: 1.08;
     }
     .fi-simple-header .ca-brand-text {
         align-items: center;
         text-align: center;
     }
     .ca-brand-title {
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
         color: var(--ca-ink);
         white-space: nowrap;
     }
+    .ca-brand-title em {
+        font-family: var(--ca-font-serif);
+        font-style: italic;
+        font-weight: 700;
+        color: var(--ca-sky);
+        margin-left: 2px;
+    }
+    .dark .ca-brand-title em { color: #38bdf8; }
     .ca-brand-sub {
-        font-size: 11px;
-        font-weight: 400;
+        font-size: 10.5px;
+        font-weight: 500;
         color: var(--ca-muted);
-        margin-top: 1px;
+        letter-spacing: 0.02em;
+        margin-top: 2px;
     }
 
     /* === Self-Contained Dashboard & Custom Views CSS (.ca-*) === */
@@ -225,17 +291,19 @@
         font-variant-numeric: tabular-nums;
     }
     .ca-hero {
-        background: var(--ca-surface);
-        border: 1px solid var(--ca-hairline);
-        border-radius: 12px;
-        padding: 20px;
+        background:
+            radial-gradient(ellipse 72% 76% at 88% 18%, rgba(56, 189, 248, 0.14), transparent 62%),
+            radial-gradient(ellipse 85% 90% at 50% 50%, transparent 56%, rgba(2, 132, 199, 0.06) 100%),
+            linear-gradient(135deg, var(--ca-surface) 0%, var(--ca-sky-tint) 100%);
+        border: 1px solid var(--ca-sky-border);
+        border-radius: 16px;
+        padding: 24px;
         display: flex;
         flex-direction: column;
         gap: 16px;
     }
     @media (min-width: 768px) {
         .ca-hero {
-            padding: 24px;
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
@@ -257,31 +325,26 @@
         border-radius: 6px;
         background: var(--ca-sky-soft);
         color: var(--ca-sky-dark);
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 500;
     }
     .dark .ca-pill-sky { color: #7dd3fc; }
     .ca-hero-title {
         margin: 0;
-        font-size: clamp(20px, 2.4vw, 24px);
-        font-weight: 600;
-        line-height: 1.25;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.2;
         color: var(--ca-ink);
     }
     .ca-hero-sub {
-        margin: 4px 0 0;
-        font-size: 13.5px;
+        margin: 6px 0 0;
+        font-size: 14px;
         color: var(--ca-secondary);
     }
     .ca-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-    }
-    @media (max-width: 639px) {
-        .ca-actions { width: 100%; }
-        .ca-actions > a { flex: 1 1 auto; justify-content: center; }
-        .fi-header:has(.fi-header-heading:not(:empty)) { padding: 14px 16px; }
+        gap: 10px;
     }
     .ca-btn {
         display: inline-flex;
@@ -1045,4 +1108,64 @@
         .ca-popout-item { flex-direction: column; align-items: flex-start; }
     }
     .ca-popout-item:last-child { border-bottom: none; }
+
+    /* === Responsive Polish for Filament Admin (HP & Tablet) === */
+    .fi-body {
+        overflow-x: clip;
+    }
+    .fi-main-ctn,
+    .fi-main {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .fi-ta-content {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .fi-tabs {
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 639px) {
+        .fi-header:has(.fi-header-heading:not(:empty)) {
+            padding: 14px 16px;
+        }
+        .ca-hero {
+            padding: 16px;
+        }
+        .ca-actions {
+            width: 100%;
+        }
+        .ca-actions > a {
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+        .ca-kpi-grid {
+            grid-template-columns: 1fr;
+        }
+        .ca-period-grid {
+            grid-template-columns: 1fr;
+        }
+        .ca-stage-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ca-card {
+            padding: 16px;
+        }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+        .ca-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ca-period-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ca-stage-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .ca-main-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>

@@ -24,6 +24,8 @@
             </div>
 
             <div class="ca-actions" style="align-items: center;">
+                <x-weather-widget variant="admin" />
+
                 <a href="{{ OrderResource::getUrl('create') }}" wire:navigate class="ca-btn ca-btn-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />

@@ -49,13 +49,11 @@
         background: transparent !important;
     }
     .fi-sidebar {
-        background-color: rgba(255, 255, 255, 0.90);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background-color: var(--ca-surface);
         border-right: 1px solid var(--ca-hairline);
     }
     .dark .fi-sidebar {
-        background-color: rgba(17, 28, 48, 0.90);
+        background-color: var(--ca-surface);
     }
     .fi-topbar > nav {
         background-color: rgba(255, 255, 255, 0.94);
@@ -178,9 +176,7 @@
         font-weight: 500;
     }
     .fi-header:has(.fi-header-heading:not(:empty)) {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.92) 100%);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(240, 249, 255, 0.96) 100%);
         border: 1.5px solid var(--ca-border-strong);
         border-radius: 16px;
         padding: 16px 20px;

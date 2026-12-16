@@ -19,22 +19,15 @@
         transition: width 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
     }
     .ca-page-leaving {
-        opacity: 0.45 !important;
-        transform: translateY(6px) !important;
-        transition: opacity 150ms ease-out, transform 150ms ease-out !important;
+        opacity: 0.85 !important;
+        transition: opacity 90ms ease-out !important;
     }
     @keyframes caPageEnter {
-        0% {
-            opacity: 0.15;
-            transform: translateY(10px);
-        }
-        100% {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        0% { opacity: 0.85; }
+        100% { opacity: 1; }
     }
     .ca-page-entering {
-        animation: caPageEnter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: caPageEnter 120ms ease-out both;
     }
 
     /* In-page Anchor Slider Micro Sweep & Target Section Arrival Halo */

@@ -23,9 +23,8 @@
     width: clamp(340px, 38vw, 580px);
     height: clamp(340px, 38vw, 580px);
     z-index: 1;
-    opacity: 0.42;
+    opacity: 0.38;
     pointer-events: none;
-    animation: caSlowSpin 48s linear infinite;
 }
 .ca-hero-wave-svg {
     position: absolute;
@@ -324,12 +323,10 @@
     position: relative;
     border-radius: 24px;
     padding: 12px;
-    background: rgba(255, 255, 255, 0.68);
-    border: 1px solid rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 26px 52px -18px rgba(15, 23, 42, 0.24);
-    animation: caFloat3D 6.5s ease-in-out infinite;
-    transition: transform 420ms var(--ease-expo), box-shadow 420ms var(--ease-expo);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 22px 44px -18px rgba(15, 23, 42, 0.2);
+    transition: transform 240ms var(--ease-expo), box-shadow 240ms var(--ease-expo);
 }
 .ca-3d-stage:hover {
     animation-play-state: paused;

@@ -440,16 +440,12 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: 20px;
-        align-items: stretch;
+        align-items: start;
     }
     @media (min-width: 1024px) {
         .ca-main-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
     }
-    .ca-main-grid > .ca-stack {
-        height: 100%;
-    }
     .ca-card-fill {
-        flex: 1 1 auto;
         display: flex;
         flex-direction: column;
     }

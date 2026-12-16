@@ -32,7 +32,7 @@ class ShopSetting extends Model
             ['id' => 1],
             [
                 'shop_name' => 'Cindy Advertising',
-                'whatsapp_number' => '6281234567890',
+                'whatsapp_number' => '6285179590117',
                 'address' => 'Jalan Wadung Asri No.141, Sidoarjo, Jawa Timur, Indonesia',
                 'maps_url' => null,
                 'bank_info' => 'BCA 1234567890 a.n. Cindy Advertising',

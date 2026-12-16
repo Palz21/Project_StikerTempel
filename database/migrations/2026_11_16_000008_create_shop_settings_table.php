@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('shop_settings', function (Blueprint $table) {
             $table->id();
             $table->string('shop_name')->default('Cindy Advertising');
-            $table->string('whatsapp_number', 25)->default('6281234567890');
+            $table->string('whatsapp_number', 25)->default('6285179590117');
             $table->text('address')->default('Jalan Wadung Asri No.141, Sidoarjo, Jawa Timur, Indonesia');
             $table->string('maps_url')->nullable();
             $table->text('bank_info')->default('BCA 1234567890 a.n. Cindy Advertising');
